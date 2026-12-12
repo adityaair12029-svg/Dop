@@ -51,9 +51,11 @@ import {
   type SpeechVoiceOption,
 } from '../lib/speech';
 import { downloadVerifiedZip } from '../lib/downloadZip';
+import { selectConsistentVoice, type VoiceProfileGender } from '../shared/voiceCatalog';
 import type { AssistantSettingsState } from './SettingsPanel';
 import { AntigravityMark } from './AntigravityMark';
 import { AntigravityParticles } from './AntigravityParticles';
+import { StatusIndicator } from './primitives';
 
 export interface HistoryRecord {
   id: string;
@@ -116,6 +118,9 @@ interface VoiceConsoleProps {
     unsupported_reason?: string;
     ai_source: 'gemini' | 'offline_fallback';
     error_detail?: string;
+    risk_class?: string;
+    policy_reason?: string;
+    resolved_reference_note?: string;
   } | null>;
   onSubmitMultimodal?: (payload: {
     prompt: string;
@@ -219,6 +224,9 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
     clarification_question?: string;
     unsupported_reason?: string;
     error_detail?: string;
+    risk_class?: string;
+    policy_reason?: string;
+    resolved_reference_note?: string;
   } | null>(null);
 
   // Interactive Browser PDF / Document Testbench State
@@ -529,6 +537,9 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
                 rate: settings?.speaking_rate,
                 pitch: settings?.speech_pitch,
                 ttsEngine: settings?.tts_engine,
+                voiceGender: settings?.voice_gender,
+                geminiVoiceName: settings?.gemini_voice_name,
+                voicePersonality: settings?.voice_personality,
               },
               onStart: () => {
                 setIsSpeaking(true);
@@ -564,6 +575,9 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
         clarification_question: res.clarification_question,
         unsupported_reason: res.unsupported_reason,
         error_detail: res.error_detail,
+        risk_class: res.risk_class,
+        policy_reason: res.policy_reason,
+        resolved_reference_note: res.resolved_reference_note,
       });
 
       if (res.status === 'executed') {
@@ -587,6 +601,9 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
             rate: settings?.speaking_rate,
             pitch: settings?.speech_pitch,
             ttsEngine: settings?.tts_engine,
+            voiceGender: settings?.voice_gender,
+            geminiVoiceName: settings?.gemini_voice_name,
+            voicePersonality: settings?.voice_personality,
           },
           onStart: () => {
             setIsSpeaking(true);
@@ -754,10 +771,11 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
     <div className="space-y-6 ag-animate-in">
       {/* Top El Dorado Workspace Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 dark:border-white/[0.08] pb-4">
-        <div className="text-xs text-[#5F6368] dark:text-neutral-400 flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#141418] text-[#0A0A0C] dark:text-white">
-            {wakeWordMode && isListening ? 'Wake Armed · Listening' : VOICE_STATE_LABELS[voiceState]}
-          </span>
+        <div className="text-xs text-[#5F6368] dark:text-neutral-400 flex flex-wrap items-center gap-2.5">
+          <StatusIndicator
+            tone={isListening ? 'info' : isSpeaking ? 'success' : 'neutral'}
+            label={wakeWordMode && isListening ? 'Wake Armed · Listening' : VOICE_STATE_LABELS[voiceState]}
+          />
           <span aria-hidden="true">·</span>
           <span>Shortcut:</span>
           <kbd className="font-mono text-[11px] px-1.5 py-0.5 rounded border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#141418] text-[#0A0A0C] dark:text-white">
@@ -888,7 +906,27 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
 
       {/* Collapsible Voice & Microphone Options Drawer */}
       {voiceDrawerOpen && onUpdateSettings && (
-        <div className="rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs ag-animate-in">
+        <div className="rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs ag-animate-in">
+          <label className="space-y-1">
+            <span className="block font-medium text-[#5F6368] dark:text-neutral-400">Voice Profile (Male / Female)</span>
+            <select
+              aria-label="Console voice gender"
+              value={settings?.voice_gender ?? 'female'}
+              onChange={(e) => {
+                const gender = e.target.value as VoiceProfileGender;
+                const matched = selectConsistentVoice({ voiceGender: gender });
+                void onUpdateSettings({
+                  voice_gender: gender,
+                  gemini_voice_name: matched.geminiVoiceName,
+                });
+              }}
+              className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-3 py-1.5 text-xs text-[#0A0A0C] dark:text-white"
+            >
+              <option value="female">Female ({selectConsistentVoice({ voiceGender: 'female', preferredGeminiVoice: settings?.gemini_voice_name }).geminiVoiceName})</option>
+              <option value="male">Male ({selectConsistentVoice({ voiceGender: 'male', preferredGeminiVoice: settings?.gemini_voice_name }).geminiVoiceName})</option>
+            </select>
+          </label>
+
           <label className="space-y-1">
             <span className="block font-medium text-[#5F6368] dark:text-neutral-400">Microphone Device</span>
             <select
@@ -912,7 +950,7 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
               onChange={(e) => void onUpdateSettings({ preferred_voice_uri: e.target.value })}
               className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-3 py-1.5 text-xs text-[#0A0A0C] dark:text-white"
             >
-              <option value="">Auto Matched Locale Voice</option>
+              <option value="">Auto Matched Gender Voice</option>
               {voiceOptions.map((v) => (
                 <option key={v.voiceURI} value={v.voiceURI}>
                   {v.name} ({v.lang})
@@ -1183,6 +1221,15 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
                 <p className="text-sm text-[#0A0A0C] dark:text-white font-medium leading-relaxed">
                   {lastResult.spoken_response}
                 </p>
+
+                {(lastResult.risk_class || lastResult.policy_reason || lastResult.resolved_reference_note) && (
+                  <div className="text-[11px] text-[#5F6368] dark:text-neutral-400 space-y-0.5">
+                    {lastResult.policy_reason && <div>Policy: {lastResult.policy_reason}</div>}
+                    {lastResult.resolved_reference_note && (
+                      <div>Context Resolved: {lastResult.resolved_reference_note}</div>
+                    )}
+                  </div>
+                )}
 
                 {lastResult.clarification_question && (
                   <p className="text-xs text-[#2F75C3] dark:text-[#60A5FA]">

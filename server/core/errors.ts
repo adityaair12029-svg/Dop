@@ -3,6 +3,7 @@ import type { Response } from 'express';
 export type ApiErrorCode =
   | 'VALIDATION_ERROR'
   | 'UNAUTHORIZED'
+  | 'FORBIDDEN'
   | 'NOT_FOUND'
   | 'RATE_LIMITED'
   | 'APPROVAL_REQUIRED'

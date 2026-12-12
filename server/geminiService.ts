@@ -58,8 +58,8 @@ function getGeminiClient(): GoogleGenAI | null {
     });
     sharedBetaAi = new GoogleGenAI({
       apiKey,
+      apiVersion: 'v1beta',
       httpOptions: {
-        apiVersion: 'v1beta',
         headers: {
           'User-Agent': 'aistudio-build',
         },
@@ -561,14 +561,20 @@ export async function analyzeMultimodalWithGemini(params: {
 export async function synthesizeSpeechWithGemini(params: {
   text: string;
   voiceName?: string;
+  voiceGender?: 'male' | 'female';
   style?: string;
-}): Promise<{ ok: boolean; mimeType?: string; audioBase64?: string; model?: string; error?: string }> {
+}): Promise<{ ok: boolean; mimeType?: string; audioBase64?: string; voiceName?: string; model?: string; error?: string }> {
   const ai = getGeminiBetaClient();
   const config = getServerConfig();
+  const resolvedVoice =
+    params.voiceName ||
+    (params.voiceGender === 'male' ? 'Charon' : 'Kore');
+
   if (!ai) {
     return {
       ok: false,
-      error: 'GEMINI_API_KEY is not configured; using browser SpeechSynthesis fallback.',
+      voiceName: resolvedVoice,
+      error: 'GEMINI_API_KEY is not configured; using gender-matched browser SpeechSynthesis fallback.',
     };
   }
 
@@ -583,27 +589,37 @@ export async function synthesizeSpeechWithGemini(params: {
         responseModalities: ['AUDIO'],
         speechConfig: {
           voiceConfig: {
-            prebuiltVoiceConfig: { voiceName: params.voiceName || 'Zephyr' },
+            prebuiltVoiceConfig: { voiceName: resolvedVoice },
           },
         },
       },
     });
 
-    const pcmBase64 = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-    if (!pcmBase64) {
-      return { ok: false, error: 'Gemini TTS returned no audio payload.' };
+    const inline = response.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+    const rawBase64 = inline?.data;
+    if (!rawBase64) {
+      return { ok: false, voiceName: resolvedVoice, error: 'Gemini TTS returned no audio payload.' };
     }
+
+    const bytes = Buffer.from(rawBase64, 'base64');
+    const isAlreadyRiffWav =
+      bytes.length >= 12 &&
+      bytes.subarray(0, 4).toString('ascii') === 'RIFF' &&
+      bytes.subarray(8, 12).toString('ascii') === 'WAVE';
+
     recordGeminiUsage(true, 180);
     return {
       ok: true,
-      mimeType: 'audio/wav',
-      audioBase64: pcmBase64ToWavBase64(pcmBase64, 24000, 1, 16),
+      mimeType: isAlreadyRiffWav ? 'audio/wav' : inline?.mimeType || 'audio/wav',
+      audioBase64: isAlreadyRiffWav ? rawBase64 : pcmBase64ToWavBase64(rawBase64, 24000, 1, 16),
+      voiceName: resolvedVoice,
       model: config.geminiTtsModel,
     };
   } catch (err) {
     recordGeminiUsage(false, 0);
     return {
       ok: false,
+      voiceName: resolvedVoice,
       error: err instanceof Error ? err.message : 'Gemini TTS synthesis failed.',
     };
   }

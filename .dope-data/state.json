@@ -1,6 +1,218 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "history": [
+    {
+      "id": "cmd-e41f6510",
+      "timestamp": "2026-12-12T09:24:59.205Z",
+      "raw_input": "send email to test@example.com",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "send_email",
+        "platform": "web",
+        "requires_confirmation": true,
+        "parameters": {
+          "to": "test@example.com",
+          "subject": "Message via DOPE Assistant",
+          "body": ""
+        }
+      },
+      "spoken_response": "Action cancelled by user.",
+      "status": "cancelled",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-8c8884d8",
+      "timestamp": "2026-12-12T09:24:58.608Z",
+      "raw_input": "neeche scroll karo",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "scroll",
+        "platform": "web",
+        "requires_confirmation": false,
+        "parameters": {
+          "direction": "down"
+        }
+      },
+      "spoken_response": "Scrolling down.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-59fc270b",
+      "timestamp": "2026-12-12T09:24:57.894Z",
+      "raw_input": "25 * 48",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "spoken_response": "25 * 48 = 1200.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-3eec97ad",
+      "timestamp": "2026-12-12T09:22:39.805Z",
+      "raw_input": "send email to test@example.com",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "send_email",
+        "platform": "web",
+        "requires_confirmation": true,
+        "parameters": {
+          "to": "test@example.com",
+          "subject": "Message via DOPE Assistant",
+          "body": ""
+        }
+      },
+      "spoken_response": "Action cancelled by user.",
+      "status": "cancelled",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-66d156bf",
+      "timestamp": "2026-12-12T09:22:39.226Z",
+      "raw_input": "neeche scroll karo",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "scroll",
+        "platform": "web",
+        "requires_confirmation": false,
+        "parameters": {
+          "direction": "down"
+        }
+      },
+      "spoken_response": "Scrolling down.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-1da629b3",
+      "timestamp": "2026-12-12T09:22:34.037Z",
+      "raw_input": "25 * 48",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "spoken_response": "25 * 48 = 1200.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-c0dc3e68",
+      "timestamp": "2026-12-12T09:21:29.612Z",
+      "raw_input": "send email to test@example.com",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "send_email",
+        "platform": "web",
+        "requires_confirmation": true,
+        "parameters": {
+          "to": "test@example.com",
+          "subject": "Message via DOPE Assistant",
+          "body": ""
+        }
+      },
+      "spoken_response": "Action cancelled by user.",
+      "status": "cancelled",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-b1c819ee",
+      "timestamp": "2026-12-12T09:21:28.916Z",
+      "raw_input": "neeche scroll karo",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "scroll",
+        "platform": "web",
+        "requires_confirmation": false,
+        "parameters": {
+          "direction": "down"
+        }
+      },
+      "spoken_response": "Scrolling down.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-655f5a35",
+      "timestamp": "2026-12-12T09:21:24.636Z",
+      "raw_input": "25 * 48",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "spoken_response": "25 * 48 = 1200.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-cf46680a",
+      "timestamp": "2026-12-12T09:20:57.524Z",
+      "raw_input": "send email to test@example.com",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "send_email",
+        "platform": "web",
+        "requires_confirmation": true,
+        "parameters": {
+          "to": "test@example.com",
+          "subject": "Message via DOPE Assistant",
+          "body": ""
+        }
+      },
+      "spoken_response": "Action cancelled by user.",
+      "status": "cancelled",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-8a23b5e0",
+      "timestamp": "2026-12-12T09:20:57.011Z",
+      "raw_input": "neeche scroll karo",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "scroll",
+        "platform": "web",
+        "requires_confirmation": false,
+        "parameters": {
+          "direction": "down"
+        }
+      },
+      "spoken_response": "Scrolling down.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
+    {
+      "id": "cmd-ade676e6",
+      "timestamp": "2026-12-12T09:20:53.016Z",
+      "raw_input": "25 * 48",
+      "wake_word_detected": false,
+      "language_hint": "auto",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "spoken_response": "25 * 48 = 1200.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
     {
       "id": "cmd-dfd61810",
       "timestamp": "2026-12-12T08:00:07.088Z",
@@ -127,6 +339,232 @@
       "ai_source": "offline_fallback"
     }
   ],
+  "command_ledger": [
+    {
+      "commandId": "cmd-e41f6510",
+      "rawInput": "send email to test@example.com",
+      "normalizedInput": "send email to test@example.com",
+      "action": {
+        "action": "send_email",
+        "platform": "web",
+        "requires_confirmation": true,
+        "parameters": {
+          "to": "test@example.com",
+          "subject": "Message via DOPE Assistant",
+          "body": ""
+        }
+      },
+      "riskClass": "class_c_high_impact",
+      "requiresApproval": true,
+      "verificationState": "AWAITING_APPROVAL",
+      "spokenResponse": "Please confirm sending an email to test@example.com.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:24:59.205Z"
+    },
+    {
+      "commandId": "cmd-8c8884d8",
+      "rawInput": "neeche scroll karo",
+      "normalizedInput": "scroll down",
+      "action": {
+        "action": "scroll",
+        "platform": "web",
+        "requires_confirmation": false,
+        "parameters": {
+          "direction": "down"
+        }
+      },
+      "riskClass": "class_a_routine",
+      "requiresApproval": false,
+      "verificationState": "COMPLETED",
+      "spokenResponse": "Scrolling down.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:24:58.609Z"
+    },
+    {
+      "commandId": "cmd-59fc270b",
+      "rawInput": "25 * 48",
+      "normalizedInput": "25 * 48",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "riskClass": "class_a_routine",
+      "requiresApproval": false,
+      "verificationState": "COMPLETED",
+      "spokenResponse": "25 * 48 = 1200.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:24:57.894Z"
+    },
+    {
+      "commandId": "cmd-3eec97ad",
+      "rawInput": "send email to test@example.com",
+      "normalizedInput": "send email to test@example.com",
+      "action": {
+        "action": "send_email",
+        "platform": "web",
+        "requires_confirmation": true,
+        "parameters": {
+          "to": "test@example.com",
+          "subject": "Message via DOPE Assistant",
+          "body": ""
+        }
+      },
+      "riskClass": "class_c_high_impact",
+      "requiresApproval": true,
+      "verificationState": "AWAITING_APPROVAL",
+      "spokenResponse": "Please confirm sending an email to test@example.com.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:22:39.808Z"
+    },
+    {
+      "commandId": "cmd-66d156bf",
+      "rawInput": "neeche scroll karo",
+      "normalizedInput": "scroll down",
+      "action": {
+        "action": "scroll",
+        "platform": "web",
+        "requires_confirmation": false,
+        "parameters": {
+          "direction": "down"
+        }
+      },
+      "riskClass": "class_a_routine",
+      "requiresApproval": false,
+      "verificationState": "COMPLETED",
+      "spokenResponse": "Scrolling down.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:22:39.226Z"
+    },
+    {
+      "commandId": "cmd-1da629b3",
+      "rawInput": "25 * 48",
+      "normalizedInput": "25 * 48",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "riskClass": "class_a_routine",
+      "requiresApproval": false,
+      "verificationState": "COMPLETED",
+      "spokenResponse": "25 * 48 = 1200.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:22:34.038Z"
+    },
+    {
+      "commandId": "cmd-c0dc3e68",
+      "rawInput": "send email to test@example.com",
+      "normalizedInput": "send email to test@example.com",
+      "action": {
+        "action": "send_email",
+        "platform": "web",
+        "requires_confirmation": true,
+        "parameters": {
+          "to": "test@example.com",
+          "subject": "Message via DOPE Assistant",
+          "body": ""
+        }
+      },
+      "riskClass": "class_c_high_impact",
+      "requiresApproval": true,
+      "verificationState": "AWAITING_APPROVAL",
+      "spokenResponse": "Please confirm sending an email to test@example.com.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:21:29.613Z"
+    },
+    {
+      "commandId": "cmd-b1c819ee",
+      "rawInput": "neeche scroll karo",
+      "normalizedInput": "scroll down",
+      "action": {
+        "action": "scroll",
+        "platform": "web",
+        "requires_confirmation": false,
+        "parameters": {
+          "direction": "down"
+        }
+      },
+      "riskClass": "class_a_routine",
+      "requiresApproval": false,
+      "verificationState": "COMPLETED",
+      "spokenResponse": "Scrolling down.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:21:28.916Z"
+    },
+    {
+      "commandId": "cmd-655f5a35",
+      "rawInput": "25 * 48",
+      "normalizedInput": "25 * 48",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "riskClass": "class_a_routine",
+      "requiresApproval": false,
+      "verificationState": "COMPLETED",
+      "spokenResponse": "25 * 48 = 1200.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:21:24.637Z"
+    },
+    {
+      "commandId": "cmd-cf46680a",
+      "rawInput": "send email to test@example.com",
+      "normalizedInput": "send email to test@example.com",
+      "action": {
+        "action": "send_email",
+        "platform": "web",
+        "requires_confirmation": true,
+        "parameters": {
+          "to": "test@example.com",
+          "subject": "Message via DOPE Assistant",
+          "body": ""
+        }
+      },
+      "riskClass": "class_c_high_impact",
+      "requiresApproval": true,
+      "verificationState": "AWAITING_APPROVAL",
+      "spokenResponse": "Please confirm sending an email to test@example.com.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:20:57.524Z"
+    },
+    {
+      "commandId": "cmd-8a23b5e0",
+      "rawInput": "neeche scroll karo",
+      "normalizedInput": "scroll down",
+      "action": {
+        "action": "scroll",
+        "platform": "web",
+        "requires_confirmation": false,
+        "parameters": {
+          "direction": "down"
+        }
+      },
+      "riskClass": "class_a_routine",
+      "requiresApproval": false,
+      "verificationState": "COMPLETED",
+      "spokenResponse": "Scrolling down.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:20:57.012Z"
+    },
+    {
+      "commandId": "cmd-ade676e6",
+      "rawInput": "25 * 48",
+      "normalizedInput": "25 * 48",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "riskClass": "class_a_routine",
+      "requiresApproval": false,
+      "verificationState": "COMPLETED",
+      "spokenResponse": "25 * 48 = 1200.",
+      "aiSource": "offline_fallback",
+      "timestamp": "2026-12-12T09:20:53.017Z"
+    }
+  ],
   "aliases": [
     {
       "id": "alias-study",
@@ -163,7 +601,7 @@
   ],
   "pending_pairings": [],
   "settings": {
-    "theme": "light",
+    "theme": "dark",
     "language": "auto",
     "wake_word_enabled": false,
     "wake_word_engine": "openwakeword",
@@ -171,6 +609,11 @@
     "voice_feedback_enabled": true,
     "store_history": true,
     "remote_execution_requires_approval": true,
+    "voice_gender": "female",
+    "gemini_voice_name": "Kore",
+    "voice_personality": "professional",
+    "assistant_name": "ELDORADO X",
+    "response_length": "balanced",
     "speech_rate": 1.03,
     "speech_pitch": 1,
     "tts_engine": "auto",
@@ -183,7 +626,7 @@
       "id": "conv-default",
       "title": "Primary Workspace Thread",
       "created_at": "2026-12-12T07:59:20.133Z",
-      "updated_at": "2026-12-12T08:00:07.089Z",
+      "updated_at": "2026-12-12T09:24:59.206Z",
       "turns": [
         {
           "role": "user",
@@ -198,6 +641,174 @@
           "actionName": "answer_question",
           "id": "turn-d3295221",
           "timestamp": "2026-12-12T08:00:07.089Z"
+        },
+        {
+          "role": "user",
+          "text": "25 * 48",
+          "id": "turn-6b5c6e41",
+          "timestamp": "2026-12-12T09:20:53.006Z"
+        },
+        {
+          "role": "assistant",
+          "text": "25 * 48 = 1200.",
+          "source": "offline_fallback",
+          "actionName": "answer_question",
+          "id": "turn-0a9d55be",
+          "timestamp": "2026-12-12T09:20:53.018Z"
+        },
+        {
+          "role": "user",
+          "text": "neeche scroll karo",
+          "id": "turn-c11b01be",
+          "timestamp": "2026-12-12T09:20:57.009Z"
+        },
+        {
+          "role": "assistant",
+          "text": "Scrolling down.",
+          "source": "offline_fallback",
+          "actionName": "scroll",
+          "id": "turn-45a38c11",
+          "timestamp": "2026-12-12T09:20:57.012Z"
+        },
+        {
+          "role": "user",
+          "text": "send email to test@example.com",
+          "id": "turn-f964e8c9",
+          "timestamp": "2026-12-12T09:20:57.523Z"
+        },
+        {
+          "role": "assistant",
+          "text": "Please confirm sending an email to test@example.com.",
+          "source": "offline_fallback",
+          "actionName": "send_email",
+          "id": "turn-e970ed9b",
+          "timestamp": "2026-12-12T09:20:57.525Z"
+        },
+        {
+          "role": "user",
+          "text": "25 * 48",
+          "id": "turn-aadfd9da",
+          "timestamp": "2026-12-12T09:21:24.629Z"
+        },
+        {
+          "role": "assistant",
+          "text": "25 * 48 = 1200.",
+          "source": "offline_fallback",
+          "actionName": "answer_question",
+          "id": "turn-00126a73",
+          "timestamp": "2026-12-12T09:21:24.638Z"
+        },
+        {
+          "role": "user",
+          "text": "neeche scroll karo",
+          "id": "turn-c6a372ac",
+          "timestamp": "2026-12-12T09:21:28.914Z"
+        },
+        {
+          "role": "assistant",
+          "text": "Scrolling down.",
+          "source": "offline_fallback",
+          "actionName": "scroll",
+          "id": "turn-6151fbbb",
+          "timestamp": "2026-12-12T09:21:28.916Z"
+        },
+        {
+          "role": "user",
+          "text": "send email to test@example.com",
+          "id": "turn-ccadf5a0",
+          "timestamp": "2026-12-12T09:21:29.610Z"
+        },
+        {
+          "role": "assistant",
+          "text": "Please confirm sending an email to test@example.com.",
+          "source": "offline_fallback",
+          "actionName": "send_email",
+          "id": "turn-7696dc1a",
+          "timestamp": "2026-12-12T09:21:29.613Z"
+        },
+        {
+          "role": "user",
+          "text": "25 * 48",
+          "id": "turn-697522ea",
+          "timestamp": "2026-12-12T09:22:34.033Z"
+        },
+        {
+          "role": "assistant",
+          "text": "25 * 48 = 1200.",
+          "source": "offline_fallback",
+          "actionName": "answer_question",
+          "id": "turn-75f98544",
+          "timestamp": "2026-12-12T09:22:34.038Z"
+        },
+        {
+          "role": "user",
+          "text": "neeche scroll karo",
+          "id": "turn-8797ff90",
+          "timestamp": "2026-12-12T09:22:39.224Z"
+        },
+        {
+          "role": "assistant",
+          "text": "Scrolling down.",
+          "source": "offline_fallback",
+          "actionName": "scroll",
+          "id": "turn-668c498e",
+          "timestamp": "2026-12-12T09:22:39.227Z"
+        },
+        {
+          "role": "user",
+          "text": "send email to test@example.com",
+          "id": "turn-5e9ebfe1",
+          "timestamp": "2026-12-12T09:22:39.804Z"
+        },
+        {
+          "role": "assistant",
+          "text": "Please confirm sending an email to test@example.com.",
+          "source": "offline_fallback",
+          "actionName": "send_email",
+          "id": "turn-9b9b2654",
+          "timestamp": "2026-12-12T09:22:39.809Z"
+        },
+        {
+          "role": "user",
+          "text": "25 * 48",
+          "id": "turn-7751b777",
+          "timestamp": "2026-12-12T09:24:57.886Z"
+        },
+        {
+          "role": "assistant",
+          "text": "25 * 48 = 1200.",
+          "source": "offline_fallback",
+          "actionName": "answer_question",
+          "id": "turn-26f093f6",
+          "timestamp": "2026-12-12T09:24:57.895Z"
+        },
+        {
+          "role": "user",
+          "text": "neeche scroll karo",
+          "id": "turn-1e2602d5",
+          "timestamp": "2026-12-12T09:24:58.607Z"
+        },
+        {
+          "role": "assistant",
+          "text": "Scrolling down.",
+          "source": "offline_fallback",
+          "actionName": "scroll",
+          "id": "turn-06990868",
+          "timestamp": "2026-12-12T09:24:58.610Z"
+        },
+        {
+          "role": "user",
+          "text": "send email to test@example.com",
+          "id": "turn-df47d6bc",
+          "timestamp": "2026-12-12T09:24:59.203Z"
+        },
+        {
+          "role": "assistant",
+          "text": "Please confirm sending an email to test@example.com.",
+          "source": "offline_fallback",
+          "actionName": "send_email",
+          "id": "turn-ce90cc81",
+          "timestamp": "2026-12-12T09:24:59.206Z"
         }
       ]
     }
@@ -675,6 +1286,16 @@
       "created_at": "2026-12-12T08:00:08.121Z"
     }
   ],
+  "integration_connections": {},
+  "installed_plugins": [],
+  "mcp_servers": [],
+  "openapi_connectors": [],
+  "webhook_events": [],
+  "continuity": {
+    "activeThreadId": "conv-default",
+    "activeTab": "integrations",
+    "updatedAt": "2026-12-12T09:26:31.055Z"
+  },
   "usage_metrics": {
     "gemini_requests": 0,
     "gemini_failures": 0,

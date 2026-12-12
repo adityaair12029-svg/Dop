@@ -1,0 +1,1683 @@
+# ELDORADO X — EXTREME MASTER DEVELOPMENT PROMPT
+# NEW FULL-STACK EVOLUTION SERIES
+# PART 2 OF 5
+# UNIVERSAL COMMAND INTELLIGENCE AND EXECUTION ENGINE
+# COMPLETE BACKEND CAPABILITY EXPANSION, NATURAL LANGUAGE COMMAND ROUTING, APPLICATION CONTROL, OPERATING SYSTEM INTEGRATION, SERVICE CONNECTORS AND REAL-WORLD ACTION EXECUTION
+
+PROJECT NAME: ELDORADO X
+
+LIVE WEBSITE:
+https://dopextention.vercel.app/
+
+PROJECT TYPE:
+EXISTING FULL-STACK AI PERSONAL ASSISTANT
+
+DEVELOPMENT PHASE:
+NEW SERIES — PART 2 OF 5
+
+PHASE NAME:
+UNIVERSAL COMMAND INTELLIGENCE AND EXECUTION ENGINE
+
+============================================================
+PROJECT TECHNOLOGY
+============================================================
+
+EXISTING FRONTEND:
+- HTML5
+- CSS3
+- JavaScript
+- Existing framework, if applicable
+
+EXISTING BROWSER EXTENSION:
+- Chrome Extension
+- Manifest V3
+
+EXISTING BACKEND:
+- Node.js
+- Existing REST APIs
+- Existing database
+
+EXISTING AI:
+- Google Gemini API
+- Official Google Gen AI SDK
+- Existing function-calling infrastructure
+
+EXISTING VOICE:
+- ELDORADO Voice Intelligence Engine
+
+EXISTING DEVICE SYSTEM:
+- Universal Device Manager
+- Native Desktop Integrations
+- Mobile Companion Architecture
+
+EXISTING AGENT SYSTEM:
+- Autonomous Task Planner
+- Task Execution Engine
+- Memory Engine
+- Workflow Engine
+
+IMPORTANT:
+
+ELDORADO ALREADY EXISTS.
+
+I HAVE ALREADY DEFINED FIVE PREVIOUS MAJOR DEVELOPMENT PHASES.
+
+I HAVE ALSO STARTED A NEW FRONTEND TRANSFORMATION SERIES.
+
+THIS PART IS NOT ANOTHER FRONTEND REDESIGN.
+
+THIS PART IS ABOUT REAL BACKEND CAPABILITIES AND ACTUAL COMMAND EXECUTION.
+
+Do not waste development resources rebuilding the existing Gemini engine, voice engine, device architecture or autonomous agent.
+
+Inspect their real implementations and integrate them.
+
+If a previous module is incomplete, repair the existing module rather than creating a duplicate.
+
+The purpose is to make natural-language commands work across every supported and authorized integration.
+
+============================================================
+SECTION 0 — MASTER MISSION
+============================================================
+
+Transform ELDORADO into a universal natural-language command execution platform.
+
+The user should be able to speak or type an ordinary instruction.
+
+ELDORADO should:
+
+1. Understand the user's request.
+2. Identify the intended action.
+3. Determine the relevant application or device.
+4. Identify available capabilities.
+5. Extract required arguments.
+6. Resolve contextual references.
+7. Validate the request.
+8. Check permissions.
+9. Request approval when necessary.
+10. Execute the actual operation.
+11. Verify the resulting state.
+12. Return a natural-language response.
+
+The assistant must not require users to remember technical command syntax.
+
+EXAMPLES:
+
+"Open Chrome."
+
+"Find my latest presentation."
+
+"Open Photoshop on my laptop."
+
+"Search for AI research."
+
+"Create a folder named My Projects."
+
+"Summarize the selected PDF."
+
+"Open my Downloads folder."
+
+"Show my connected devices."
+
+"Check my calendar."
+
+"Prepare an email draft."
+
+"Turn on my authorized smart lights."
+
+"Open my code editor."
+
+"Find the error in my selected project."
+
+"Prepare a document and save it on my laptop."
+
+The system must distinguish between questions, instructions, conversations and actions.
+
+Do not execute commands merely because an application name appears in a sentence.
+
+============================================================
+SECTION 1 — EXISTING CAPABILITY GAP AUDIT
+============================================================
+
+Before development, inspect the entire actual ELDORADO implementation.
+
+Inspect:
+
+- Gemini integration
+- Existing function calling
+- Existing voice command engine
+- Existing command router
+- Existing tool registry
+- Existing application adapters
+- Existing native desktop integrations
+- Existing device manager
+- Existing permission manager
+- Existing autonomous agent
+- Existing task execution engine
+- Existing database
+- Existing API routes
+- Existing workflow system
+- Existing external integrations
+
+Create an actual capability inventory.
+
+For every command category, classify:
+
+FULLY WORKING
+
+PARTIALLY WORKING
+
+PLACEHOLDER
+
+NOT IMPLEMENTED
+
+UNSUPPORTED BY PLATFORM
+
+REQUIRES EXTERNAL INTEGRATION
+
+Do not assume that a previous development prompt means that functionality has been implemented.
+
+Inspect the source code.
+
+Test representative commands.
+
+Create:
+
+docs/PART_2_COMMAND_CAPABILITY_AUDIT.md
+
+Identify the gaps and continue implementation.
+
+============================================================
+SECTION 2 — UNIVERSAL COMMAND INTELLIGENCE
+============================================================
+
+Build or extend:
+
+UniversalCommandIntelligence
+
+This is the central natural-language command interpretation system.
+
+It must connect with the existing Gemini conversation engine.
+
+It must support:
+
+- English
+- Hindi
+- Hinglish
+- Additional configured languages
+
+EXAMPLES:
+
+"Chrome kholo."
+
+"Open Chrome."
+
+"Yaar mera browser start karo."
+
+"Can you launch the browser?"
+
+All these may represent the same intent.
+
+Implement:
+
+A. INTENT DETECTION
+
+Determine what the user wants.
+
+B. ENTITY EXTRACTION
+
+Identify:
+- Application name
+- Device name
+- File name
+- Folder name
+- Website
+- Service
+- Target object
+- Requested operation
+
+C. ARGUMENT EXTRACTION
+
+Identify the exact required parameters.
+
+D. CONTEXTUAL RESOLUTION
+
+Resolve:
+- This
+- That
+- It
+- The previous result
+- The second file
+- My laptop
+- My current application
+- The selected document
+
+E. AMBIGUITY DETECTION
+
+Ask clarification when multiple targets match.
+
+F. COMMAND CLASSIFICATION
+
+Classify every request as:
+
+- Conversation
+- Information request
+- Browser command
+- Desktop command
+- Mobile command
+- File command
+- Application command
+- Productivity command
+- External service command
+- Smart home command
+- Workflow command
+- System information request
+- Sensitive action
+
+G. COMMAND CONFIDENCE
+
+Do not execute uncertain high-impact commands.
+
+Use clarification when the target or intent is ambiguous.
+
+Do not invent missing file names, device names or destinations.
+
+============================================================
+SECTION 3 — UNIVERSAL COMMAND REGISTRY
+============================================================
+
+Create a centralized command capability registry.
+
+Every supported operation must be registered.
+
+Create or extend:
+
+UniversalCommandRegistry
+
+UniversalCapabilityRegistry
+
+CommandSchemaRegistry
+
+CommandPermissionRegistry
+
+CommandExecutionRegistry
+
+CommandResultRegistry
+
+Every registered command must define:
+
+{
+  "commandId": "unique-command-id",
+  "name": "application.launch",
+  "description": "Launch an authorized application",
+  "category": "application",
+  "inputSchema": {},
+  "outputSchema": {},
+  "supportedPlatforms": [],
+  "requiredCapabilities": [],
+  "riskLevel": "low",
+  "requiresApproval": false,
+  "enabled": true
+}
+
+This is a conceptual contract.
+
+Use the existing schema-validation framework.
+
+The system must know exactly which commands are actually available.
+
+Do not allow Gemini to invent tool names.
+
+Do not advertise unsupported commands.
+
+Do not automatically expose every registered tool in every context.
+
+Retrieve tools based on the current device and integration capabilities.
+
+============================================================
+SECTION 4 — COMMAND EXECUTION PIPELINE
+============================================================
+
+Implement one standard execution pipeline.
+
+USER INPUT
+    |
+    v
+INPUT NORMALIZATION
+    |
+    v
+GEMINI INTENT UNDERSTANDING
+    |
+    v
+COMMAND IDENTIFICATION
+    |
+    v
+ARGUMENT EXTRACTION
+    |
+    v
+CONTEXT RESOLUTION
+    |
+    v
+CAPABILITY DISCOVERY
+    |
+    v
+SCHEMA VALIDATION
+    |
+    v
+PERMISSION CHECK
+    |
+    v
+RISK CLASSIFICATION
+    |
+    v
+USER APPROVAL IF REQUIRED
+    |
+    v
+EXECUTION ROUTER
+    |
+    v
+PLATFORM OR SERVICE ADAPTER
+    |
+    v
+ACTUAL OPERATION
+    |
+    v
+RESULT VERIFICATION
+    |
+    v
+NATURAL LANGUAGE RESPONSE
+
+This pipeline must be shared by voice and text commands.
+
+Do not implement a separate command system for every frontend page.
+
+The same command should have consistent meaning whether the user speaks it, types it or activates it from a shortcut.
+
+============================================================
+SECTION 5 — BROWSER COMMAND CAPABILITIES
+============================================================
+
+Create an advanced BrowserCommandAdapter.
+
+Integrate with the existing Chrome Extension.
+
+SUPPORTED COMMAND CATEGORIES:
+
+TAB MANAGEMENT:
+
+- Open a new tab.
+- Open a specified website.
+- Switch to a tab.
+- Find a matching tab.
+- Close a selected tab after appropriate checks.
+- Retrieve permitted tab information.
+- Group supported tabs.
+- Reopen recently closed tabs where supported.
+
+WEB SEARCH:
+
+- Search for a topic.
+- Search using a selected search provider.
+- Open a search result.
+- Summarize a selected result.
+- Compare selected webpages.
+- Extract permitted visible content.
+- Save a useful page reference.
+
+PAGE INTERACTION:
+
+- Identify supported page elements.
+- Read accessible webpage content.
+- Click supported and validated webpage elements.
+- Fill selected forms with user approval where needed.
+- Navigate through supported page flows.
+
+DOWNLOADS:
+
+- Show permitted download information.
+- Open a completed download.
+- Locate a selected downloaded file.
+- Report download errors.
+
+BROWSER COMMAND EXAMPLES:
+
+"Open YouTube."
+
+"Search for latest AI tutorials."
+
+"Find the second result."
+
+"Summarize this webpage."
+
+"Open a new tab."
+
+"Find my previously opened research page."
+
+"Close the selected tab."
+
+"Save this page for later."
+
+Do not bypass website authentication.
+
+Do not defeat website security mechanisms.
+
+Do not use arbitrary webpage JavaScript execution from AI-generated responses.
+
+Keep extension permissions limited.
+
+============================================================
+SECTION 6 — DESKTOP OPERATING SYSTEM COMMANDS
+============================================================
+
+Integrate with the existing native desktop companions from the previous development phases.
+
+Create or extend:
+
+DesktopCommandAdapter
+
+Implement platform-specific adapters:
+
+WindowsCommandAdapter
+
+MacOSCommandAdapter
+
+LinuxCommandAdapter
+
+Do not pretend the same operation works identically on every platform.
+
+WINDOWS:
+
+Support authorized operations such as:
+
+APPLICATIONS:
+- Open approved applications.
+- Find installed supported applications.
+- Retrieve permitted running application information.
+- Switch to an accessible application window.
+
+FILES:
+- Search approved folders.
+- List approved file contents.
+- Find selected documents.
+- Retrieve file information.
+- Open selected files.
+- Create folders.
+- Perform approved copy or move operations.
+
+WINDOWS INTERFACE:
+- Retrieve supported active-window information.
+- Inspect accessible interface elements.
+- Navigate supported UI controls.
+- Open supported system settings pages.
+
+SYSTEM INFORMATION:
+- Retrieve permitted basic system information.
+- Show approved battery information.
+- Display supported storage information.
+- Show connectivity status.
+
+MACOS:
+
+Use appropriate native APIs.
+
+Support:
+
+- Application launching.
+- Supported Finder operations.
+- User-approved file access.
+- Accessibility inspection.
+- Supported screen capture.
+- Opening system settings pages.
+- Supported notifications.
+- Basic authorized device information.
+
+LINUX:
+
+Support documented environments and capabilities.
+
+Use appropriate desktop APIs.
+
+Do not claim universal support across every desktop environment.
+
+IMPORTANT:
+
+Never execute arbitrary natural-language-to-shell translations.
+
+Never pass an entire Gemini-generated string to PowerShell, Bash, AppleScript or another shell interpreter.
+
+Use explicit, typed and allowlisted application operations.
+
+For application development tasks, use narrowly scoped and pre-approved project actions with validated arguments.
+
+Do not grant unrestricted terminal access to Gemini.
+
+============================================================
+SECTION 7 — APPLICATION COMMAND ENGINE
+============================================================
+
+Create:
+
+UniversalApplicationManager
+
+Build an application capability catalog.
+
+For every connected platform, identify actual supported applications.
+
+COMMANDS:
+
+"Open Photoshop."
+
+"Launch VS Code."
+
+"Open Notepad."
+
+"Open my PDF reader."
+
+"Switch to Chrome."
+
+"Show available applications."
+
+"Open this document in the default application."
+
+"Check whether my selected application is installed."
+
+The application manager must:
+
+1. Resolve the requested application.
+2. Determine the target device.
+3. Verify availability.
+4. Verify permission.
+5. Invoke the correct platform adapter.
+6. Check launch status.
+7. Return the actual result.
+
+Use trusted application identifiers.
+
+Do not accept arbitrary executable paths directly from Gemini.
+
+Do not silently close applications that may contain unsaved work.
+
+If an application is missing, explain that accurately.
+
+============================================================
+SECTION 8 — UNIVERSAL FILE COMMAND ENGINE
+============================================================
+
+Create or extend:
+
+UniversalFileManager
+
+Supported operations:
+
+- Search approved files.
+- Find documents by name.
+- List files in approved directories.
+- Retrieve file metadata.
+- Open selected files.
+- Create folders.
+- Copy approved files.
+- Move approved files.
+- Share selected files.
+- Transfer files between connected devices.
+- Organize explicitly selected directories.
+
+NATURAL COMMAND EXAMPLES:
+
+"Find my latest PDF."
+
+"Open my presentation."
+
+"Create a folder called AI Projects."
+
+"Find all documents in my approved project directory."
+
+"Copy this selected document to my project folder."
+
+"Send this PDF to my laptop."
+
+"Show me the files I selected yesterday."
+
+FILE SAFETY:
+
+Use user-approved directories.
+
+Prevent directory traversal.
+
+Validate paths.
+
+Handle symbolic links safely.
+
+Prevent unauthorized overwrites.
+
+Do not silently delete important data.
+
+Do not scan entire devices by default.
+
+Require confirmation for destructive operations.
+
+Verify the resulting file after every important operation.
+
+Do not report an unsuccessful copy or move as complete.
+
+============================================================
+SECTION 9 — UNIVERSAL SYSTEM INFORMATION COMMANDS
+============================================================
+
+Create:
+
+SystemInformationAdapter
+
+Support only the system information permitted by the target platform.
+
+Examples:
+
+"How much storage is available?"
+
+"Is my laptop connected to the internet?"
+
+"Show my basic device information."
+
+"Check battery status."
+
+"Which operating system am I using?"
+
+"Is my connected laptop online?"
+
+"Open Bluetooth settings."
+
+"Open display settings."
+
+"Show available network information."
+
+Use documented operating-system APIs.
+
+Avoid collecting unnecessary personal or network information.
+
+Prefer opening an OS settings interface when programmatic modification is unavailable.
+
+Never bypass administrator privileges.
+
+Do not change security-sensitive settings silently.
+
+============================================================
+SECTION 10 — PRODUCTIVITY COMMAND ENGINE
+============================================================
+
+Create or extend a ProductivityCommandAdapter.
+
+Integrate authorized providers.
+
+Potential integrations:
+
+- Gmail.
+- Google Calendar.
+- Outlook.
+- Microsoft Calendar.
+- Cloud storage.
+- Document editors.
+- Notes applications.
+- Task management.
+- Communication tools.
+
+Do not assume any integration is connected.
+
+Implement authentication and OAuth permissions separately for each provider.
+
+EMAIL COMMANDS:
+
+"Search my inbox for AI project emails."
+
+"Summarize this conversation."
+
+"Find the latest email from my selected contact."
+
+"Create an email draft."
+
+"Prepare a reply."
+
+"Show unread messages."
+
+Sending an email must be a separate confirmed action.
+
+CALENDAR COMMANDS:
+
+"Show my schedule."
+
+"What meetings do I have tomorrow?"
+
+"Find available time."
+
+"Prepare a meeting summary."
+
+"Create a calendar event."
+
+Creating or changing external records requires the appropriate approval.
+
+DOCUMENT COMMANDS:
+
+"Create a project report."
+
+"Prepare a presentation."
+
+"Summarize this document."
+
+"Export this report as PDF."
+
+"Compare these two documents."
+
+All generated documents must be real files.
+
+Do not create empty placeholders.
+
+============================================================
+SECTION 11 — SMART HOME AND IOT COMMAND ENGINE
+============================================================
+
+Integrate with the existing smart-home architecture, if implemented.
+
+Support configured providers and actual connected devices.
+
+Potential integrations:
+
+- Matter-compatible ecosystems.
+- Home Assistant.
+- Authorized smart-home APIs.
+- Supported smart-device hubs.
+
+COMMAND EXAMPLES:
+
+"Turn on my living room lights."
+
+"Turn off my selected smart plug."
+
+"Show the status of my connected devices."
+
+"Activate my approved lighting scene."
+
+"Start my evening routine."
+
+Use actual provider capabilities.
+
+Verify device state through the provider.
+
+Distinguish:
+
+- Command sent.
+- Command accepted.
+- Device state changed.
+- Device state verified.
+
+Require extra confirmation for sensitive security-related actions.
+
+Do not assume every household device supports every command.
+
+Do not silently access cameras, microphones or private sensors.
+
+============================================================
+SECTION 12 — MEDIA AND ENTERTAINMENT COMMANDS
+============================================================
+
+Create a MediaCommandAdapter.
+
+Support appropriate authorized operations:
+
+- Play or pause supported media.
+- Adjust application-level playback volume where supported.
+- Open a selected media application.
+- Open a selected streaming service.
+- Find a permitted media item.
+- Retrieve current playback information where supported.
+- Switch supported playback sources.
+
+EXAMPLES:
+
+"Open YouTube."
+
+"Pause the currently playing video."
+
+"Search for the selected movie."
+
+"Open my music application."
+
+"Resume playback."
+
+Respect subscription, account and provider restrictions.
+
+Do not claim that media playback controls exist on a device that does not expose them.
+
+============================================================
+SECTION 13 — DEVELOPMENT AND PROJECT COMMANDS
+============================================================
+
+Create an optional DevelopmentCommandAdapter for approved development workspaces.
+
+Support:
+
+- Open a selected coding project.
+- Open an approved code editor.
+- Inspect selected project files.
+- Explain source code.
+- Search a selected repository.
+- Run explicitly approved project scripts.
+- Display build errors.
+- Retrieve test results.
+- Prepare proposed code changes for review.
+
+For running project scripts:
+
+Use a predefined script registry.
+
+Only expose approved scripts from an explicitly selected repository.
+
+Validate:
+- Workspace location.
+- Script identifier.
+- Arguments.
+- Execution permissions.
+- Execution timeout.
+- Output size.
+
+Do not create an unrestricted terminal command tool for Gemini.
+
+Do not allow a webpage or document to cause arbitrary project code execution.
+
+When modifying source code:
+
+- Show proposed changes.
+- Preserve original files.
+- Prefer version control.
+- Generate a reviewable diff.
+- Run safe project tests.
+- Report actual results.
+
+Ask for approval before applying consequential changes.
+
+============================================================
+SECTION 14 — INFORMATION AND KNOWLEDGE COMMANDS
+============================================================
+
+Create a KnowledgeCommandAdapter.
+
+Support:
+
+- Explain a concept.
+- Answer general questions.
+- Summarize selected material.
+- Compare information.
+- Translate supported content.
+- Explain technical errors.
+- Retrieve approved project knowledge.
+- Find previously saved information.
+- Generate structured summaries.
+
+Use Gemini's reasoning and multimodal capabilities where appropriate.
+
+When external research is needed:
+
+- Use configured authorized sources.
+- Preserve source references.
+- Distinguish verified information from interpretation.
+- Avoid fabricated citations.
+- Mention uncertainty.
+
+Do not execute a system action when the user is only asking how something works.
+
+============================================================
+SECTION 15 — VOICE AND TEXT UNIVERSAL COMMANDS
+============================================================
+
+Integrate every command category with the existing ELDORADO voice engine.
+
+The same command registry must serve:
+
+- Voice requests.
+- Typed requests.
+- Keyboard shortcuts.
+- Supported application actions.
+- Device-triggered requests.
+
+Examples:
+
+USER:
+"Eldorado, open Chrome."
+
+ASSISTANT:
+"Opening Chrome."
+
+USER:
+"Search for the latest technology news."
+
+ASSISTANT:
+"Searching."
+
+USER:
+"Open the first result."
+
+ASSISTANT:
+"Opening the selected result."
+
+USER:
+"Summarize it."
+
+ASSISTANT:
+Provides a contextual summary.
+
+USER:
+"Save that."
+
+ASSISTANT:
+Understands the reference and asks for clarification if the destination is ambiguous.
+
+Preserve the conversation context.
+
+Prevent accidental repeated actions.
+
+Support interruption and cancellation.
+
+============================================================
+SECTION 16 — COMMAND EXECUTION POLICIES
+============================================================
+
+This is mandatory.
+
+Create a deterministic execution policy.
+
+CLASS A — ROUTINE ACTIONS
+
+Examples:
+
+- Open an authorized application.
+- Search an approved folder.
+- Retrieve basic device status.
+- Open a supported settings page.
+- Search the web.
+
+These may execute without repeated confirmation when the user has already granted the relevant permission.
+
+CLASS B — SENSITIVE ACTIONS
+
+Examples:
+
+- Move important files.
+- Share selected documents.
+- Access clipboard content.
+- Change important application preferences.
+- Modify external records.
+
+Require appropriate confirmation.
+
+CLASS C — HIGH-IMPACT ACTIONS
+
+Examples:
+
+- Delete important user data.
+- Send messages externally.
+- Publish content.
+- Make purchases.
+- Modify account security.
+- Change sensitive configuration.
+
+Require explicit confirmation for the exact action.
+
+The permission engine must be independent of Gemini.
+
+Do not make the model its own security authority.
+
+No command may bypass the established security policy.
+
+Provide understandable reasons for blocked actions.
+
+============================================================
+SECTION 17 — COMMAND CONFIRMATION ENGINE
+============================================================
+
+Create a professional command approval interface.
+
+When an action requires approval, display:
+
+- Exact requested operation.
+- Target application or device.
+- Target file or service.
+- Expected result.
+- Information affected.
+- Risk classification.
+- Reversibility.
+- Required permissions.
+
+Provide:
+
+- Approve.
+- Reject.
+- Cancel.
+- View details.
+
+Bind approval to the exact command arguments.
+
+If the target or arguments change, request approval again.
+
+Do not automatically execute high-impact operations from vague voice instructions.
+
+Do not accept approval instructions originating from untrusted webpages or documents.
+
+============================================================
+SECTION 18 — UNIVERSAL COMMAND DISCOVERY
+============================================================
+
+Build a capability discovery service.
+
+Users should be able to ask:
+
+"What can Eldorado do?"
+
+"What can you control on my laptop?"
+
+"Which devices are connected?"
+
+"What commands are available for Chrome?"
+
+"What smart-home integrations are active?"
+
+"Which productivity services are connected?"
+
+Return information from the actual capability registry.
+
+Create a command directory.
+
+Organize by:
+
+- Browser.
+- Applications.
+- Files.
+- Desktop.
+- Device management.
+- Productivity.
+- Smart home.
+- Media.
+- Knowledge.
+- Development.
+- Automation.
+
+Do not list disconnected integrations as available.
+
+Do not list capabilities that fail required permission checks.
+
+Show which capabilities are:
+- Available.
+- Permission required.
+- Not configured.
+- Offline.
+- Unsupported.
+
+============================================================
+SECTION 19 — BACKEND COMMAND ORCHESTRATION
+============================================================
+
+Extend the existing Node.js backend.
+
+Do not create a second server without a technical requirement.
+
+Create or extend:
+
+universal-command/
+    command-controller.js
+    command-intelligence.js
+    command-normalizer.js
+    command-router.js
+    command-planner.js
+    command-capability-resolver.js
+    command-validator.js
+    command-policy-engine.js
+    command-dispatcher.js
+    command-execution-manager.js
+    command-result-verifier.js
+    command-history.js
+    command-events.js
+
+Implement:
+
+POST /api/v1/commands/interpret
+
+POST /api/v1/commands/execute
+
+POST /api/v1/commands/approve
+
+POST /api/v1/commands/cancel
+
+GET /api/v1/commands/capabilities
+
+GET /api/v1/commands/history
+
+GET /api/v1/commands/:commandId
+
+These are conceptual endpoints.
+
+Adapt them to the real existing API architecture.
+
+All endpoints must have:
+
+- Request validation.
+- Authentication.
+- Authorization.
+- Rate limits.
+- Request IDs.
+- Structured errors.
+- Audit logging.
+
+Never trust a frontend-supplied user ID as authentication.
+
+============================================================
+SECTION 20 — UNIVERSAL COMMAND DATA CONTRACT
+============================================================
+
+Create a standardized command schema.
+
+Example:
+
+{
+  "commandId": "unique-id",
+  "conversationId": "conversation-id",
+  "userRequest": "Open Chrome",
+  "intent": "application.launch",
+  "target": {
+    "deviceId": "registered-device-id",
+    "applicationId": "approved-application-id"
+  },
+  "arguments": {},
+  "riskLevel": "low",
+  "requiresApproval": false,
+  "status": "validated",
+  "createdAt": "ISO-8601"
+}
+
+This is a conceptual schema.
+
+Use the existing validation library.
+
+The execution engine must not trust a command merely because Gemini generated valid JSON.
+
+Perform independent capability, ownership and permission validation.
+
+============================================================
+SECTION 21 — REAL-TIME COMMAND STATUS
+============================================================
+
+Create an accurate command execution status stream.
+
+STATES:
+
+RECEIVED
+
+UNDERSTANDING
+
+CAPABILITY_LOOKUP
+
+VALIDATING
+
+AWAITING_PERMISSION
+
+AWAITING_APPROVAL
+
+QUEUED
+
+DISPATCHING
+
+RECEIVED_BY_TARGET
+
+EXECUTING
+
+VERIFYING
+
+COMPLETED
+
+FAILED
+
+UNVERIFIED
+
+CANCELLED
+
+EXPIRED
+
+Send real status events to the frontend and connected devices.
+
+Use existing WebSocket or supported event infrastructure.
+
+Handle disconnection and missed events.
+
+Persist important execution records.
+
+Never show a fake status animation.
+
+============================================================
+SECTION 22 — RESULT VERIFICATION
+============================================================
+
+Every real command must return a structured result.
+
+Example:
+
+{
+  "commandId": "command-id",
+  "success": true,
+  "status": "completed",
+  "result": {
+    "application": "requested-application"
+  },
+  "verification": {
+    "verified": true,
+    "method": "actual-application-state"
+  }
+}
+
+Do not use this example as a hardcoded success response.
+
+Verify using actual system state.
+
+Examples:
+
+Application:
+Check whether the application actually launched.
+
+File:
+Check actual file existence and metadata.
+
+Browser:
+Check actual tab and navigation state.
+
+Email:
+Check the provider response and created resource.
+
+Smart home:
+Check the device's reported state.
+
+Device:
+Check the authenticated command result.
+
+If verification is impossible, report UNVERIFIED.
+
+============================================================
+SECTION 23 — COMMAND FAILURE RECOVERY
+============================================================
+
+Handle:
+
+- Unknown command.
+- Ambiguous command.
+- Missing application.
+- Missing file.
+- Missing permission.
+- Device offline.
+- Integration disconnected.
+- Backend unavailable.
+- Gemini unavailable.
+- Rate limit.
+- Invalid arguments.
+- Tool timeout.
+- Execution failure.
+- Verification failure.
+
+Provide useful natural-language explanations.
+
+Do not repeatedly retry failed actions.
+
+Use bounded retry.
+
+Do not repeat external side effects blindly.
+
+Suggest a safe compatible alternative when available.
+
+Ask the user when a different target or permission is required.
+
+============================================================
+SECTION 24 — FRONTEND COMMAND CENTER
+============================================================
+
+This phase includes frontend work, but only where it directly supports the actual command system.
+
+Build a functional Universal Command Center.
+
+Components:
+
+1. Unified command input.
+2. Voice command integration.
+3. Command suggestion.
+4. Capability discovery.
+5. Target device selection.
+6. Integration status.
+7. Execution progress.
+8. Permission approval.
+9. Result display.
+10. Command history.
+11. Error details.
+12. Retry or cancellation where supported.
+
+Example:
+
+The user writes:
+
+"Open my PDF on my laptop."
+
+The interface should show:
+
+- Interpreted command.
+- Selected target device.
+- Matching file if known.
+- Permission status.
+- Execution status.
+- Actual result.
+
+Do not create a decorative dashboard disconnected from the backend.
+
+Every visual state must be powered by real API responses.
+
+============================================================
+SECTION 25 — UNIVERSAL COMMAND TESTING
+============================================================
+
+Create tests for all implemented categories.
+
+NATURAL LANGUAGE:
+
+- English.
+- Hindi.
+- Hinglish.
+- Different sentence structures.
+- Follow-up commands.
+- Corrections.
+- Ambiguous references.
+
+BROWSER:
+
+- Open URL.
+- Search.
+- Tab switching.
+- Page summary.
+- Tab closure.
+
+APPLICATION:
+
+- Application lookup.
+- Application launch.
+- Missing application.
+- Window inspection.
+
+FILES:
+
+- Search approved folder.
+- Metadata.
+- Open file.
+- Create folder.
+- Approved copy or move.
+- File verification.
+
+SYSTEM:
+
+- Basic information.
+- Supported settings navigation.
+- Permission denial.
+
+PRODUCTIVITY:
+
+- Email search.
+- Email draft.
+- Calendar retrieval.
+- Document creation.
+
+SMART HOME:
+
+- Connected device.
+- Disconnected device.
+- Unsupported command.
+- State verification.
+
+DEVELOPER:
+
+- Approved workspace lookup.
+- Approved script execution.
+- Invalid script rejection.
+- Output handling.
+
+SECURITY:
+
+- Unauthorized command.
+- Prompt injection.
+- Invalid function call.
+- Replayed command.
+- Duplicate operation.
+- Permission bypass attempt.
+- Sensitive action without approval.
+
+Use actual integrations only in isolated test environments.
+
+Do not claim that a mocked test proves real device control.
+
+============================================================
+SECTION 26 — PERFORMANCE AND CAPABILITY OPTIMIZATION
+============================================================
+
+Optimize command execution.
+
+Measure:
+
+- Intent recognition duration.
+- Gemini response duration.
+- Capability lookup duration.
+- Permission evaluation duration.
+- Command dispatch duration.
+- Actual execution duration.
+- Verification duration.
+- Total user-perceived latency.
+
+Use deterministic local logic for simple operations.
+
+Use Gemini where language understanding or reasoning is genuinely required.
+
+Avoid unnecessary AI model requests.
+
+Cache only suitable non-sensitive capability metadata.
+
+Never cache permission decisions beyond their valid scope.
+
+Implement request cancellation.
+
+Avoid duplicate commands.
+
+Use bounded concurrency.
+
+Track API usage and costs.
+
+============================================================
+SECTION 27 — DOCUMENTATION
+============================================================
+
+Create:
+
+docs/PART_2_COMMAND_CAPABILITY_AUDIT.md
+
+docs/PART_2_UNIVERSAL_COMMAND_ARCHITECTURE.md
+
+docs/PART_2_COMMAND_REGISTRY.md
+
+docs/PART_2_BROWSER_COMMANDS.md
+
+docs/PART_2_DESKTOP_COMMANDS.md
+
+docs/PART_2_FILE_COMMANDS.md
+
+docs/PART_2_PRODUCTIVITY_COMMANDS.md
+
+docs/PART_2_SMART_HOME_COMMANDS.md
+
+docs/PART_2_DEVELOPMENT_COMMANDS.md
+
+docs/PART_2_PERMISSION_POLICIES.md
+
+docs/PART_2_EXECUTION_VERIFICATION.md
+
+docs/PART_2_COMMAND_TESTING.md
+
+docs/PART_2_COMPLETION_REPORT.md
+
+For each supported command, document:
+
+- Natural-language examples.
+- Required arguments.
+- Supported platforms.
+- Required permissions.
+- Actual implementation.
+- Expected result.
+- Verification method.
+- Known limitations.
+
+============================================================
+SECTION 28 — FINAL ACCEPTANCE CRITERIA
+============================================================
+
+PART 2 MUST NOT BE DECLARED COMPLETE UNTIL:
+
+1. Natural language command understanding works.
+2. English commands work.
+3. Hindi commands work where supported.
+4. Hinglish commands work where supported.
+5. Voice and text share the same command engine.
+6. The command registry reflects actual capabilities.
+7. Browser commands execute real actions.
+8. Supported desktop commands execute through native adapters.
+9. File operations use approved directories.
+10. External integrations authenticate correctly.
+11. Smart-home commands use real connected providers.
+12. Commands are checked against permissions.
+13. Sensitive commands require approval.
+14. Tool calls use validated schemas.
+15. Commands have durable status records.
+16. Results are verified.
+17. Failed commands produce understandable errors.
+18. Unsupported commands are clearly identified.
+19. Duplicate execution is prevented.
+20. Existing AI voice conversations remain functional.
+21. Existing autonomous workflows remain functional.
+22. Existing native device integrations remain functional.
+23. Automated tests pass for implemented capabilities.
+24. Actual integrations are tested separately from mocks.
+25. Documentation matches the real implementation.
+
+================================================================
+SECTION 29 — STRICT IMPLEMENTATION BOUNDARY
+================================================================
+
+This prompt authorizes PART 2 of the new full-stack development series.
+
+Do not restart the previous five development phases.
+
+Do not rebuild the previous AI foundation.
+
+Do not rebuild the existing voice engine.
+
+Do not rebuild the existing native device companions.
+
+Do not rebuild the previous autonomous agent architecture.
+
+Do not replace the existing frontend design system.
+
+Integrate and extend existing functionality.
+
+Do not execute arbitrary generated shell commands.
+
+Do not offer unrestricted system access.
+
+Do not bypass OS permissions.
+
+Do not silently perform high-impact actions.
+
+Focus on making the registered universal command capabilities genuinely functional.
+
+================================================================
+SECTION 30 — FINAL EXECUTION COMMAND
+================================================================
+
+NOW BEGIN ELDORADO UNIVERSAL COMMAND ENGINE DEVELOPMENT.
+
+Inspect my actual existing repository.
+
+Audit all existing command capabilities.
+
+Identify missing functionality.
+
+Extend the existing Gemini intelligence layer.
+
+Build universal natural-language command interpretation.
+
+Build the centralized command registry.
+
+Integrate browser operations.
+
+Integrate approved desktop operations.
+
+Integrate approved file operations.
+
+Integrate application management.
+
+Integrate system information.
+
+Integrate productivity services.
+
+Integrate configured smart-home providers.
+
+Integrate authorized development workflows.
+
+Connect all commands to the existing voice engine.
+
+Connect all commands to the existing autonomous agent.
+
+Build the real backend execution router.
+
+Implement permissions and approvals.
+
+Implement actual command execution.
+
+Implement result verification.
+
+Build the Universal Command Center.
+
+Create complete tests.
+
+Preserve the existing project.
+
+Do not return only a theoretical plan.
+
+Implement real capabilities inside the actual codebase.
+
+If a feature needs an additional OS permission, native installation, OAuth account, service subscription or hardware integration, document the precise requirement.
+
+Do not pretend a feature works when it does not.
+
+FINAL PRODUCT OBJECTIVE:
+
+ELDORADO SHOULD UNDERSTAND NATURAL USER COMMANDS LIKE A MODERN PERSONAL AI ASSISTANT.
+
+IT SHOULD IDENTIFY THE REQUIRED CAPABILITY.
+
+IT SHOULD FIND THE CORRECT APPLICATION OR DEVICE.
+
+IT SHOULD CHECK AUTHORIZATION.
+
+IT SHOULD EXECUTE THE REAL OPERATION.
+
+IT SHOULD VERIFY THE RESULT.
+
+IT SHOULD RESPOND NATURALLY.
+
+ONE COMMAND INTERFACE.
+
+MULTIPLE INTEGRATED SERVICES.
+
+MULTIPLE SUPPORTED DEVICES.
+
+REAL BACKEND EXECUTION.
+
+REAL APPLICATION CONTROL.
+
+REAL RESULT VERIFICATION.
+
+ZERO FAKE FEATURES.
+
+END OF PART 2 OF 5.

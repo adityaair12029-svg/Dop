@@ -14,6 +14,9 @@ export interface VoicePreferences {
   language: SupportedVoiceLanguage;
   micDeviceId: string;
   voiceName: string;
+  voiceGender: 'female' | 'male';
+  geminiVoiceName: 'Kore' | 'Zephyr' | 'Charon' | 'Puck' | 'Fenrir';
+  voicePersonality: 'professional' | 'friendly' | 'technical' | 'concise' | 'detailed' | 'educational';
   ttsEngine: TtsEnginePreference;
   speechRate: number;
   speechPitch: number;
@@ -24,6 +27,9 @@ export const DEFAULT_VOICE_PREFERENCES: VoicePreferences = {
   language: 'auto',
   micDeviceId: 'default',
   voiceName: 'default',
+  voiceGender: 'female',
+  geminiVoiceName: 'Kore',
+  voicePersonality: 'professional',
   ttsEngine: 'auto',
   speechRate: 1.03,
   speechPitch: 1.0,

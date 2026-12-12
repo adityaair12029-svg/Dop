@@ -1,0 +1,1925 @@
+# ELDORADO X — EXTREME MASTER DEVELOPMENT PROMPT
+# NEW FULL-STACK EVOLUTION SERIES
+# PART 3 OF 5
+# UNIVERSAL APPLICATION INTEGRATION ECOSYSTEM
+# MULTI-PROVIDER OAUTH, GOOGLE WORKSPACE, MICROSOFT 365, GITHUB, SLACK, CLOUD SERVICES, DEVELOPER CONNECTORS, SKILL REGISTRY, WEBHOOKS, DATA SYNCHRONIZATION AND THIRD-PARTY API ORCHESTRATION
+
+PROJECT NAME: ELDORADO X
+
+LIVE WEBSITE:
+https://dopextention.vercel.app/
+
+DEVELOPMENT PHASE:
+NEW FULL-STACK SERIES — PART 3
+
+PHASE TITLE:
+UNIVERSAL INTEGRATION AND CONNECTOR ECOSYSTEM
+
+PREVIOUS DEVELOPMENT PHASES:
+
+ORIGINAL ELDORADO DEVELOPMENT:
+- Gemini Core Architecture.
+- Advanced Voice Intelligence.
+- Universal Device Control.
+- Autonomous AI Agent.
+- Ultimate AI Ecosystem.
+
+NEW DEVELOPMENT SERIES:
+
+NEW PART 1:
+Premium Frontend Foundation.
+
+NEW PART 2:
+Universal Natural Language Command Intelligence and Execution Engine.
+
+CURRENT DEVELOPMENT:
+
+NEW PART 3:
+Universal External Application Integrations and Connector Ecosystem.
+
+EXISTING TECHNOLOGY:
+
+- HTML5
+- CSS3
+- JavaScript
+- Existing frontend framework
+- Chrome Extension Manifest V3
+- Node.js
+- Existing REST API
+- Existing database
+- Google Gemini API
+- @google/genai
+- Existing Universal Command Engine
+- Existing Autonomous Agent
+- Existing Authentication
+- Existing Voice System
+
+IMPORTANT:
+
+THIS IS AN EXISTING PRODUCT UPGRADE.
+
+Do not create a new application.
+
+Do not rebuild the existing command engine.
+
+Do not rebuild the existing Gemini integration.
+
+Do not recreate the existing voice engine.
+
+Do not recreate the task planner.
+
+Do not recreate the database architecture.
+
+Do not destroy existing functionality.
+
+Do not replace working components unnecessarily.
+
+This phase must extend the existing ELDORADO system by adding real connections to external services and applications.
+
+THE MAIN GOAL:
+
+Make ELDORADO capable of connecting to authorized applications, retrieving permitted information, performing supported operations, synchronizing relevant data and making those integrations available through the already existing Universal Command Engine.
+
+================================================================
+SECTION 0 — NON-NEGOTIABLE DEVELOPMENT RULES
+================================================================
+
+1. Inspect the complete current repository.
+2. Inspect the Part 2 Universal Command Engine.
+3. Reuse the existing backend.
+4. Reuse the existing authentication architecture.
+5. Reuse the existing permission engine.
+6. Reuse the existing task execution architecture.
+7. Reuse the existing tool registry.
+8. Reuse the existing conversation engine.
+9. Build real API integrations.
+10. Use official provider APIs.
+11. Use official OAuth authorization flows.
+12. Never expose permanent provider credentials in the frontend.
+13. Never store OAuth tokens in ordinary browser local storage.
+14. Use the minimum required OAuth permissions.
+15. Allow the user to disconnect any integration.
+16. Support token expiration and refresh.
+17. Verify API results.
+18. Handle provider rate limits.
+19. Do not create fake connected statuses.
+20. Do not generate placeholder integration success messages.
+21. Do not claim API access before authentication is completed.
+22. Do not automatically authorize external communication.
+23. Do not silently access private account data.
+24. Do not use undocumented endpoints as a substitute for official APIs.
+25. Preserve existing production data.
+26. Maintain Vercel compatibility.
+27. Test every implemented connector.
+28. Document missing external credentials.
+29. Keep each provider independent.
+30. Never confuse a registered connector with an authenticated connector.
+
+================================================================
+SECTION 1 — COMPLETE CONNECTOR GAP AUDIT
+================================================================
+
+Inspect the existing ELDORADO project.
+
+Determine whether any external integrations already exist.
+
+Inspect:
+
+- Existing OAuth implementation.
+- Google authentication.
+- Gemini authentication.
+- Gmail integration.
+- Google Calendar integration.
+- Google Drive integration.
+- Microsoft integrations.
+- GitHub integrations.
+- Slack integrations.
+- Cloud storage integrations.
+- Existing integration settings.
+- Existing API credentials.
+- Existing tool definitions.
+- Existing connector registration.
+- Existing webhook handling.
+- Existing database tables.
+- Existing synchronization jobs.
+
+Create:
+
+docs/PART_3_CONNECTOR_AUDIT.md
+
+For every integration identify:
+
+- Implementation status.
+- Authentication method.
+- Connected account status.
+- Required credentials.
+- Required permissions.
+- Existing API endpoints.
+- Existing operations.
+- Missing operations.
+- Error-handling quality.
+- Security weaknesses.
+- Test coverage.
+
+Classify each feature:
+
+CONNECTED_AND_VERIFIED
+
+IMPLEMENTED_BUT_NOT_CONNECTED
+
+PARTIALLY_IMPLEMENTED
+
+NOT_IMPLEMENTED
+
+BLOCKED_BY_CONFIGURATION
+
+UNSUPPORTED
+
+Do not assume a previous development prompt means the provider is already integrated.
+
+After auditing, proceed with real development.
+
+================================================================
+SECTION 2 — UNIVERSAL CONNECTOR ARCHITECTURE
+================================================================
+
+Create a centralized integration framework.
+
+Suggested architecture:
+
+backend/
+    src/
+        integrations/
+            integration-manager.js
+            integration-registry.js
+            integration-manifest.js
+            integration-validator.js
+            integration-status.js
+            integration-health.js
+            integration-events.js
+            integration-permissions.js
+            integration-auth.js
+            integration-secrets.js
+            integration-errors.js
+            integration-logger.js
+            integration-migrations.js
+
+            oauth/
+                oauth-manager.js
+                oauth-state.js
+                oauth-callback.js
+                oauth-token-manager.js
+                oauth-refresh.js
+                oauth-revocation.js
+                oauth-pkce.js
+
+            providers/
+                google/
+                microsoft/
+                github/
+                slack/
+                notion/
+                generic/
+
+            sync/
+                sync-manager.js
+                sync-scheduler.js
+                sync-cursor.js
+                sync-conflict-resolver.js
+                sync-history.js
+
+            webhooks/
+                webhook-manager.js
+                webhook-validator.js
+                webhook-events.js
+                webhook-delivery.js
+
+            connectors/
+                connector-base.js
+                connector-loader.js
+                connector-capabilities.js
+                connector-health.js
+
+Adapt this structure to the current repository.
+
+Do not create duplicate files where similar functionality already exists.
+
+Each provider must have an independent adapter.
+
+Never put all provider-specific logic inside one enormous controller.
+
+ARCHITECTURAL PRINCIPLE:
+
+ELDORADO COMMAND ENGINE
+        |
+        v
+EXISTING TOOL REGISTRY
+        |
+        v
+INTEGRATION CAPABILITY REGISTRY
+        |
+        v
+CONNECTOR MANAGER
+        |
+        v
+PROVIDER AUTHENTICATION
+        |
+        v
+PROVIDER ADAPTER
+        |
+        v
+OFFICIAL PROVIDER API
+        |
+        v
+VALIDATED RESULT
+        |
+        v
+EXISTING COMMAND EXECUTION SYSTEM
+
+The Part 2 command engine remains responsible for understanding user instructions and selecting authorized capabilities.
+
+Part 3 supplies the real external service capabilities.
+
+Do not create a second command interpretation system.
+
+================================================================
+SECTION 3 — CONNECTOR CONTRACT
+================================================================
+
+Create a standardized connector interface.
+
+Every provider adapter must implement the applicable methods.
+
+Conceptual interface:
+
+Connector:
+
+- getMetadata()
+- getCapabilities()
+- getConnectionStatus()
+- beginAuthorization()
+- handleAuthorizationCallback()
+- refreshCredentials()
+- validateConnection()
+- executeOperation()
+- retrieveResource()
+- synchronizeResources()
+- disconnect()
+- revokeAuthorization()
+- getHealthStatus()
+
+Not every provider supports every operation.
+
+Unsupported functions must return a standardized unsupported-capability result.
+
+CONNECTOR MANIFEST:
+
+{
+  "connectorId": "provider-unique-id",
+  "name": "Provider Name",
+  "version": "1.0.0",
+  "category": "productivity",
+  "provider": "provider-identifier",
+  "supportedPlatforms": [
+    "web",
+    "desktop"
+  ],
+  "authentication": {
+    "type": "oauth2"
+  },
+  "capabilities": [],
+  "permissions": [],
+  "status": "available"
+}
+
+Use the project's actual validated schema.
+
+A connector must have a clearly defined identity.
+
+Do not register an integration as connected until its authorization and connection checks succeed.
+
+================================================================
+SECTION 4 — OAUTH 2.0 SECURITY ENGINE
+================================================================
+
+Build a proper account authorization architecture.
+
+Use supported OAuth 2.0 flows appropriate to each provider.
+
+For server-backed integrations, evaluate authorization-code flows with appropriate PKCE support where required.
+
+Implement:
+
+- Authorization initiation.
+- Random state generation.
+- State expiration.
+- State validation.
+- Redirect validation.
+- Authorization callback.
+- Authorization-code exchange.
+- Token storage.
+- Access-token refresh.
+- Refresh-token rotation where supported.
+- Permission tracking.
+- Token revocation.
+- Disconnect handling.
+- Reauthentication.
+
+SECURITY REQUIREMENTS:
+
+A. OAUTH STATE
+
+Generate a cryptographically secure state value.
+
+Bind it to the intended user and authorization session.
+
+Reject missing, invalid or expired states.
+
+Prevent authorization CSRF.
+
+B. CALLBACK VALIDATION
+
+Validate provider identity and exact expected redirect configuration.
+
+Reject unexpected redirect URLs.
+
+C. TOKEN EXCHANGE
+
+Perform exchanges in the secure backend where appropriate.
+
+Never expose client secrets to browser JavaScript.
+
+D. TOKEN STORAGE
+
+Encrypt long-lived credentials at rest.
+
+Use an appropriate secret-management or key-management mechanism.
+
+Never store provider refresh tokens inside:
+
+- Chrome local storage.
+- Frontend JavaScript.
+- HTML.
+- Browser-readable configuration.
+- Public API responses.
+- Logs.
+
+E. TOKEN REFRESH
+
+Refresh only when appropriate.
+
+Handle expiration and provider rejection.
+
+Avoid multiple concurrent refresh requests for the same credential.
+
+F. TOKEN REVOCATION
+
+Provide a user-controlled disconnect operation.
+
+Revoke provider authorization when supported.
+
+Delete or invalidate stored credentials according to the provider's documented process.
+
+G. USER CONTROL
+
+Show:
+
+- Connected account.
+- Requested permissions.
+- Granted permissions.
+- Connection date.
+- Last successful sync.
+- Connection status.
+- Disconnect option.
+
+Do not request broad account access merely for convenience.
+
+================================================================
+SECTION 5 — GOOGLE WORKSPACE INTEGRATION
+================================================================
+
+Build a complete Google Workspace integration suite.
+
+Use official Google APIs.
+
+Provider modules:
+
+GoogleOAuthProvider
+
+GmailConnector
+
+GoogleCalendarConnector
+
+GoogleDriveConnector
+
+GoogleDocsConnector
+
+GoogleSheetsConnector
+
+GoogleContactsConnector where appropriate and authorized.
+
+Use official API documentation before implementing provider operations.
+
+A. GOOGLE ACCOUNT AUTHORIZATION
+
+Create a server-side OAuth flow.
+
+Support:
+
+- User sign-in.
+- Authorization callback.
+- Scoped access.
+- Access-token refresh.
+- Credential persistence.
+- Account disconnection.
+- Token revocation where supported.
+
+Use the minimum required Google OAuth scopes.
+
+Separate read-only access from modification permissions.
+
+Understand that sensitive and restricted scopes may require additional Google verification.
+
+Do not request full Google account access for a single small task.
+
+B. GMAIL CONNECTOR
+
+Implement real Gmail API integration.
+
+READ CAPABILITIES:
+
+- Retrieve permitted message metadata.
+- List messages.
+- Search messages using supported Gmail query syntax.
+- Read authorized message content.
+- Retrieve thread information.
+- Retrieve labels.
+- Identify unread messages where supported.
+
+WRITE CAPABILITIES:
+
+- Create email drafts.
+- Edit authorized drafts.
+- Retrieve drafts.
+- Delete selected drafts where supported.
+
+COMMUNICATION CAPABILITIES:
+
+Sending emails is a separate high-impact operation.
+
+Do not automatically send emails because Gemini generated a message.
+
+Require the user's explicit confirmation of the exact recipient, subject and body before sending.
+
+GMAIL COMMAND EXAMPLES:
+
+"Show my latest unread emails."
+
+"Find emails about my AI project."
+
+"Summarize this conversation."
+
+"Create a reply draft."
+
+"Find messages from my selected contact."
+
+"Show important emails from today."
+
+"Prepare a response but don't send it."
+
+All outputs must come from real Gmail API responses.
+
+Preserve message identifiers and thread references.
+
+Do not invent sender information or email contents.
+
+C. GOOGLE CALENDAR CONNECTOR
+
+Integrate the official Calendar API.
+
+Support:
+
+- Retrieve calendars.
+- Retrieve events.
+- Search events.
+- List upcoming events.
+- Retrieve event details.
+- Retrieve supported availability information.
+- Create approved calendar events.
+- Modify selected authorized events.
+- Cancel selected events where supported.
+
+CALENDAR COMMAND EXAMPLES:
+
+"What meetings do I have tomorrow?"
+
+"Show my events for this week."
+
+"Find available time."
+
+"Prepare a meeting summary."
+
+"Create a meeting draft."
+
+"Reschedule my selected event."
+
+Creating, updating or deleting calendar events must use the existing approval system where appropriate.
+
+Display the actual time zone.
+
+Do not infer ambiguous event dates.
+
+D. GOOGLE DRIVE CONNECTOR
+
+Integrate Google Drive API.
+
+Support:
+
+- List authorized files.
+- Search authorized files.
+- Retrieve file metadata.
+- Retrieve supported file contents.
+- Upload user-approved files.
+- Create folders.
+- Create authorized documents.
+- Move files with permission.
+- Share files through supported permission settings.
+- Download authorized files.
+
+Use Google Picker or appropriate file-selection mechanisms where practical.
+
+Prefer restricted file scopes such as file-specific access when they satisfy the feature requirements.
+
+Avoid unrestricted full-Drive access unless genuinely necessary and properly verified.
+
+Do not publish private file links publicly.
+
+E. GOOGLE DOCS CONNECTOR
+
+Support:
+
+- Create documents.
+- Retrieve supported document content.
+- Update selected documents.
+- Append approved content.
+- Format supported document sections.
+- Generate reports.
+
+Verify the actual returned document ID and content.
+
+F. GOOGLE SHEETS CONNECTOR
+
+Support:
+
+- Read authorized spreadsheets.
+- Retrieve selected ranges.
+- Create approved spreadsheets.
+- Update selected ranges.
+- Append authorized rows.
+- Retrieve metadata.
+
+Do not silently overwrite existing data.
+
+Show a preview for substantial changes.
+
+G. GOOGLE INTEGRATION STATUS
+
+Build individual connection records.
+
+A connected Gmail account must not automatically imply that Drive and Calendar permissions have been granted.
+
+Track scopes separately.
+
+================================================================
+SECTION 6 — MICROSOFT 365 INTEGRATION
+================================================================
+
+Create a Microsoft integration suite using Microsoft Graph.
+
+Provider architecture:
+
+MicrosoftOAuthProvider
+
+OutlookMailConnector
+
+OutlookCalendarConnector
+
+OneDriveConnector
+
+MicrosoftToDoConnector
+
+MicrosoftTeamsConnector where supported.
+
+AUTHENTICATION:
+
+Use the official Microsoft identity platform.
+
+Use the appropriate delegated permissions for actions performed on behalf of the signed-in user.
+
+Do not request application-wide permissions for ordinary personal assistant functionality unless a separately justified and appropriately authorized scenario requires them.
+
+Support:
+
+- OAuth authorization.
+- Token storage.
+- Token renewal.
+- Account identification.
+- Connection status.
+- Revocation or disconnection.
+- Permission inspection.
+
+A. OUTLOOK MAIL
+
+Capabilities:
+
+- Search authorized email.
+- Retrieve message metadata.
+- Read selected messages.
+- Retrieve conversations where supported.
+- Create drafts.
+- Reply drafts.
+- Send confirmed messages.
+
+B. OUTLOOK CALENDAR
+
+Capabilities:
+
+- Retrieve calendars.
+- Retrieve events.
+- Search events.
+- Create approved events.
+- Modify selected events.
+- Retrieve supported availability.
+
+C. ONEDRIVE
+
+Capabilities:
+
+- Search approved files.
+- Retrieve metadata.
+- Read supported content.
+- Upload approved files.
+- Download approved files.
+- Create folders.
+- Update authorized documents.
+
+D. MICROSOFT TODO
+
+Capabilities:
+
+- List tasks.
+- Retrieve task details.
+- Create tasks.
+- Update authorized tasks.
+- Mark selected tasks complete.
+
+E. MICROSOFT TEAMS
+
+Where official APIs and tenant permissions allow:
+
+- Retrieve supported team information.
+- Access permitted channel metadata.
+- Retrieve authorized message information.
+- Create approved message drafts.
+- Perform supported communication actions.
+
+Respect tenant policies and administrator consent requirements.
+
+Do not claim access to a Teams workspace without successful authorization.
+
+================================================================
+SECTION 7 — GITHUB DEVELOPER INTEGRATION
+================================================================
+
+Build a dedicated GitHub App integration.
+
+Do not use one unrestricted personal access token as the entire architecture.
+
+Use the GitHub App model where suitable.
+
+Create:
+
+GitHubAppConnector
+
+GitHubRepositoryAdapter
+
+GitHubIssuesAdapter
+
+GitHubPullRequestAdapter
+
+GitHubActionsAdapter where authorized.
+
+CAPABILITIES:
+
+REPOSITORIES:
+
+- List accessible repositories.
+- Retrieve repository metadata.
+- Search authorized repositories.
+- Retrieve supported branch information.
+- Retrieve permitted file contents.
+
+ISSUES:
+
+- List issues.
+- Search issues.
+- Retrieve issue details.
+- Create issue drafts or approved issues.
+- Update authorized issues.
+
+PULL REQUESTS:
+
+- List pull requests.
+- Retrieve details.
+- Summarize changes.
+- Review approved diffs.
+- Prepare review comments.
+
+ACTIONS:
+
+- Retrieve supported workflow information.
+- Retrieve execution results.
+- Monitor approved workflow status.
+
+GITHUB COMMAND EXAMPLES:
+
+"Show my repositories."
+
+"Summarize the latest changes."
+
+"Find open issues."
+
+"Explain this pull request."
+
+"Show the latest workflow status."
+
+"Prepare an issue describing this bug."
+
+"Review the selected code changes."
+
+REPOSITORY SAFETY:
+
+- Restrict installation access to approved repositories.
+- Request the minimum required repository permissions.
+- Use short-lived installation access tokens.
+- Respect token expiration.
+- Preserve repository identifiers.
+- Verify write operations.
+
+Do not automatically merge pull requests.
+
+Do not publish code changes.
+
+Do not dispatch arbitrary workflows.
+
+Require approval for external or repository-changing operations.
+
+Never execute untrusted repository code merely because it was retrieved.
+
+================================================================
+SECTION 8 — SLACK INTEGRATION
+================================================================
+
+Create:
+
+SlackOAuthProvider
+
+SlackWorkspaceConnector
+
+SlackChannelAdapter
+
+SlackMessageAdapter
+
+SlackUserAdapter where supported.
+
+Use official Slack Web API and Events API documentation.
+
+AUTHORIZATION:
+
+Use OAuth 2.0 installation flows.
+
+Distinguish bot scopes from user scopes.
+
+Request only the specific scopes required.
+
+Do not attempt to access channels or content outside granted permissions.
+
+CAPABILITIES:
+
+- Identify authorized workspace.
+- Retrieve permitted channel information.
+- Search accessible messages where supported.
+- Retrieve selected thread information.
+- Summarize selected conversations.
+- Retrieve supported user information.
+- Prepare message drafts.
+- Send approved messages.
+- Handle supported incoming events.
+
+COMMAND EXAMPLES:
+
+"Summarize my selected Slack channel."
+
+"Find the latest project discussion."
+
+"Show messages mentioning my selected project."
+
+"Prepare a reply."
+
+"Find unanswered questions."
+
+"Summarize this thread."
+
+Sending messages requires the existing confirmation policy.
+
+Do not retrieve private channels without appropriate access.
+
+Do not pretend an app can access messages unavailable to its granted scopes.
+
+================================================================
+SECTION 9 — NOTION AND KNOWLEDGE WORKSPACE CONNECTOR
+================================================================
+
+Build an optional Notion connector using officially documented APIs.
+
+Support only available and authorized capabilities.
+
+Potential capabilities:
+
+- Retrieve selected pages.
+- Search authorized workspace content.
+- Retrieve supported databases.
+- Create approved pages.
+- Append content.
+- Update permitted blocks.
+- Retrieve metadata.
+
+Require the user to explicitly grant workspace or page access according to Notion's authorization model.
+
+Do not claim access to every workspace page automatically.
+
+COMMAND EXAMPLES:
+
+"Find my project notes."
+
+"Summarize this selected page."
+
+"Create a meeting notes page."
+
+"Add this approved summary to my project notes."
+
+Verify page creation and updates through actual API responses.
+
+================================================================
+SECTION 10 — UNIFIED ACCOUNT AND CONNECTOR MANAGER
+================================================================
+
+Build a complete integration dashboard backend.
+
+Create:
+
+IntegrationAccountManager
+
+IntegrationConnectionRegistry
+
+ProviderPermissionManager
+
+IntegrationHealthManager
+
+IntegrationUsageManager
+
+IntegrationRevocationManager
+
+Every connected account must be separately identifiable.
+
+Example:
+
+{
+  "connectionId": "unique-connection-id",
+  "provider": "google",
+  "service": "gmail",
+  "accountIdentifier": "privacy-safe-account-reference",
+  "status": "connected",
+  "grantedScopes": [],
+  "lastVerifiedAt": "ISO-8601",
+  "lastSuccessfulSync": null,
+  "credentialStatus": "valid"
+}
+
+Do not return access tokens or refresh tokens to the frontend.
+
+Provide account-level management.
+
+Support:
+
+- Connect account.
+- Reauthenticate.
+- View granted permissions.
+- Check connection.
+- Disconnect service.
+- Revoke authorization.
+- View connection errors.
+- Retry supported synchronization.
+
+Allow one provider account to have independent services and permissions.
+
+A Google account connected to Gmail does not automatically enable every Google service.
+
+================================================================
+SECTION 11 — TOKEN VAULT AND CREDENTIAL SECURITY
+================================================================
+
+Create a secure provider credential architecture.
+
+Do not place credentials in:
+
+- Browser local storage.
+- Chrome storage.
+- HTML.
+- JavaScript bundles.
+- Public environment variables.
+- Frontend API responses.
+- Plaintext logs.
+
+Use a secure server-side credential vault.
+
+Implement:
+
+- Encryption at rest.
+- Key rotation strategy.
+- Access controls.
+- Token expiration.
+- Token refresh.
+- Refresh concurrency protection.
+- Token revocation.
+- Account ownership checks.
+- Credential auditing.
+
+Prefer managed key storage where available.
+
+If a managed KMS is unavailable, implement an appropriately documented envelope-encryption strategy using secrets held outside the source repository.
+
+Separate provider client secrets from user tokens.
+
+Use different credential namespaces for development, staging and production.
+
+Never print secrets in logs or error messages.
+
+================================================================
+SECTION 12 — INTEGRATION CAPABILITY MAPPING
+================================================================
+
+Each connector must register real capabilities with the existing Part 2 Universal Command Engine.
+
+Example:
+
+Google Gmail capabilities:
+
+gmail.messages.list
+
+gmail.messages.search
+
+gmail.messages.get
+
+gmail.drafts.create
+
+gmail.drafts.update
+
+gmail.messages.send.confirmed
+
+Google Calendar capabilities:
+
+calendar.events.list
+
+calendar.events.get
+
+calendar.events.create
+
+calendar.events.update
+
+Microsoft capabilities:
+
+outlook.messages.search
+
+outlook.calendar.list
+
+onedrive.files.search
+
+github.repositories.list
+
+github.issues.create
+
+slack.messages.search
+
+notion.pages.create
+
+These are conceptual tool names.
+
+Use exact real provider operations and validated schemas.
+
+For every capability register:
+
+- Provider.
+- Operation.
+- Required scope.
+- Input schema.
+- Output schema.
+- Rate limits.
+- Retry policy.
+- Risk classification.
+- Approval requirement.
+- Verification strategy.
+
+Do not implement a second command parser.
+
+The existing command system must discover and invoke the newly registered capabilities.
+
+================================================================
+SECTION 13 — DATA NORMALIZATION AND UNIFIED RESULT MODELS
+================================================================
+
+Create a standardized internal representation for external data.
+
+Do not directly mix every provider's unique API response format throughout the application.
+
+Build adapters that normalize suitable data.
+
+COMMON EMAIL MODEL:
+
+{
+  "messageId": "provider-message-id",
+  "provider": "gmail",
+  "subject": "Example subject",
+  "sender": "authorized-sender-reference",
+  "receivedAt": "ISO-8601",
+  "threadId": "provider-thread-id",
+  "isRead": true,
+  "sourceReference": "provider-resource-reference"
+}
+
+COMMON EVENT MODEL:
+
+{
+  "eventId": "provider-event-id",
+  "provider": "google-calendar",
+  "title": "Meeting",
+  "startTime": "ISO-8601",
+  "endTime": "ISO-8601",
+  "timeZone": "selected-time-zone",
+  "sourceReference": "provider-resource-reference"
+}
+
+COMMON FILE MODEL:
+
+{
+  "fileId": "provider-file-id",
+  "provider": "google-drive",
+  "name": "document.pdf",
+  "mimeType": "application/pdf",
+  "size": 0,
+  "modifiedAt": "ISO-8601",
+  "sourceReference": "provider-resource-reference"
+}
+
+These are conceptual contracts.
+
+Preserve provider-native identifiers and required metadata.
+
+Do not fabricate data missing from the provider response.
+
+Clearly identify which provider supplied information.
+
+================================================================
+SECTION 14 — DATA SYNCHRONIZATION ENGINE
+================================================================
+
+Build a safe integration synchronization architecture.
+
+Create:
+
+IntegrationSyncManager
+
+IncrementalSyncEngine
+
+SyncCursorManager
+
+SyncHistoryManager
+
+SyncConflictResolver
+
+SyncRetryManager
+
+Features:
+
+- Initial synchronization.
+- Incremental synchronization.
+- Cursor-based pagination where supported.
+- Delta synchronization where supported.
+- Provider change tracking.
+- Sync checkpoints.
+- Retry.
+- Error recovery.
+- Duplicate detection.
+- Conflict handling.
+- Sync cancellation.
+
+Do not repeatedly download entire accounts unnecessarily.
+
+Use provider-specific pagination and change tracking mechanisms.
+
+Maintain source identifiers.
+
+Do not automatically overwrite user-managed local data with external updates.
+
+Identify data ownership.
+
+Distinguish:
+
+- Provider-owned data.
+- ELDORADO-generated data.
+- User-edited cached metadata.
+- Temporary synchronization records.
+
+Do not assume synchronization is bidirectional unless both systems support it and a safe conflict strategy exists.
+
+================================================================
+SECTION 15 — WEBHOOK AND EVENT INTEGRATION
+================================================================
+
+Create a webhook infrastructure.
+
+Support provider webhooks only when officially available.
+
+Implement:
+
+- Webhook registration.
+- Verification.
+- Signature checking.
+- Event validation.
+- Replay protection.
+- Timestamp validation.
+- Idempotency.
+- Event queuing.
+- Delivery retry.
+- Provider-specific subscription renewal.
+- Subscription expiration monitoring.
+
+Do not trust webhook payloads merely because they arrive at a public endpoint.
+
+Verify their origin using the provider's documented process.
+
+Do not allow unauthenticated webhook events to execute sensitive operations directly.
+
+Webhook events must be treated as notifications of external state changes.
+
+The application must independently retrieve and validate relevant data before performing consequential follow-up operations.
+
+================================================================
+SECTION 16 — CONNECTOR HEALTH AND DIAGNOSTICS
+================================================================
+
+Build a proper integration health manager.
+
+Possible states:
+
+AVAILABLE
+
+NOT_CONNECTED
+
+CONNECTING
+
+CONNECTED
+
+DEGRADED
+
+AUTHENTICATION_EXPIRED
+
+PERMISSION_REVOKED
+
+RATE_LIMITED
+
+PROVIDER_UNAVAILABLE
+
+CONFIGURATION_REQUIRED
+
+ERROR
+
+The dashboard must report actual connection state.
+
+Track:
+
+- Last successful API call.
+- Last failed call.
+- Last synchronization.
+- Provider error code.
+- Expiring credentials.
+- Missing permissions.
+- Rate-limit responses.
+- Webhook subscription status.
+
+Do not use a successful OAuth callback as the only proof that an integration works.
+
+Run a safe provider connection validation.
+
+Do not make unnecessary provider API calls.
+
+================================================================
+SECTION 17 — RETRY AND RATE-LIMIT MANAGEMENT
+================================================================
+
+Every connector must handle provider limits responsibly.
+
+Implement:
+
+- Retry-After handling.
+- Bounded exponential backoff.
+- Jitter where appropriate.
+- Provider quotas.
+- Per-account request limits.
+- Per-provider concurrency limits.
+- Request deduplication.
+- Idempotency where supported.
+
+Never retry indefinitely.
+
+Do not repeat external communication actions automatically.
+
+Respect provider-specific rate limits and API policies.
+
+Use appropriate request caching for non-sensitive resources.
+
+Do not use expired or invalid credentials repeatedly.
+
+================================================================
+SECTION 18 — DEVELOPER CONNECTOR SDK
+================================================================
+
+Create an integration SDK for future developers.
+
+The purpose is to let developers extend ELDORADO with additional services.
+
+Create:
+
+developer-sdk/
+    connector-interface/
+    schemas/
+    authentication/
+    capability-manifest/
+    permission-system/
+    event-system/
+    testing/
+    examples/
+    documentation/
+
+Provide:
+
+- Connector manifest.
+- Authentication interface.
+- Capability declaration.
+- Operation registration.
+- Schema validation.
+- Result handling.
+- Error contracts.
+- Version compatibility.
+- Test utilities.
+
+A connector must explicitly request permissions.
+
+Never allow a new connector to inherit all user permissions.
+
+Do not execute untrusted third-party code inside the privileged Chrome Extension context.
+
+Use appropriately isolated execution architecture if executable plugins are supported.
+
+For the initial developer SDK, prefer reviewed, registered and server-managed connectors.
+
+================================================================
+SECTION 19 — INTEGRATION MANAGEMENT INTERFACE
+================================================================
+
+Connect the backend integration system to the existing ELDORADO UI.
+
+Do not redesign the whole website.
+
+Create a functional Integrations Center.
+
+SECTIONS:
+
+1. Available integrations.
+2. Connected integrations.
+3. Disconnected integrations.
+4. Connection permissions.
+5. Recent activity.
+6. Sync status.
+7. Provider health.
+8. Authentication errors.
+9. Disconnect controls.
+10. Reauthorization controls.
+
+Each provider card must show:
+
+- Provider identity.
+- Available services.
+- Actual connection state.
+- Granted scopes or permission summary.
+- Last successful connection.
+- Supported actions.
+- Connect button.
+- Disconnect button.
+
+Do not show fake connection badges.
+
+When a provider is disconnected, explain the state.
+
+When additional permissions are needed, request only the missing scopes.
+
+Provide a detailed permission explanation before authorization.
+
+================================================================
+SECTION 20 — USER DATA CONTROL
+================================================================
+
+Implement an integration privacy center.
+
+Allow the user to inspect:
+
+- Connected accounts.
+- Connected services.
+- Granted permissions.
+- Stored provider credentials status.
+- Synchronized data categories.
+- Data retention settings.
+- Recently accessed provider resources.
+- Sync history.
+- Disconnected accounts.
+
+Allow users to:
+
+- Disconnect an account.
+- Revoke access where supported.
+- Stop synchronization.
+- Delete ELDORADO-managed cached records.
+- Remove stored credentials.
+- Export relevant user-owned metadata.
+
+Clearly distinguish deleting ELDORADO cached data from deleting the original provider resource.
+
+Do not delete original Gmail, Drive, Calendar or Microsoft data merely because the user disconnects an integration.
+
+================================================================
+SECTION 21 — COMMAND ENGINE INTEGRATION
+================================================================
+
+Integrate all newly built connectors with the existing Part 2 command system.
+
+Do not rebuild command understanding.
+
+Example flow:
+
+USER:
+
+"Summarize my latest Gmail conversation."
+
+EXISTING PART 2 COMMAND ENGINE:
+
+Interprets the request.
+
+CONNECTOR DISCOVERY:
+
+Finds Gmail message retrieval capability.
+
+AUTHORIZATION:
+
+Checks Gmail connection and permissions.
+
+EXECUTION:
+
+Retrieves the permitted conversation.
+
+RESULT NORMALIZATION:
+
+Converts provider data into the unified internal representation.
+
+GEMINI:
+
+Summarizes the retrieved content.
+
+RESULT VERIFICATION:
+
+Confirms that the source content was actually retrieved.
+
+RESPONSE:
+
+Returns the summary and source reference.
+
+Another example:
+
+USER:
+
+"Find my latest GitHub issues and prepare a report."
+
+The command engine should:
+
+1. Understand the request.
+2. Discover the GitHub connector.
+3. Check repository access.
+4. Retrieve authorized issues.
+5. Normalize the data.
+6. Prepare the report.
+7. Return the report.
+
+Do not create an alternative natural-language command interpreter.
+
+================================================================
+SECTION 22 — SECURITY TESTING
+================================================================
+
+Create comprehensive security tests.
+
+OAUTH:
+
+- Invalid state.
+- Expired state.
+- Incorrect redirect.
+- Replayed authorization code.
+- Token expiration.
+- Refresh failure.
+- Revocation.
+- Missing permissions.
+
+GOOGLE:
+
+- Restricted scope handling.
+- Missing Gmail permission.
+- Missing Drive permission.
+- Account mismatch.
+- Invalid resource access.
+
+MICROSOFT:
+
+- Delegated permission denial.
+- Expired token.
+- Tenant restrictions.
+- Unauthorized resource access.
+
+GITHUB:
+
+- Unauthorized repository.
+- Expired installation token.
+- Excessive repository access.
+- Missing permission.
+
+SLACK:
+
+- Missing bot scope.
+- Missing user scope.
+- Unavailable channel.
+- Revoked installation.
+
+WEBHOOK:
+
+- Invalid signature.
+- Replayed event.
+- Expired timestamp.
+- Invalid payload.
+- Duplicate delivery.
+
+CONNECTOR SYSTEM:
+
+- Invalid manifest.
+- Unknown capability.
+- Unauthorized operation.
+- Token exposure attempt.
+- User ownership mismatch.
+- Cross-account data access.
+
+Never use actual production private content in destructive security tests.
+
+================================================================
+SECTION 23 — AUTOMATED CONNECTOR TESTING
+================================================================
+
+Build separate connector test suites.
+
+GOOGLE TESTS:
+
+- OAuth.
+- Gmail read.
+- Gmail draft.
+- Calendar read.
+- Calendar event creation.
+- Drive search.
+- Drive upload.
+- Docs creation.
+- Sheets retrieval.
+
+MICROSOFT TESTS:
+
+- OAuth.
+- Outlook mail.
+- Calendar.
+- OneDrive.
+- Todo.
+- Teams where supported.
+
+GITHUB TESTS:
+
+- App installation.
+- Repository listing.
+- Issue search.
+- Issue creation where approved.
+- Pull request retrieval.
+- Token expiration.
+
+SLACK TESTS:
+
+- Workspace connection.
+- Channel access.
+- Message search.
+- Draft preparation.
+- Approved message sending.
+
+NOTION TESTS:
+
+- Authorization.
+- Page search.
+- Page retrieval.
+- Page creation.
+- Block update.
+
+Use provider sandboxes or isolated test accounts where available.
+
+Mocks can be used for unit tests.
+
+Mocks must not be treated as proof of a real working integration.
+
+Keep an integration verification report.
+
+================================================================
+SECTION 24 — PRODUCTION DEPLOYMENT
+================================================================
+
+Maintain the existing Vercel deployment architecture where appropriate.
+
+Inspect whether background jobs, webhooks and required synchronization operations are supported by the actual deployment environment.
+
+If a persistent worker or durable scheduler is required:
+
+Use an appropriate separately deployed worker or compatible service.
+
+Do not assume every Vercel function can stay alive indefinitely.
+
+Separate:
+
+- Frontend.
+- Main backend API.
+- OAuth callback endpoints.
+- Webhook endpoints.
+- Synchronization workers.
+- Database.
+- Token vault.
+- Event processing.
+
+Configure:
+
+- Development environment.
+- Staging environment.
+- Production environment.
+
+Use separate provider credentials for each.
+
+Never use production OAuth tokens in development.
+
+Do not expose secret environment variables in frontend bundles.
+
+Implement safe deployment migrations.
+
+================================================================
+SECTION 25 — API AND DOCUMENTATION
+================================================================
+
+Document the integration APIs.
+
+Suggested endpoints:
+
+GET /api/v1/integrations
+
+GET /api/v1/integrations/:provider
+
+POST /api/v1/integrations/:provider/connect
+
+GET /api/v1/integrations/:provider/oauth/callback
+
+GET /api/v1/integrations/connections
+
+GET /api/v1/integrations/connections/:connectionId
+
+POST /api/v1/integrations/connections/:connectionId/verify
+
+POST /api/v1/integrations/connections/:connectionId/refresh
+
+DELETE /api/v1/integrations/connections/:connectionId
+
+GET /api/v1/integrations/sync/history
+
+POST /api/v1/integrations/sync/:connectionId
+
+GET /api/v1/integrations/health
+
+These are suggested API contracts.
+
+Adapt them to the actual project.
+
+Every endpoint must enforce authentication, ownership and authorization.
+
+Create:
+
+docs/PART_3_CONNECTOR_AUDIT.md
+
+docs/PART_3_CONNECTOR_ARCHITECTURE.md
+
+docs/PART_3_OAUTH_SECURITY.md
+
+docs/PART_3_GOOGLE_WORKSPACE.md
+
+docs/PART_3_MICROSOFT_365.md
+
+docs/PART_3_GITHUB.md
+
+docs/PART_3_SLACK.md
+
+docs/PART_3_NOTION.md
+
+docs/PART_3_TOKEN_VAULT.md
+
+docs/PART_3_SYNCHRONIZATION.md
+
+docs/PART_3_WEBHOOKS.md
+
+docs/PART_3_DEVELOPER_SDK.md
+
+docs/PART_3_PRIVACY.md
+
+docs/PART_3_TESTING.md
+
+docs/PART_3_DEPLOYMENT.md
+
+docs/PART_3_COMPLETION_REPORT.md
+
+================================================================
+SECTION 26 — IMPLEMENTATION ORDER
+================================================================
+
+Follow this sequence.
+
+STAGE 1:
+Audit existing integrations.
+
+STAGE 2:
+Create connector contracts.
+
+STAGE 3:
+Implement integration registry.
+
+STAGE 4:
+Implement secure OAuth infrastructure.
+
+STAGE 5:
+Implement token vault.
+
+STAGE 6:
+Implement provider health checks.
+
+STAGE 7:
+Implement Google Workspace.
+
+STAGE 8:
+Test Gmail integration.
+
+STAGE 9:
+Test Google Calendar.
+
+STAGE 10:
+Test Google Drive and Docs.
+
+STAGE 11:
+Implement Microsoft 365.
+
+STAGE 12:
+Implement GitHub App connector.
+
+STAGE 13:
+Implement Slack integration.
+
+STAGE 14:
+Implement Notion integration where configured.
+
+STAGE 15:
+Implement synchronization engine.
+
+STAGE 16:
+Implement webhooks.
+
+STAGE 17:
+Integrate provider capabilities into the existing tool registry.
+
+STAGE 18:
+Implement integration dashboard.
+
+STAGE 19:
+Implement user data controls.
+
+STAGE 20:
+Implement connector developer SDK.
+
+STAGE 21:
+Run security tests.
+
+STAGE 22:
+Run real provider integration tests.
+
+STAGE 23:
+Verify Vercel and worker deployment.
+
+STAGE 24:
+Produce the final completion report.
+
+Do not create ten nonfunctional connectors simultaneously.
+
+Prioritize a few complete and tested integrations before adding more providers.
+
+================================================================
+SECTION 27 — ACCEPTANCE CRITERIA
+================================================================
+
+PART 3 IS COMPLETE ONLY WHEN:
+
+1. Existing command engine remains operational.
+2. Connector registry works.
+3. OAuth authorization works.
+4. OAuth state validation works.
+5. Tokens are securely stored.
+6. Tokens are never exposed to frontend JavaScript.
+7. Users can disconnect accounts.
+8. User permissions are recorded accurately.
+9. Gmail performs actual permitted API requests.
+10. Calendar retrieves actual authorized events.
+11. Drive retrieves actual authorized files.
+12. Docs performs actual supported operations.
+13. Microsoft integrations are authenticated and tested.
+14. GitHub App access is appropriately scoped.
+15. Slack scopes are enforced.
+16. Notion works where credentials and access are configured.
+17. Synchronization handles provider pagination.
+18. Webhooks are validated.
+19. Rate limits are handled.
+20. Connector errors are understandable.
+21. External data has source references.
+22. Cross-account access is prevented.
+23. Existing tools can discover the registered capabilities.
+24. Real integrations are tested separately from mocks.
+25. Existing ELDORADO features remain functional.
+
+Never mark a provider as complete unless its core integration and authorization actually work.
+
+================================================================
+SECTION 28 — FINAL EXECUTION COMMAND
+================================================================
+
+NOW BEGIN ELDORADO UNIVERSAL INTEGRATION ECOSYSTEM DEVELOPMENT.
+
+Inspect my actual ELDORADO codebase.
+
+Do not create a new command engine.
+
+Extend the current Universal Command Engine.
+
+Build the integration registry.
+
+Build secure OAuth authorization.
+
+Build the credential vault.
+
+Implement real Google Workspace integrations.
+
+Implement real Microsoft 365 integrations.
+
+Implement GitHub App integration.
+
+Implement Slack integration.
+
+Implement Notion integration where available.
+
+Implement provider adapters.
+
+Implement data normalization.
+
+Implement safe synchronization.
+
+Implement verified webhooks.
+
+Implement connector diagnostics.
+
+Implement integration account management.
+
+Build the integration management interface.
+
+Connect all real capabilities to the existing command engine.
+
+Implement tests.
+
+Test actual provider authentication.
+
+Verify real provider API responses.
+
+Protect all external account data.
+
+Maintain the existing Vercel deployment.
+
+Document all external configuration requirements.
+
+Do not return only a theoretical integration plan.
+
+Make actual code changes.
+
+Do not fabricate connected accounts.
+
+Do not invent provider responses.
+
+Do not use unrestricted OAuth scopes.
+
+Do not expose access tokens.
+
+Do not silently send communications or modify external resources.
+
+If a provider requires OAuth verification, account approval, additional credentials or external configuration, clearly document the exact requirement.
+
+FINAL OBJECTIVE:
+
+ELDORADO MUST BECOME A UNIVERSALLY CONNECTED AI ASSISTANT.
+
+ONE CENTRAL AI.
+
+ONE UNIVERSAL COMMAND ENGINE.
+
+MULTIPLE AUTHORIZED ACCOUNTS.
+
+MULTIPLE EXTERNAL APPLICATIONS.
+
+REAL PROVIDER APIs.
+
+REAL OAUTH AUTHORIZATION.
+
+REAL DATA RETRIEVAL.
+
+REAL DOCUMENT OPERATIONS.
+
+REAL SYNCHRONIZATION.
+
+REAL CONNECTION MANAGEMENT.
+
+REAL SECURITY.
+
+ZERO FAKE INTEGRATIONS.
+
+END OF PART 3 OF 5.

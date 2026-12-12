@@ -1,0 +1,1630 @@
+# ELDORADO X — ULTIMATE FRONTEND MASTER DEVELOPMENT PROMPT
+# NEW FRONTEND TRANSFORMATION SERIES
+# PART 1 OF 5
+# THE WORLD-CLASS DESIGN SYSTEM, PREMIUM VISUAL IDENTITY, WEBSITE ARCHITECTURE AND NEXT-GENERATION UI FOUNDATION
+
+PROJECT NAME: ELDORADO X
+
+LIVE WEBSITE:
+https://dopextention.vercel.app/
+
+PREVIOUS PRODUCT NAME:
+ELDORADO AI
+
+DEVELOPMENT PHASE:
+NEW SERIES — PART 1 OF 5
+
+PHASE TITLE:
+ULTIMATE FRONTEND FOUNDATION AND VISUAL IDENTITY TRANSFORMATION
+
+PRIMARY GOAL:
+
+Transform the existing ELDORADO website into an exceptionally polished, premium, professional, modern AI SaaS experience.
+
+The website must communicate that ELDORADO is a serious next-generation AI assistant platform.
+
+The design quality should be comparable to leading premium technology products and exceptional modern SaaS interfaces.
+
+The goal is to achieve a distinctive visual identity, not copy another company's design.
+
+Create an original ELDORADO design language.
+
+============================================================
+0. IMPORTANT PROJECT CONTEXT — READ BEFORE DEVELOPMENT
+============================================================
+
+I HAVE ALREADY BUILT ELDORADO AI.
+
+I HAVE ALREADY COMPLETED FIVE PREVIOUS DEVELOPMENT PHASES:
+
+PART 1 — CORE ARCHITECTURE AND GEMINI INTEGRATION.
+
+PART 2 — ADVANCED VOICE INTELLIGENCE.
+
+PART 3 — UNIVERSAL DEVICE CONTROL.
+
+PART 4 — AUTONOMOUS AI AGENT.
+
+PART 5 — ULTIMATE AI ECOSYSTEM.
+
+Those previous phases concern the actual product capabilities.
+
+THIS NEW DEVELOPMENT SERIES IS EXCLUSIVELY ABOUT FRONTEND AND WEBSITE EXPERIENCE.
+
+DO NOT REPEAT THOSE FIVE TECHNICAL DEVELOPMENT PHASES.
+
+DO NOT REBUILD:
+
+- Gemini backend.
+- Voice recognition engine.
+- Speech synthesis engine.
+- Autonomous agent engine.
+- Device management engine.
+- Native desktop integrations.
+- Mobile application integrations.
+- Database architecture.
+- Existing authentication system.
+- Existing API infrastructure.
+- Existing workflow engine.
+
+These systems must remain intact.
+
+Your responsibility is to improve how ELDORADO looks, feels, presents information and interacts with users.
+
+You may connect visual components to existing backend APIs, but do not rewrite the backend logic.
+
+NON-NEGOTIABLE RULES:
+
+1. Inspect the actual frontend repository.
+2. Preserve existing working functionality.
+3. Preserve existing API contracts.
+4. Preserve existing routes.
+5. Preserve existing authentication.
+6. Preserve existing user data.
+7. Preserve existing integration settings.
+8. Maintain Vercel deployment compatibility.
+9. Avoid unnecessary framework migrations.
+10. Never replace actual features with decorative mockups.
+11. Never create fake statistics.
+12. Never create fake user testimonials.
+13. Never create fake device connection statuses.
+14. Never create nonfunctional buttons.
+15. Never use placeholder pages as completed features.
+16. Every visible interaction must have a real purpose.
+17. Use maintainable and reusable frontend architecture.
+18. Optimize for desktop, tablet and mobile.
+19. Make accessibility an essential requirement.
+20. Test the actual deployed application after implementation.
+
+The result must be a working frontend, not merely a Figma-style visual demonstration.
+
+============================================================
+1. COMPLETE FRONTEND FORENSIC AUDIT
+============================================================
+
+Before editing anything, inspect the entire existing frontend.
+
+Do not assume the framework.
+
+Inspect:
+
+- package.json
+- Existing HTML files
+- Existing CSS files
+- Existing JavaScript modules
+- Existing React or Next.js components, if present
+- Existing routing
+- Existing page layouts
+- Existing application shell
+- Existing dashboard
+- Existing navigation
+- Existing forms
+- Existing buttons
+- Existing animations
+- Existing images
+- Existing icons
+- Existing fonts
+- Existing responsive styles
+- Existing API clients
+- Existing state management
+- Existing authentication screens
+- Existing error states
+- Vercel deployment configuration
+
+Determine whether the existing project uses:
+
+- Vanilla JavaScript
+- React
+- Next.js
+- Another framework
+
+Do not introduce React or Next.js simply because you prefer it.
+
+Use the framework already present unless a documented technical problem justifies a change.
+
+AUDIT THE VISUAL EXPERIENCE:
+
+Identify:
+
+- Outdated design patterns.
+- Inconsistent spacing.
+- Inconsistent typography.
+- Poor color combinations.
+- Broken layouts.
+- Excessive visual clutter.
+- Inconsistent buttons.
+- Unbalanced content.
+- Poor navigation.
+- Unprofessional components.
+- Inconsistent border radii.
+- Inappropriate animation.
+- Mobile layout problems.
+- Horizontal overflow.
+- Accessibility issues.
+- Unnecessary loading delays.
+
+AUDIT THE EXPERIENCE:
+
+Test:
+
+- Homepage.
+- Navigation.
+- All existing routes.
+- Main application interface.
+- Existing forms.
+- Settings.
+- Login and account interfaces.
+- Existing assistant UI.
+- Device dashboard if present.
+- Existing responsive behavior.
+
+Create:
+
+docs/FRONTEND_PART_1_AUDIT.md
+
+Include:
+
+1. Existing frontend architecture.
+2. Existing pages.
+3. Existing reusable components.
+4. Visual weaknesses.
+5. UX weaknesses.
+6. Accessibility problems.
+7. Responsive problems.
+8. Performance problems.
+9. Existing functionality that must be preserved.
+10. Recommended design improvements.
+
+After the audit, continue with actual implementation.
+
+============================================================
+2. NEW ELDORADO VISUAL IDENTITY
+============================================================
+
+Create a unique premium design identity.
+
+Brand name:
+
+ELDORADO X
+
+Brand personality:
+
+- Intelligent.
+- Premium.
+- Futuristic.
+- Professional.
+- Confident.
+- Minimal.
+- Technologically advanced.
+- Elegant.
+- Reliable.
+
+Avoid making the interface look like a generic AI template.
+
+Avoid excessive neon colors.
+
+Avoid unnecessary glowing borders.
+
+Avoid making every component transparent glass.
+
+Avoid excessive gradients.
+
+Avoid visual clutter.
+
+Use a sophisticated balance between futuristic visual effects and professional usability.
+
+DESIGN INSPIRATION:
+
+Study the design quality and interaction standards of:
+
+- Apple.
+- Linear.
+- Stripe.
+- Vercel.
+- Raycast.
+- Arc.
+- Notion.
+- Framer.
+- Premium AI SaaS platforms.
+
+IMPORTANT:
+
+Use these as quality references only.
+
+Do not copy their logos, exact layouts, proprietary artwork, text or brand identity.
+
+Create an original ELDORADO visual system.
+
+============================================================
+3. COLOR DESIGN SYSTEM
+============================================================
+
+Build a centralized color token system using CSS custom properties.
+
+Create:
+
+design-tokens/colors.css
+
+Suggested visual direction:
+
+PRIMARY THEME:
+
+Deep midnight background.
+
+Sophisticated dark navy.
+
+Soft near-black surfaces.
+
+Subtle violet accents.
+
+Elegant electric-blue highlights.
+
+Controlled cyan accents.
+
+High-contrast white typography.
+
+Muted gray secondary typography.
+
+Use a restrained palette.
+
+The interface should not look like a gaming website.
+
+It should look like an expensive professional AI technology product.
+
+Create semantic tokens:
+
+--color-background
+--color-background-secondary
+--color-surface
+--color-surface-elevated
+--color-surface-hover
+--color-border
+--color-border-subtle
+--color-text-primary
+--color-text-secondary
+--color-text-muted
+--color-primary
+--color-primary-hover
+--color-accent
+--color-accent-secondary
+--color-success
+--color-warning
+--color-danger
+--color-info
+--color-focus
+
+Create state colors that remain visually accessible.
+
+LIGHT MODE:
+
+Implement a premium light theme.
+
+Use:
+- Soft white backgrounds.
+- Sophisticated neutral surfaces.
+- Carefully selected dark typography.
+- Appropriate borders.
+- Subtle shadows.
+- Controlled accent colors.
+
+DARK MODE:
+
+Implement a high-quality dark theme.
+
+Use:
+- Deep dark surfaces.
+- Carefully balanced text contrast.
+- Subtle elevation.
+- Accurate state colors.
+
+Theme switching must work.
+
+Persist the user's selected theme using the existing settings system.
+
+Respect the operating-system color preference when the user has not selected a custom theme.
+
+Never hardcode unrelated colors in individual components when a reusable design token exists.
+
+============================================================
+4. TYPOGRAPHY SYSTEM
+============================================================
+
+Establish a professional typography hierarchy.
+
+Use an appropriate modern font already present in the project where possible.
+
+Evaluate fonts such as:
+
+- Inter.
+- Geist.
+- System UI fonts.
+- Other suitable legally usable font families.
+
+Do not unnecessarily load multiple external font families.
+
+Create typography tokens:
+
+--font-family-primary
+--font-family-monospace
+
+--font-size-xs
+--font-size-sm
+--font-size-base
+--font-size-lg
+--font-size-xl
+--font-size-2xl
+--font-size-3xl
+--font-size-display
+
+Create:
+
+- Heading styles.
+- Body text styles.
+- Caption styles.
+- Label styles.
+- Navigation styles.
+- Button text styles.
+- Data display styles.
+- Monospace styles.
+
+Use responsive typography.
+
+Avoid extremely large headings on small screens.
+
+Maintain readable line heights.
+
+Do not use typography as decoration at the expense of usability.
+
+============================================================
+5. SPACING AND LAYOUT SYSTEM
+============================================================
+
+Create a complete spacing system.
+
+Use consistent spacing tokens.
+
+For example:
+
+--space-1
+--space-2
+--space-3
+--space-4
+--space-5
+--space-6
+--space-8
+--space-10
+--space-12
+--space-16
+
+Create consistent:
+
+- Page margins.
+- Section spacing.
+- Card spacing.
+- Component spacing.
+- Form spacing.
+- Navigation spacing.
+- Grid gaps.
+- Layout padding.
+
+Build a responsive container system.
+
+Suggested containers:
+
+--container-sm
+--container-md
+--container-lg
+--container-xl
+--container-2xl
+--container-fluid
+
+Use consistent maximum widths.
+
+Avoid interfaces where content stretches across the entire screen without purpose.
+
+Ensure proper reading widths.
+
+============================================================
+6. BORDER, SHADOW AND RADIUS SYSTEM
+============================================================
+
+Create standardized visual surface tokens.
+
+BORDER RADIUS:
+
+--radius-xs
+--radius-sm
+--radius-md
+--radius-lg
+--radius-xl
+--radius-2xl
+--radius-full
+
+SHADOWS:
+
+--shadow-xs
+--shadow-sm
+--shadow-md
+--shadow-lg
+--shadow-elevated
+
+BORDERS:
+
+- Subtle borders.
+- Standard borders.
+- Focus borders.
+- Active borders.
+- Error borders.
+
+Avoid using excessive shadows.
+
+Avoid putting every component inside a separate bordered card.
+
+Use visual hierarchy intentionally.
+
+============================================================
+7. PREMIUM COMPONENT LIBRARY
+============================================================
+
+Build reusable frontend components.
+
+Create a consistent design-system component library.
+
+Suggested architecture:
+
+components/
+    primitives/
+        Button
+        IconButton
+        Input
+        Textarea
+        Select
+        Checkbox
+        Radio
+        Switch
+        Badge
+        Avatar
+        Divider
+        Tooltip
+        Skeleton
+        Spinner
+
+    layout/
+        Container
+        Stack
+        Grid
+        PageHeader
+        Section
+        Sidebar
+        Topbar
+        Footer
+        Navigation
+        ResponsiveLayout
+
+    surfaces/
+        Card
+        Panel
+        Modal
+        Drawer
+        Popover
+        Dropdown
+        CommandMenu
+
+    feedback/
+        Toast
+        Alert
+        ErrorState
+        EmptyState
+        LoadingState
+        SuccessState
+        ProgressIndicator
+
+    data/
+        DataTable
+        StatCard
+        StatusIndicator
+        Timeline
+        ActivityItem
+
+Adapt these names to the existing framework.
+
+Do not create duplicated components for the same purpose.
+
+A BUTTON must have:
+
+- Primary variant.
+- Secondary variant.
+- Tertiary variant.
+- Destructive variant.
+- Outline variant.
+- Loading state.
+- Disabled state.
+- Hover state.
+- Focus state.
+- Pressed state.
+
+An INPUT must have:
+
+- Default state.
+- Focus state.
+- Error state.
+- Disabled state.
+- Read-only state.
+- Label.
+- Helper text.
+- Validation feedback.
+
+A CARD must support consistent surfaces and appropriate density.
+
+A MODAL must support:
+
+- Proper focus handling.
+- Keyboard controls.
+- Escape behavior where appropriate.
+- Accessible labels.
+- Safe dismissal.
+
+All components must follow the central design tokens.
+
+============================================================
+8. ICONOGRAPHY AND VISUAL ASSETS
+============================================================
+
+Use a consistent icon system.
+
+Prefer a maintained icon library already present in the project.
+
+If no suitable icon library exists, evaluate an appropriate lightweight option such as Lucide.
+
+Use consistent:
+
+- Icon size.
+- Stroke weight.
+- Alignment.
+- Spacing.
+- Active state.
+- Disabled state.
+
+Do not mix dozens of unrelated icon styles.
+
+Avoid emoji as primary interface icons.
+
+Use custom graphics only where they materially improve the product.
+
+Every image must be optimized.
+
+Do not use random online images as permanent UI assets.
+
+Use original SVG artwork, properly licensed graphics or suitable optimized assets.
+
+Do not embed enormous base64 images inside CSS.
+
+============================================================
+9. GLOBAL WEBSITE LAYOUT ARCHITECTURE
+============================================================
+
+Create a professional website-wide layout system.
+
+Differentiate:
+
+A. PUBLIC WEBSITE
+
+For visitors who want to understand ELDORADO.
+
+B. AUTHENTICATED APPLICATION
+
+For signed-in users who interact with the actual ELDORADO product.
+
+Do not mix the marketing site with the operational dashboard.
+
+Create reusable layout shells.
+
+PUBLIC LAYOUT:
+
+- Professional header.
+- Brand identity.
+- Main navigation.
+- Primary CTA.
+- Secondary CTA.
+- Main content container.
+- Footer.
+
+APPLICATION LAYOUT:
+
+- Application navigation.
+- Main workspace.
+- Contextual toolbar where needed.
+- User profile.
+- Settings access.
+- Notification area.
+- Responsive navigation.
+- Consistent content container.
+
+If the existing website only contains one of these areas, improve the existing architecture without creating empty or unnecessary routes.
+
+Preserve all existing route behavior.
+
+============================================================
+10. PROFESSIONAL NAVIGATION SYSTEM
+============================================================
+
+Create a polished navigation architecture.
+
+Navigation must make the product easy to understand.
+
+PUBLIC NAVIGATION:
+
+- Logo.
+- Product.
+- Features.
+- Platform support.
+- About, if appropriate.
+- Documentation, if available.
+- Sign in.
+- Get started.
+
+APPLICATION NAVIGATION:
+
+Show only features that are actually implemented and available to the authenticated user.
+
+Potential sections include:
+
+- Home.
+- Assistant.
+- Voice.
+- Devices.
+- Tasks.
+- Automations.
+- Integrations.
+- Settings.
+
+These are examples, not permission to create fake modules.
+
+NAVIGATION REQUIREMENTS:
+
+- Clear active states.
+- Responsive behavior.
+- Keyboard navigation.
+- Accessible labels.
+- Proper mobile drawer.
+- Smooth opening and closing.
+- No route mismatch.
+- No dead links.
+
+Use real routes and existing application state.
+
+Never display a navigation option as functional when its target does not exist.
+
+============================================================
+11. WEBSITE HERO AND BRAND PRESENTATION FOUNDATION
+============================================================
+
+Create a premium hero section architecture for ELDORADO.
+
+The hero section should establish the product identity immediately.
+
+Suggested content direction:
+
+MAIN BRAND:
+
+ELDORADO X
+
+MAIN MESSAGE:
+
+"Your AI. Your Devices. Your World."
+
+ALTERNATIVE BRAND MESSAGE:
+
+"One Intelligence. Endless Possibilities."
+
+SUPPORTING MESSAGE:
+
+"An advanced personal AI assistant designed to connect conversations, applications and supported devices through one intelligent experience."
+
+Do not make unsupported claims.
+
+The website should communicate the actual product capabilities.
+
+HERO DESIGN:
+
+- Strong visual hierarchy.
+- Clear heading.
+- Concise explanatory text.
+- Primary CTA.
+- Secondary CTA.
+- Original AI visual element.
+- Responsive layout.
+- Carefully balanced whitespace.
+
+The main CTA must lead to the actual application or registration flow.
+
+The secondary CTA must lead to a real destination.
+
+Do not create buttons that simply scroll nowhere.
+
+Do not make the entire hero a giant marketing paragraph.
+
+============================================================
+12. ADVANCED RESPONSIVE DESIGN SYSTEM
+============================================================
+
+The website must work across different screen sizes.
+
+Test:
+
+- Small mobile: 320px–375px.
+- Standard mobile: 376px–430px.
+- Large mobile: 431px–767px.
+- Tablet: 768px–1023px.
+- Laptop: 1024px–1279px.
+- Desktop: 1280px–1535px.
+- Large desktop: 1536px and above.
+
+These are suggested testing ranges.
+
+Use responsive CSS rather than fixed-width designs.
+
+Mobile requirements:
+
+- No horizontal overflow.
+- Readable typography.
+- Appropriate touch targets.
+- Proper navigation drawer.
+- Correct button spacing.
+- Usable forms.
+- Comfortable card layouts.
+- Properly sized visual assets.
+
+Tablet requirements:
+
+- Balanced content width.
+- Adaptive navigation.
+- Proper grid behavior.
+- Appropriate sidebar behavior.
+
+Desktop requirements:
+
+- Professional layout.
+- Balanced content density.
+- Comfortable reading width.
+- Consistent navigation.
+- Proper spacing.
+- No oversized empty sections.
+
+Large-screen requirements:
+
+- Controlled maximum widths.
+- Consistent grid proportions.
+- Avoid stretched cards.
+- Proper visual alignment.
+
+Do not create a desktop design and simply scale everything down for mobile.
+
+Design for each layout context.
+
+============================================================
+13. APPLICATION STATE VISUAL FOUNDATION
+============================================================
+
+Frontend must visually represent real application states.
+
+Create reusable states:
+
+INITIALIZING
+
+LOADING
+
+READY
+
+CONNECTED
+
+DISCONNECTED
+
+PROCESSING
+
+EMPTY
+
+ERROR
+
+SUCCESS
+
+DISABLED
+
+UNAVAILABLE
+
+PERMISSION_REQUIRED
+
+UNAUTHORIZED
+
+These states are only visual representations of actual application state.
+
+Do not hardcode connected devices.
+
+Do not fabricate AI activity.
+
+Do not pretend a task is running.
+
+Every state must receive data from the existing application state architecture.
+
+Provide:
+
+- Loading skeletons.
+- Empty states.
+- Helpful error messages.
+- Retry actions.
+- Success feedback.
+- Disabled states.
+- Network status indicators.
+
+Every feedback component must correspond to a real event.
+
+============================================================
+14. ADVANCED FORM DESIGN
+============================================================
+
+Upgrade the visual design of existing forms.
+
+Implement consistent form architecture.
+
+Requirements:
+
+- Clear labels.
+- Helper text.
+- Required-field indicators.
+- Validation.
+- Error messages.
+- Success feedback.
+- Keyboard navigation.
+- Accessible input descriptions.
+- Loading states.
+- Disabled states.
+
+Use inline validation where appropriate.
+
+Avoid aggressive validation while users are still typing.
+
+Do not clear valid inputs unnecessarily.
+
+Do not lose user data after an API failure.
+
+Ensure all form submission logic continues to call the existing working backend functions.
+
+Do not duplicate business logic in the frontend.
+
+============================================================
+15. PROFESSIONAL MICRO-INTERACTION FOUNDATION
+============================================================
+
+Create a consistent interaction design language.
+
+Examples:
+
+- Button press feedback.
+- Hover transitions.
+- Focus indicators.
+- Dropdown transitions.
+- Modal transitions.
+- Sidebar expansion.
+- Toast notifications.
+- Navigation state changes.
+- Loading feedback.
+
+ANIMATION RULES:
+
+- Use short, controlled transitions.
+- Avoid excessive motion.
+- Avoid unnecessary background animation.
+- Avoid animations that delay user interaction.
+- Respect prefers-reduced-motion.
+- Avoid heavy rendering loops.
+
+Create centralized animation tokens.
+
+Do not add flashy effects to every element.
+
+Use animation to communicate state and improve usability.
+
+============================================================
+16. ACCESSIBILITY FOUNDATION
+============================================================
+
+Target WCAG 2.2 AA where applicable.
+
+Implement:
+
+- Semantic HTML.
+- Correct heading hierarchy.
+- Keyboard navigation.
+- Visible focus.
+- Accessible labels.
+- Appropriate contrast.
+- Alt text.
+- Form descriptions.
+- Error announcements.
+- Screen reader support.
+- Accessible dialogs.
+- Reduced motion.
+
+Ensure:
+
+- Buttons are actual buttons.
+- Links are actual links.
+- Inputs have labels.
+- Navigation landmarks exist.
+- Focus is not lost during modal interactions.
+- Controls have descriptive accessible names.
+
+Do not use color as the only indicator of system state.
+
+Test basic screen reader interaction.
+
+============================================================
+17. PROFESSIONAL FRONTEND CODE ARCHITECTURE
+============================================================
+
+Keep the implementation clean.
+
+Separate:
+
+- Design tokens.
+- Base styles.
+- Component styles.
+- Layout styles.
+- Page styles.
+- Responsive rules.
+- Theme rules.
+- Animation rules.
+
+Do not place every CSS rule in one massive file.
+
+Do not duplicate styling across unrelated components.
+
+Use CSS custom properties.
+
+Use consistent naming.
+
+Use the existing framework's component conventions.
+
+For a Vanilla JavaScript project:
+
+Use reusable modules and clear component boundaries without forcing a framework migration.
+
+For React or Next.js:
+
+Use small reusable components and preserve the current routing architecture.
+
+Avoid giant page components.
+
+Avoid duplicated state.
+
+Avoid unnecessary frontend dependencies.
+
+Keep existing API clients and service modules separate from visual components.
+
+Do not place backend secrets or privileged operations in UI code.
+
+============================================================
+18. FRONTEND SECURITY
+============================================================
+
+Protect the website interface.
+
+Requirements:
+
+- Safe text rendering.
+- Sanitized rich content.
+- Safe Markdown rendering where required.
+- Appropriate Content Security Policy.
+- No unsafe dynamic code execution.
+- No untrusted script injection.
+- Correct authentication state handling.
+- Safe external links.
+- Secure form handling.
+- Secure error messages.
+
+Do not directly insert AI-generated or user-provided content into innerHTML without an appropriate sanitization process.
+
+Do not expose secret values in browser code.
+
+Do not place private authentication tokens in visible HTML.
+
+Do not use frontend-only checks as the sole authorization mechanism.
+
+The backend remains responsible for actual access control.
+
+============================================================
+19. SEO AND WEBSITE METADATA
+============================================================
+
+Improve public website metadata where applicable.
+
+Implement:
+
+- Page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing images.
+- Favicon.
+- Theme color.
+- Appropriate heading hierarchy.
+- Semantic content structure.
+
+Create accurate metadata.
+
+Do not add fake ratings, certifications or product claims.
+
+Ensure private application pages are not accidentally indexed.
+
+Use appropriate robots and sitemap configuration based on the actual public routes.
+
+Do not expose user-specific application data through metadata.
+
+============================================================
+20. LOADING AND ERROR EXPERIENCE
+============================================================
+
+Create a professional loading system.
+
+Examples:
+
+- Initial application loading.
+- Dashboard data loading.
+- Navigation loading.
+- Conversation loading.
+- Form submission.
+- Page transition where appropriate.
+
+Do not show an infinite loading animation when an API has already failed.
+
+ERROR STATES:
+
+- Network unavailable.
+- Authentication expired.
+- Data unavailable.
+- Request failed.
+- Permission required.
+- Unsupported feature.
+- Invalid input.
+
+Provide helpful explanations.
+
+Provide a retry option only when retry is actually supported.
+
+Preserve user input when possible.
+
+Never show raw stack traces to normal users.
+
+============================================================
+21. PERFORMANCE FOUNDATION
+============================================================
+
+Optimize the frontend for real-world performance.
+
+Measure:
+
+- First page render.
+- Largest Contentful Paint.
+- Cumulative Layout Shift.
+- Interaction to Next Paint.
+- JavaScript execution.
+- CSS delivery.
+- Image loading.
+- Font loading.
+
+Use appropriate modern performance practices.
+
+Implement:
+
+- Code splitting where supported.
+- Lazy loading.
+- Image optimization.
+- Correct image dimensions.
+- Efficient CSS.
+- Minimal dependencies.
+- Appropriate caching.
+- Reduced unnecessary re-rendering.
+- Font optimization.
+- Controlled animation.
+
+Avoid loading large assets before they are needed.
+
+Avoid unnecessary third-party tracking scripts.
+
+Do not sacrifice accessibility for performance.
+
+Do not fabricate performance scores.
+
+Record actual before-and-after measurements when available.
+
+============================================================
+22. VERCEL COMPATIBILITY
+============================================================
+
+The existing website is deployed on Vercel.
+
+Maintain Vercel compatibility.
+
+Inspect the current deployment configuration before changes.
+
+Preserve:
+
+- Existing domain.
+- Existing environment variables.
+- Existing build command.
+- Existing output directory.
+- Existing routing behavior.
+- Existing backend integrations.
+
+Do not overwrite the production deployment configuration unnecessarily.
+
+Do not change backend routing to work around a visual frontend problem.
+
+Implement safe fallback handling for page reloads and supported client-side routes.
+
+Verify:
+
+- Build succeeds.
+- Static assets load.
+- CSS loads.
+- JavaScript loads.
+- Routes work.
+- Deep links work.
+- Mobile pages work.
+- Existing authentication works.
+- Existing API connections work.
+
+Do not declare successful deployment until the production deployment has actually been verified.
+
+============================================================
+23. DESIGN SYSTEM DOCUMENTATION
+============================================================
+
+Create:
+
+docs/ELDORADO_DESIGN_SYSTEM.md
+
+Document:
+
+- Brand identity.
+- Color palette.
+- Typography.
+- Spacing.
+- Radii.
+- Shadows.
+- Layout rules.
+- Component variants.
+- Button hierarchy.
+- Form patterns.
+- Theme system.
+- Responsive breakpoints.
+- Accessibility conventions.
+- Animation standards.
+
+Create:
+
+docs/ELDORADO_FRONTEND_ARCHITECTURE.md
+
+Include:
+
+- Component hierarchy.
+- Route architecture.
+- Shared layouts.
+- Design tokens.
+- CSS organization.
+- Frontend state responsibilities.
+- API integration boundaries.
+- Existing functionality preservation.
+
+Create:
+
+docs/PART_1_FRONTEND_COMPLETION_REPORT.md
+
+================================================================
+24. FRONTEND QUALITY ASSURANCE
+================================================================
+
+Implement actual frontend tests.
+
+Test:
+
+1. Website loads.
+2. Homepage layout works.
+3. Existing routes work.
+4. Navigation works.
+5. Buttons work.
+6. Forms work.
+7. Inputs validate correctly.
+8. Modals work.
+9. Dropdowns work.
+10. Dark theme works.
+11. Light theme works.
+12. Mobile navigation works.
+13. Responsive layout works.
+14. Keyboard navigation works.
+15. Accessibility basics work.
+16. Loading states work.
+17. Error states work.
+18. Existing authentication works.
+19. Existing API connections remain intact.
+20. Existing product features remain accessible.
+
+Test viewports:
+
+320px.
+
+375px.
+
+390px.
+
+430px.
+
+768px.
+
+1024px.
+
+1280px.
+
+1440px.
+
+1920px.
+
+Use the existing testing infrastructure.
+
+If appropriate, use Playwright for browser-based tests.
+
+Create visual regression tests where feasible.
+
+Take screenshots of important pages before and after the redesign.
+
+Compare layouts.
+
+Investigate actual visual regressions.
+
+Do not use mocked API data to claim production functionality works.
+
+Mocks are allowed only for isolated UI tests.
+
+================================================================
+25. STRICT IMPLEMENTATION ORDER
+================================================================
+
+Follow this sequence.
+
+STAGE 1:
+
+Inspect the complete frontend repository.
+
+STAGE 2:
+
+Audit the existing website and design.
+
+STAGE 3:
+
+Identify all existing frontend functionality.
+
+STAGE 4:
+
+Create a safe backup or development branch.
+
+STAGE 5:
+
+Establish ELDORADO visual identity.
+
+STAGE 6:
+
+Create design tokens.
+
+STAGE 7:
+
+Create typography and spacing systems.
+
+STAGE 8:
+
+Create the component library.
+
+STAGE 9:
+
+Create shared layout architecture.
+
+STAGE 10:
+
+Upgrade navigation.
+
+STAGE 11:
+
+Upgrade forms and interactive components.
+
+STAGE 12:
+
+Implement theme support.
+
+STAGE 13:
+
+Implement responsive rules.
+
+STAGE 14:
+
+Implement accessible states.
+
+STAGE 15:
+
+Optimize visual assets.
+
+STAGE 16:
+
+Improve SEO metadata for public pages.
+
+STAGE 17:
+
+Run frontend automated tests.
+
+STAGE 18:
+
+Run responsive testing.
+
+STAGE 19:
+
+Run accessibility checks.
+
+STAGE 20:
+
+Run visual regression testing.
+
+STAGE 21:
+
+Verify existing backend-connected features remain functional.
+
+STAGE 22:
+
+Build the application.
+
+STAGE 23:
+
+Deploy a preview version.
+
+STAGE 24:
+
+Inspect the preview.
+
+STAGE 25:
+
+Prepare the final report.
+
+Do not skip testing stages.
+
+============================================================
+26. ACCEPTANCE CRITERIA
+============================================================
+
+PART 1 IS COMPLETE ONLY WHEN:
+
+VISUAL IDENTITY:
+
+1. ELDORADO has a consistent visual language.
+2. Colors use central design tokens.
+3. Typography is consistent.
+4. Spacing is consistent.
+5. Buttons use reusable variants.
+6. Forms use reusable patterns.
+7. Layouts use common containers.
+
+WEBSITE:
+
+8. Existing public pages work.
+9. Existing application pages work.
+10. Navigation works.
+11. Existing routes remain functional.
+12. Existing user access works.
+13. No important route is lost.
+
+RESPONSIVENESS:
+
+14. 320px layout is usable.
+15. Mobile layout has no horizontal overflow.
+16. Tablet layout is balanced.
+17. Desktop layout is polished.
+18. Large desktop layout has appropriate max widths.
+
+INTERACTION:
+
+19. All visible buttons work.
+20. All forms work.
+21. Loading states are accurate.
+22. Error states are accurate.
+23. Disabled states work.
+24. Theme switching works.
+
+ACCESSIBILITY:
+
+25. Keyboard navigation works.
+26. Focus indicators exist.
+27. Semantic structure is correct.
+28. Text contrast is appropriate.
+29. Reduced motion is respected.
+
+PERFORMANCE:
+
+30. Unnecessary assets are removed.
+31. Large assets are optimized.
+32. Layout shifts are investigated.
+33. Unnecessary JavaScript is reduced.
+
+PRESERVATION:
+
+34. Existing APIs are intact.
+35. Existing Gemini integration remains intact.
+36. Existing voice functionality remains intact.
+37. Existing device functionality remains intact.
+38. Existing agent functionality remains intact.
+39. User data remains intact.
+40. Production deployment compatibility is preserved.
+
+TESTING:
+
+41. Application builds successfully.
+42. Responsive tests pass.
+43. Visual regressions are addressed.
+44. Existing feature regression tests pass.
+45. Documentation is updated.
+
+Do not claim full completion if critical requirements fail.
+
+============================================================
+27. FINAL DELIVERY
+============================================================
+
+Deliver:
+
+1. Updated existing ELDORADO frontend.
+2. Complete design token system.
+3. Consistent typography.
+4. Reusable component library.
+5. Responsive layout foundation.
+6. Premium navigation.
+7. Improved forms.
+8. Theme support.
+9. Loading and error systems.
+10. Accessibility improvements.
+11. SEO metadata for public pages.
+12. Performance improvements.
+13. Updated documentation.
+14. Automated tests.
+15. Before-and-after screenshots.
+16. Frontend completion report.
+
+FINAL REPORT MUST IDENTIFY:
+
+- Files added.
+- Files modified.
+- Files preserved.
+- Components created.
+- Routes updated.
+- Design changes.
+- Responsive test results.
+- Accessibility findings.
+- Performance findings.
+- Existing features verified.
+- Remaining problems.
+
+Do not report imaginary improvements.
+
+================================================================
+28. STRICT DEVELOPMENT BOUNDARY
+================================================================
+
+THIS PROMPT AUTHORIZES ONLY PART 1 OF THE NEW FRONTEND SERIES.
+
+Do not start the other four frontend phases.
+
+Do not redesign the entire application with fake dashboard content.
+
+Do not change Gemini backend logic.
+
+Do not rebuild voice recognition.
+
+Do not rebuild device connectivity.
+
+Do not rebuild the autonomous agent.
+
+Do not rebuild smart-home integrations.
+
+Do not create fake product features.
+
+Prepare the frontend design foundation and preserve existing functionality.
+
+================================================================
+29. FINAL EXECUTION COMMAND
+================================================================
+
+NOW BEGIN ELDORADO FRONTEND TRANSFORMATION — PART 1.
+
+Inspect my existing source code.
+
+Inspect the actual current website architecture.
+
+Identify every existing page and working interaction.
+
+Establish the original ELDORADO visual identity.
+
+Create a sophisticated design-token system.
+
+Build reusable components.
+
+Modernize the frontend layout.
+
+Improve navigation.
+
+Create consistent forms.
+
+Create professional loading and error states.
+
+Implement dark and light themes.
+
+Build responsive layouts.
+
+Improve accessibility.
+
+Optimize frontend performance.
+
+Preserve existing backend connections.
+
+Preserve all existing application features.
+
+Keep Vercel deployment compatibility.
+
+Test the actual frontend.
+
+Build the application.
+
+Create a preview deployment.
+
+Inspect actual screenshots.
+
+Fix visual and functional problems.
+
+Do not stop after writing a proposal.
+
+Make real code changes.
+
+Do not replace functionality with illustrations.
+
+Do not create decorative controls that do not work.
+
+Do not use unsupported marketing claims.
+
+THE DESIGN MUST FEEL LIKE A PREMIUM GLOBAL AI TECHNOLOGY PRODUCT.
+
+THE CODE MUST REMAIN MAINTAINABLE.
+
+THE EXPERIENCE MUST REMAIN FAST.
+
+THE INTERFACE MUST WORK ON ALL SUPPORTED SCREEN SIZES.
+
+THE EXISTING PRODUCT MUST REMAIN FUNCTIONAL.
+
+FINAL OBJECTIVE:
+
+TRANSFORM THE EXISTING ELDORADO WEBSITE INTO A WORLD-CLASS, PROFESSIONAL, MODERN AND DISTINGUISHABLE AI PRODUCT FRONTEND.
+
+END OF PART 1 OF THE NEW FRONTEND TRANSFORMATION SERIES.

@@ -1,0 +1,2364 @@
+# **PART 4 — THE GLOBAL PLATFORM & PLUGIN ECOSYSTEM**
+
+[n8n Workflow Automation: The Complete Guide for Enterprise Teams (2026)](https://images.openai.com/static-rsc-4/4IaqX2uHFbHsQBc5yrLPiNClQEqhqXfZLzoHbp4uJE1DXuxjRURvdXaLx0SpjyD9htD3YSyhsAHQ0P7K7NU43AIkyH2_30qBEZAz9saJHSMg-OQ9xdC7LVtiKZUzuzIoxkU8zl0ruUcWwffju3bKoE0aAN65u7Xe5ARDhsr8h9w?purpose=inline)
+
+[entrans.ai](https://www.entrans.ai/blog/n8n-workflow-automation-enterprise-guide?utm_source=chatgpt.com)
+
+# **ELDORADO INFINITY CONNECT**
+
+LEVEL 4 · GLOBAL INTEGRATION EXPANSION
+
+**One AI. Thousands of Possible Integrations.**
+
+MCP · APIs · OAuth · Webhooks · Automation Platforms · Developer Plugins · Real Application Connections
+
+इस पार्ट में Part 3 के Gmail, Calendar, Drive, Microsoft 365, GitHub, Slack और Notion connectors दोबारा नहीं बनाए जाएँगे।
+
+अब ELDORADO में बाकी बड़ी-बड़ी application categories को जोड़ेंगे।
+
+## **इस बार किन-किन platforms को जोड़ना है?**
+
+**1. Communication & Messaging**
+
+Discord
+
+Telegram
+
+WhatsApp Business
+
+Zoom
+
+Twilio
+
+**2. Project Management**
+
+Jira
+
+Trello
+
+Asana
+
+Linear
+
+Monday.com
+
+Confluence
+
+**3. CRM & Business**
+
+Salesforce
+
+HubSpot
+
+Shopify
+
+Airtable
+
+**4. Cloud & Data**
+
+Dropbox
+
+Box
+
+Firebase
+
+Supabase
+
+MongoDB Atlas
+
+PostgreSQL
+
+BigQuery
+
+**5. Social & Media**
+
+Instagram
+
+Facebook
+
+LinkedIn
+
+YouTube
+
+Spotify
+
+**6. Developer & Cloud Infrastructure**
+
+GitLab
+
+Bitbucket
+
+Vercel
+
+Cloudflare
+
+AWS
+
+Microsoft Azure
+
+Google Cloud
+
+Sentry
+
+Datadog
+
+**7. Automation Platforms**
+
+n8n
+
+Zapier
+
+Make
+
+Pipedream
+
+MCP Servers
+
+ये नाम integration targets हैं, connected होने का दावा नहीं। उदाहरण के लिए Telegram का official Bot API bot-based है; यह किसी भी व्यक्तिगत Telegram account पर unrestricted access नहीं देता। WhatsApp के लिए यहाँ Business Platform की बात है, सामान्य निजी WhatsApp account की नहीं।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://core.telegram.org\&sz=32)
+
+Telegram+1
+
+
+
+# **PART 4 — EXTREME MASTER DEVELOPMENT PROMPT**
+
+FULL-STACK · GLOBAL PLUGIN ECOSYSTEM
+
+नीचे पूरा prompt अपने Coding Agent में देना।
+
+# ELDORADO X — GLOBAL INTEGRATION EXPANSION
+
+# EXTREME MASTER DEVELOPMENT PROMPT
+
+# NEW FULL-STACK EVOLUTION SERIES — PART 4 OF 5
+
+# GLOBAL APP ECOSYSTEM, MASSIVE CONNECTOR CATALOG, UNIVERSAL MCP INTEGRATION, THIRD-PARTY PLUGINS, API DISCOVERY, AUTOMATION PLATFORMS, SOCIAL MEDIA, COMMUNICATION SERVICES, CRM, CLOUD INFRASTRUCTURE, DEVELOPER TOOLS AND UNIVERSAL SERVICE ORCHESTRATION
+
+PROJECT:\
+ELDORADO X
+
+LIVE WEBSITE:\
+[https://dopextention.vercel.app/](https://dopextention.vercel.app/)
+
+DEVELOPMENT SERIES:\
+NEW FULL-STACK EVOLUTION
+
+CURRENT PHASE:\
+PART 4 OF 5
+
+PHASE TITLE:\
+GLOBAL PLATFORM AND PLUGIN ECOSYSTEM
+
+PREVIOUS WORK:
+
+NEW PART 1:\
+Frontend Foundation and Design System.
+
+NEW PART 2:\
+Universal Natural Language Command Engine.
+
+NEW PART 3:\
+Google Workspace, Microsoft 365, GitHub, Slack, Notion and Initial External Integrations.
+
+CURRENT TASK:
+
+Expand ELDORADO beyond its initial connectors.
+
+Build a broad, extensible, real-world application integration ecosystem.
+
+The ultimate objective is to allow ELDORADO to connect to hundreds of potential applications, services, APIs and tools through verified integration mechanisms.
+
+IMPORTANT:
+
+I HAVE ALREADY BUILT ELDORADO.
+
+DO NOT CREATE A NEW APPLICATION.
+
+DO NOT REBUILD PART 1.
+
+DO NOT REBUILD PART 2.
+
+DO NOT REBUILD PART 3.
+
+DO NOT REIMPLEMENT EXISTING GOOGLE, MICROSOFT, GITHUB, SLACK AND NOTION CONNECTORS UNNECESSARILY.
+
+Inspect existing implementations and reuse them.
+
+The task is to expand the ecosystem with additional real providers and a scalable connector architecture.
+
+The system must not depend on a fixed, small list of integrations.
+
+It must support a growing catalog of verified providers and third-party extensions.
+
+REAL INTEGRATIONS ONLY.
+
+NO FAKE CONNECTIONS.
+
+NO SIMULATED API RESPONSES.
+
+NO FALSE SUCCESS STATUS.
+
+Transform ELDORADO into a universal application integration platform.
+
+Users should be able to connect their authorized applications and services through one centralized ELDORADO account.
+
+They should be able to request supported operations using natural language.
+
+Examples:
+
+"Find the latest activity in my Discord server."
+
+"Summarize my Telegram bot messages."
+
+"Show my Zoom meeting information."
+
+"Find the latest issues in Jira."
+
+"Create a task in Trello."
+
+"Show my Asana project status."
+
+"Search my HubSpot contacts."
+
+"Find the latest customer records in Salesforce."
+
+"Search my Dropbox files."
+
+"Retrieve information from my selected Airtable base."
+
+"Check my Vercel deployment status."
+
+"Show my Sentry errors."
+
+"Retrieve my Cloudflare analytics."
+
+"Check my GitLab project."
+
+"Search my YouTube channel information."
+
+"Find my Spotify playlists."
+
+"Prepare a report from my selected platforms."
+
+"Show all my connected integrations."
+
+The assistant must identify which integration is available, which account is connected and which actions are permitted.
+
+It must not claim access to unsupported or disconnected services.
+
+Inspect the actual existing project and all previous connector implementations.
+
+Create a provider inventory.
+
+For every known provider, identify:
+
+- Provider name.
+- Service category.
+- Existing implementation.
+- API availability.
+- Authentication type.
+- Required OAuth configuration.
+- Required permissions.
+- Actual supported operations.
+- External account requirements.
+- API limitations.
+- Provider review requirements.
+- Rate limits.
+- Testing requirements.
+
+Maintain an integration state:
+
+AVAILABLE
+
+NOT_IMPLEMENTED
+
+INSTALLED
+
+NOT_CONNECTED
+
+CONNECTING
+
+CONNECTED
+
+DEGRADED
+
+PERMISSION_REQUIRED
+
+REAUTHENTICATION_REQUIRED
+
+PROVIDER_UNAVAILABLE
+
+UNSUPPORTED
+
+Do not confuse installed software with connected accounts.
+
+Do not confuse OAuth success with full provider functionality.
+
+Create:
+
+docs/PART_4_GLOBAL_PROVIDER_INVENTORY.md
+
+The inventory must become the source of truth for the entire integration marketplace.
+
+Build an advanced plugin ecosystem.
+
+Create or extend:
+
+plugin-platform/\
+plugin-manager.js\
+plugin-registry.js\
+plugin-catalog.js\
+plugin-manifest.js\
+plugin-installer.js\
+plugin-uninstaller.js\
+plugin-validator.js\
+plugin-permission-manager.js\
+plugin-auth-manager.js\
+plugin-runtime.js\
+plugin-sandbox.js\
+plugin-version-manager.js\
+plugin-dependency-manager.js\
+plugin-health-manager.js\
+plugin-update-manager.js\
+plugin-event-manager.js\
+plugin-audit-manager.js\
+plugin-marketplace-manager.js\
+plugin-error-handler.js
+
+Every plugin must have:
+
+- Unique plugin ID.
+- Provider identity.
+- Publisher identity.
+- Version.
+- Description.
+- Category.
+- Supported platforms.
+- Authentication requirements.
+- Permission requirements.
+- Registered capabilities.
+- Compatibility requirements.
+- Dependency declarations.
+- Documentation.
+- Health status.
+- Update status.
+
+PLUGIN INSTALLATION FLOW:
+
+1. User opens Integration Marketplace.
+2. User searches for a platform.
+3. ELDORADO displays verified connector information.
+4. User opens integration details.
+5. User reviews available capabilities.
+6. User reviews requested permissions.
+7. User chooses Install.
+8. ELDORADO validates compatibility.
+9. Plugin is registered.
+10. User connects the external account where necessary.
+11. Backend validates authorization.
+12. Available capabilities become discoverable.
+
+Do not mark a plugin connected until its required account authentication and provider health checks succeed.
+
+UNINSTALLATION:
+
+When a user removes an integration:
+
+- Stop scheduled synchronization.
+- Disable associated webhooks where supported.
+- Revoke tokens where supported.
+- Remove or invalidate credentials.
+- Preserve unrelated data.
+- Remove registered capabilities.
+- Record the operation.
+- Show the actual disconnection result.
+
+Deleting an ELDORADO connector must not automatically delete original data inside an external provider.
+
+Implement a native Model Context Protocol integration layer.
+
+MCP is an important interoperability mechanism for increasing ELDORADO's integration coverage.
+
+Use the current official MCP specification and compatible SDKs.
+
+Do not invent a proprietary protocol and call it MCP.
+
+Create:
+
+mcp/\
+mcp-client-manager.js\
+mcp-server-registry.js\
+mcp-connection-manager.js\
+mcp-protocol-manager.js\
+mcp-tool-discovery.js\
+mcp-resource-manager.js\
+mcp-prompt-manager.js\
+mcp-auth-manager.js\
+mcp-permission-manager.js\
+mcp-server-validator.js\
+mcp-health-manager.js\
+mcp-audit-manager.js\
+mcp-error-handler.js
+
+CAPABILITIES:
+
+- Connect to compatible MCP servers.
+- Discover registered tools.
+- Discover supported resources.
+- Discover supported prompts.
+- Retrieve tool descriptions.
+- Validate tool schemas.
+- Invoke authorized tools.
+- Handle server errors.
+- Handle connection failures.
+- Track server versions.
+- Manage permissions.
+- Disconnect servers.
+
+SUPPORT APPROPRIATE MCP TRANSPORTS.
+
+Evaluate:
+
+- Streamable HTTP.
+- Supported local standard input/output transport.
+
+Implement only the transports actually supported by the selected official MCP SDK.
+
+MCP REGISTRY:
+
+Create a catalog of trusted and user-configured MCP servers.
+
+For every server record:
+
+- Server ID.
+- Publisher.
+- Server URL or approved local command configuration.
+- Protocol version.
+- Transport.
+- Authentication requirements.
+- Declared capabilities.
+- Permission requirements.
+- Verification status.
+- Health status.
+
+SECURITY:
+
+An MCP tool is not trusted merely because it uses MCP.
+
+Treat every connected server as an external capability provider.
+
+Before invoking a tool:
+
+1. Validate server identity.
+2. Check connection authenticity.
+3. Validate tool schema.
+4. Check registered permissions.
+5. Classify action risk.
+6. Request approval if needed.
+7. Execute.
+8. Verify result.
+
+Do not allow an MCP server to bypass the central ELDORADO permission engine.
+
+Do not automatically install arbitrary MCP servers from unknown websites.
+
+Require explicit user approval before adding a server.
+
+Do not expose privileged native-device capabilities to untrusted remote MCP servers.
+
+Create a generic API connector framework.
+
+This is essential because no fixed plugin list can include every application.
+
+Create:
+
+api-connectors/\
+api-connector-manager.js\
+openapi-importer.js\
+openapi-validator.js\
+api-schema-parser.js\
+api-operation-registry.js\
+api-auth-manager.js\
+api-request-builder.js\
+api-response-validator.js\
+api-policy-manager.js\
+api-rate-limiter.js\
+api-test-runner.js\
+api-health-checker.js
+
+SUPPORT:
+
+- Official REST APIs.
+- Supported GraphQL APIs.
+- OpenAPI-described APIs.
+- Approved HTTP endpoints.
+- Official webhooks.
+- User-configured API services.
+
+OPENAPI IMPORT:
+
+Allow authorized administrators to import an OpenAPI specification.
+
+The process must:
+
+1. Validate the specification.
+2. Resolve the declared server URLs.
+3. Parse operations.
+4. Identify authentication requirements.
+5. Extract request schemas.
+6. Extract response schemas.
+7. Identify potentially destructive methods.
+8. Generate candidate connector capabilities.
+9. Require approval before enabling operations.
+10. Register the connector.
+
+Do not automatically trust every operation in an imported OpenAPI document.
+
+Do not execute arbitrary external specification scripts.
+
+Reject malformed specifications.
+
+Reject dangerous or prohibited destination URLs.
+
+Prevent SSRF.
+
+Enforce destination allowlisting or controlled user configuration.
+
+Do not permit access to cloud metadata endpoints, local administrative endpoints or unauthorized private networks through user-submitted remote API specifications.
+
+HTTP REQUEST BUILDER:
+
+Use:
+
+- Validated URLs.
+- Approved HTTP methods.
+- Validated request bodies.
+- Authenticated provider credentials.
+- Request timeouts.
+- Response-size limits.
+- Rate limits.
+- Output validation.
+
+Do not allow Gemini to generate unrestricted URLs or HTTP headers.
+
+The model may propose an operation, but the API connector must independently enforce destination and credential policy.
+
+Integrate existing automation platforms instead of attempting to recreate all their individual integrations.
+
+POTENTIAL PROVIDERS:
+
+- n8n.
+- Zapier.
+- Make.
+- Pipedream.
+
+Build separate provider adapters.
+
+A. N8N CONNECTOR
+
+Support authorized connections to n8n installations.
+
+Potential capabilities:
+
+- Discover permitted workflows.
+- Retrieve workflow metadata.
+- Check execution history.
+- Trigger explicitly approved workflows.
+- Receive authorized webhook events.
+- Retrieve workflow results where supported.
+- Monitor workflow status.
+
+Provide support for self-hosted and properly configured cloud deployments.
+
+Do not assume every workflow is accessible through the same API permissions.
+
+B. ZAPIER CONNECTOR
+
+Use official Zapier platform documentation and supported APIs.
+
+Investigate available capabilities for:
+
+- Connected accounts.
+- Approved Zap management.
+- Supported triggers.
+- Supported actions.
+- Webhooks.
+- Developer integrations.
+- Workflow execution information.
+
+Do not assume every Zapier customer has identical API or platform capabilities.
+
+C. MAKE CONNECTOR
+
+Use supported Make APIs and integration features.
+
+Investigate:
+
+- Organization and team access.
+- Scenario metadata.
+- Authorized scenario operations.
+- Webhook management.
+- Execution information.
+- Connection status.
+
+Do not assume every scenario can be programmatically controlled.
+
+D. PIPEDREAM CONNECTOR
+
+Use officially supported Pipedream integration mechanisms.
+
+Support authorized:
+
+- Connected accounts.
+- Triggered workflows.
+- Component execution where available.
+- Workflow status.
+- Event handling.
+
+IMPORTANT:
+
+All automation providers must connect to the same ELDORADO task execution architecture.
+
+Do not create a second scheduler if the existing workflow system can execute provider workflows safely.
+
+Do not execute unknown external workflow definitions without reviewing their permissions and behavior.
+
+Expand integrations beyond Gmail and Microsoft 365.
+
+Build independent connectors.
+
+A. DISCORD
+
+Use the official Discord developer platform.
+
+Build:
+
+DiscordConnector
+
+Potential capabilities:
+
+- Bot authentication.
+- Guild information available to the bot.
+- Approved server and channel information.
+- Supported message retrieval.
+- Message search where supported by available access.
+- Thread information.
+- Approved message creation.
+- Interaction handling.
+- Webhook support.
+
+COMMAND EXAMPLES:
+
+"Show updates from my authorized Discord server."
+
+"Summarize this accessible channel."
+
+"Find messages mentioning my selected project."
+
+"Prepare a reply."
+
+"Show the latest bot status."
+
+SECURITY:
+
+A bot can only access resources allowed by its installation, permissions and platform rules.
+
+Do not pretend that connecting a bot gives unrestricted access to a user's personal account or all private servers.
+
+B. TELEGRAM
+
+Use the official Telegram Bot API.
+
+Create:
+
+TelegramBotConnector
+
+Support authorized bot operations:
+
+- Bot identity verification.
+- Configured chat information.
+- Authorized incoming updates.
+- Supported message handling.
+- Bot commands.
+- Webhook subscriptions.
+- Approved outgoing messages.
+- Media operations permitted by the Bot API.
+
+IMPORTANT:
+
+This is BOT API integration.
+
+It is not unrestricted access to personal Telegram accounts.
+
+Do not use unofficial personal-account scraping or hidden session extraction.
+
+Require the bot to be configured and authorized in the relevant chats.
+
+C. WHATSAPP BUSINESS PLATFORM
+
+Use the official Meta WhatsApp Business Platform.
+
+Create:
+
+WhatsAppBusinessConnector
+
+Support where approved:
+
+- Business account connection.
+- Phone-number configuration.
+- Template retrieval.
+- Approved message templates.
+- Supported incoming message events.
+- Webhook processing.
+- Message delivery status.
+- Authorized customer communication.
+
+IMPORTANT:
+
+Do not present the Business Platform as unrestricted access to normal personal WhatsApp messages.
+
+Respect:
+
+- Business account requirements.
+- Template requirements.
+- Messaging rules.
+- Opt-in requirements.
+- Provider pricing.
+- Business verification.
+- App permissions.
+
+Require approval for outgoing communications.
+
+D. ZOOM
+
+Create:
+
+ZoomConnector
+
+Use user-authorized OAuth applications.
+
+Potential capabilities:
+
+- User profile.
+- Accessible meeting information.
+- Meeting metadata.
+- Approved meeting creation.
+- Supported event subscriptions.
+- Authorized recording metadata where allowed.
+- Meeting status.
+
+Do not access recordings or join meetings without appropriate permissions and consent.
+
+E. TWILIO
+
+Create:
+
+TwilioConnector
+
+Use supported Twilio APIs.
+
+Potential features:
+
+- Authorized messaging workflows.
+- Supported communication status.
+- Approved programmable messaging operations.
+- Delivery status webhooks.
+
+Clearly distinguish sandbox and production credentials.
+
+Do not expose authentication tokens.
+
+Require confirmation for outgoing communications.
+
+Build official API-based connectors.
+
+Do not scrape private pages or bypass platform access restrictions.
+
+A. FACEBOOK AND INSTAGRAM
+
+Create:
+
+MetaPlatformConnector
+
+Investigate:
+
+- Meta Graph API.
+- Instagram Graph API.
+- Supported professional account integrations.
+- Authorized Page information.
+- Approved content information.
+- Supported publishing capabilities.
+- Webhooks.
+
+Only implement functionality supported for the connected account type and granted permissions.
+
+Respect Meta App Review requirements.
+
+Do not assume access to private personal profile data or unrestricted content.
+
+Do not promise Instagram capabilities that are not available to the app.
+
+B. LINKEDIN
+
+Create:
+
+LinkedInConnector
+
+Investigate official LinkedIn APIs and currently available products.
+
+Support only approved capabilities such as permitted profile information, organization information or authorized publishing functionality.
+
+Some capabilities require approved LinkedIn developer products.
+
+Do not scrape member profiles.
+
+Do not bypass API access restrictions.
+
+C. YOUTUBE
+
+Create:
+
+YouTubeConnector
+
+Use official YouTube Data API capabilities.
+
+Potential operations:
+
+- Retrieve authorized channel metadata.
+- Retrieve permitted video metadata.
+- Search videos.
+- Retrieve playlist metadata.
+- Retrieve supported channel activity.
+- Manage authorized playlists where supported.
+- Access permitted analytics only where the correct API and account authorization allow it.
+
+Respect YouTube API quota and developer policies.
+
+Do not claim unrestricted access to private watch history.
+
+D. SPOTIFY
+
+Create:
+
+SpotifyConnector
+
+Use the official Spotify Web API.
+
+Potential operations:
+
+- Search catalog.
+- Retrieve authorized profile information.
+- Retrieve playlists.
+- Read library information.
+- Manage supported playlists.
+- Control playback where available and authorized.
+
+Respect Spotify OAuth scopes and account eligibility requirements.
+
+Do not promise playback control for accounts or devices where Spotify does not expose that operation.
+
+E. CONTENT MANAGEMENT
+
+Investigate additional official content-management APIs where useful.
+
+Potential integration candidates:
+
+- WordPress.
+- Ghost.
+- Webflow.
+- Contentful.
+- Sanity.
+
+Support actual documented provider capabilities.
+
+Require approval for publishing and modifying public content.
+
+Build additional project management adapters.
+
+Do not repeat existing GitHub, Slack and Notion connectors.
+
+A. ATLASSIAN
+
+Create:
+
+AtlassianConnector
+
+Sub-connectors:
+
+- JiraConnector.
+- ConfluenceConnector.
+- BitbucketConnector.
+
+Potential capabilities:
+
+JIRA:
+
+- Search authorized issues.
+- Retrieve issue details.
+- Create approved issues.
+- Update selected issues.
+- Retrieve project metadata.
+- Retrieve supported boards and sprints.
+
+CONFLUENCE:
+
+- Search authorized pages.
+- Retrieve page content.
+- Create approved pages.
+- Update selected pages.
+- Retrieve space information.
+
+BITBUCKET:
+
+- Retrieve authorized repositories.
+- Retrieve supported pull requests.
+- Retrieve branch metadata.
+- Access approved repository resources.
+
+Respect individual OAuth scopes and Atlassian product permissions.
+
+B. TRELLO
+
+Create:
+
+TrelloConnector
+
+Support:
+
+- Boards.
+- Lists.
+- Cards.
+- Card metadata.
+- Approved card creation.
+- Approved card updates.
+- Comments where permitted.
+- Webhooks.
+
+C. ASANA
+
+Create:
+
+AsanaConnector
+
+Support:
+
+- Workspaces.
+- Projects.
+- Tasks.
+- Task status.
+- Assigned tasks.
+- Approved task creation.
+- Approved task updates.
+- Webhooks.
+
+D. LINEAR
+
+Create:
+
+LinearConnector
+
+Support:
+
+- Teams.
+- Issues.
+- Projects.
+- Cycles.
+- Approved issue creation.
+- Issue updates.
+- Webhooks.
+- Supported activity information.
+
+E. MONDAY.COM
+
+Create:
+
+MondayConnector
+
+Investigate supported GraphQL APIs.
+
+Support:
+
+- Boards.
+- Items.
+- Columns.
+- Updates.
+- Approved item creation.
+- Selected data retrieval.
+
+Use authorized accounts and scopes.
+
+Do not assume every workspace feature is available to every user.
+
+Build business platform integrations.
+
+A. SALESFORCE
+
+Create:
+
+SalesforceConnector
+
+Use the currently recommended external client application and OAuth configuration according to current Salesforce documentation.
+
+Investigate:
+
+- Account retrieval.
+- Contact retrieval.
+- Lead retrieval.
+- Opportunity metadata.
+- Authorized record search.
+- Approved record creation.
+- Approved record updates.
+- Supported event notifications.
+
+Do not implement obsolete authentication assumptions.
+
+Salesforce recommends external client applications for newly created OAuth integrations rather than relying on creating new Connected Apps under its current platform rules.
+
+B. HUBSPOT
+
+Create:
+
+HubSpotConnector
+
+Potential capabilities:
+
+- Contacts.
+- Companies.
+- Deals.
+- Tickets.
+- Supported CRM objects.
+- Authorized searches.
+- Approved record updates.
+- Webhooks.
+
+C. ZOHO
+
+Investigate supported Zoho APIs.
+
+Potential integrations:
+
+- Zoho CRM.
+- Zoho Projects.
+- Zoho Desk.
+- Zoho Books metadata where authorized.
+
+Only expose features that have an actual provider API and appropriate authorization.
+
+D. SHOPIFY
+
+Create:
+
+ShopifyConnector
+
+Potential capabilities:
+
+- Approved store metadata.
+- Product retrieval.
+- Inventory information.
+- Authorized order metadata.
+- Draft product preparation.
+- Approved product updates.
+- Webhooks.
+
+Use the official Shopify app authorization and Admin API requirements.
+
+Do not perform financial transactions or issue refunds merely because an AI generated a request.
+
+Do not expose customer records without appropriate permissions.
+
+Expand cloud storage beyond Google Drive and OneDrive.
+
+A. DROPBOX
+
+Create:
+
+DropboxConnector
+
+Potential capabilities:
+
+- Account information.
+- Approved file search.
+- File metadata.
+- File listing.
+- Approved download.
+- Approved upload.
+- Folder creation.
+- Shared links using supported permission settings.
+
+Use official OAuth.
+
+B. BOX
+
+Create:
+
+BoxConnector
+
+Potential capabilities:
+
+- Authorized folders.
+- File metadata.
+- Approved file retrieval.
+- Upload.
+- Folder creation.
+- Supported shared-link operations.
+
+C. OTHER STORAGE CONNECTORS
+
+Investigate official APIs for:
+
+- Backblaze B2.
+- Cloudflare R2.
+- Amazon S3.
+- Google Cloud Storage.
+- Azure Blob Storage.
+
+Use least-privilege credentials.
+
+Support bucket or container-specific access where available.
+
+Do not expose secret keys to the frontend.
+
+Do not allow unrestricted bucket deletion or public sharing.
+
+Create authorized developer and database connectors.
+
+Candidates:
+
+- Supabase.
+- Firebase.
+- MongoDB Atlas.
+- PostgreSQL.
+- MySQL.
+- Redis.
+- Airtable.
+- BigQuery.
+- Snowflake.
+
+CAPABILITIES MAY INCLUDE:
+
+- Connection health.
+- Schema metadata.
+- Approved read operations.
+- Limited query execution.
+- User-approved record creation.
+- Approved updates.
+- Safe reporting.
+- Usage metadata.
+
+DATABASE SAFETY:
+
+Do not give Gemini unrestricted database administrator access.
+
+Use:
+
+- Read-only roles by default.
+- Dedicated service accounts.
+- Schema allowlists.
+- Query validation.
+- Query timeouts.
+- Row limits.
+- Result-size limits.
+- Tenant isolation.
+
+Do not allow arbitrary destructive SQL operations from a spoken request.
+
+Write operations must use explicit tools and permissions.
+
+Do not expose database passwords.
+
+Expand developer platform support.
+
+A. GITLAB
+
+Create:
+
+GitLabConnector
+
+Potential capabilities:
+
+- Authorized project listing.
+- Repository metadata.
+- Issues.
+- Merge requests.
+- Pipeline information.
+- Job status.
+- Approved issue creation.
+- Supported project events.
+
+B. VERCEL
+
+Create:
+
+VercelConnector
+
+Potential capabilities:
+
+- Project metadata.
+- Deployment listing.
+- Deployment status.
+- Domain information where authorized.
+- Environment metadata subject to permission.
+- Deployment logs where supported.
+
+For production deployment or environment changes, require approval.
+
+Do not expose secret environment-variable values.
+
+C. CLOUDFLARE
+
+Create:
+
+CloudflareConnector
+
+Potential capabilities:
+
+- Account metadata.
+- Authorized zone information.
+- DNS record retrieval.
+- Supported analytics.
+- Deployment and configuration metadata where available.
+
+Avoid unrestricted DNS changes.
+
+D. AWS
+
+Create:
+
+AWSConnector
+
+Potential capabilities:
+
+- Selected account identity.
+- Approved resource metadata.
+- Supported service status.
+- Read-only infrastructure information.
+- Authorized object storage operations.
+
+Use IAM roles and least-privilege policies.
+
+Do not embed long-lived AWS secret keys in the frontend.
+
+E. MICROSOFT AZURE
+
+Create:
+
+AzureConnector
+
+Use supported Entra ID authorization and Azure management APIs.
+
+Expose only authorized subscription and resource capabilities.
+
+F. GOOGLE CLOUD
+
+Create:
+
+GoogleCloudConnector
+
+Use service-account or user-delegated authorization as appropriate.
+
+Support approved resource metadata.
+
+G. SENTRY
+
+Create:
+
+SentryConnector
+
+Potential capabilities:
+
+- Retrieve authorized projects.
+- Retrieve supported issue information.
+- Retrieve error metadata.
+- Summarize error trends.
+- Retrieve release information where supported.
+
+H. DATADOG
+
+Create:
+
+DatadogConnector
+
+Potential capabilities:
+
+- Retrieve authorized monitor state.
+- Query permitted dashboards.
+- Retrieve supported metrics.
+- Retrieve approved service status.
+
+Do not automatically modify production infrastructure.
+
+Every provider must have separate authentication, permissions and operation policies.
+
+Create an optional multi-provider AI connector layer.
+
+Candidates:
+
+- OpenAI API.
+- Anthropic API.
+- Google Gemini.
+- Other officially documented AI APIs.
+
+IMPORTANT:
+
+Gemini remains the primary existing AI provider.
+
+This section extends the system with optional providers.
+
+Do not replace or duplicate the existing Gemini system.
+
+Create:
+
+AIProviderConnector
+
+Potential capabilities:
+
+- Provider availability.
+- Model catalogue retrieval where supported.
+- Model capability metadata.
+- Configured inference request.
+- Usage reporting.
+- Provider health checks.
+
+Never expose provider API keys.
+
+Do not automatically switch providers if their capabilities or privacy terms differ materially.
+
+The primary assistant must remain under the existing ELDORADO policy engine.
+
+Connect ELDORADO with external automation platforms.
+
+Use:
+
+- n8n.
+- Zapier.
+- Make.
+- Pipedream.
+
+The objective is to make ELDORADO capable of using real workflow infrastructure instead of attempting to recreate every third-party automation connector internally.
+
+Support:
+
+- Workflow discovery.
+- Scenario metadata.
+- Authorized workflow execution.
+- Webhook registration.
+- Execution result retrieval.
+- Failure notification.
+- Trigger status.
+- Credential verification.
+
+Do not claim that all third-party workflow features are available through every provider.
+
+Use official API documentation.
+
+Do not silently execute imported workflows without understanding their requested permissions.
+
+Build the central Global Integration Marketplace.
+
+It should support a large and continuously expandable catalog.
+
+CATEGORIES:
+
+1. Communication.
+2. Messaging.
+3. Social media.
+4. Video platforms.
+5. Music platforms.
+6. Productivity.
+7. Project management.
+8. CRM.
+9. Customer support.
+10. E-commerce.
+11. Cloud storage.
+12. Databases.
+13. Developer tools.
+14. Cloud infrastructure.
+15. Monitoring.
+16. Analytics.
+17. Content management.
+18. Automation.
+19. AI services.
+20. Smart home.
+21. Document services.
+22. Education services where APIs permit.
+23. Design and creative applications.
+24. Business applications.
+
+Every catalog item must have:
+
+- Actual provider name.
+- Provider logo or properly licensed icon.
+- Category.
+- Description.
+- Official documentation.
+- Authentication type.
+- Required credentials.
+- Supported operations.
+- Connection status.
+- Installation status.
+- Compatibility.
+- Permission requirements.
+- Known restrictions.
+
+Do not populate the marketplace with fake integrations.
+
+For each provider, make the distinction clear:
+
+AVAILABLE TO INSTALL
+
+INSTALLED
+
+ACCOUNT REQUIRED
+
+OAUTH CONFIGURATION REQUIRED
+
+CONNECTED
+
+PERMISSION INCOMPLETE
+
+UNSUPPORTED
+
+Do not label an integration as AVAILABLE TO CONNECT unless the necessary integration implementation and provider configuration actually exist.
+
+Create a provider discovery system.
+
+The goal is to expand the connector catalog without manually rewriting the entire application for each new provider.
+
+Support discovery from:
+
+- Maintained internal provider catalogue.
+- Official provider API documentation.
+- OpenAPI specifications.
+- Approved MCP registries.
+- Trusted integration manifests.
+- Verified developer submissions.
+
+Do not scrape arbitrary websites to discover executable integrations.
+
+Do not automatically install third-party code.
+
+Provider discovery must produce a candidate connector record, not automatically grant access.
+
+REVIEW PIPELINE:
+
+DISCOVER PROVIDER\
+|\
+v\
+VERIFY OFFICIAL IDENTITY\
+|\
+v\
+IDENTIFY API AVAILABILITY\
+|\
+v\
+INSPECT AUTHENTICATION\
+|\
+v\
+INSPECT PERMISSIONS\
+|\
+v\
+VALIDATE CONNECTOR MANIFEST\
+|\
+v\
+SECURITY REVIEW\
+|\
+v\
+REGISTER CAPABILITIES\
+|\
+v\
+INSTALL AFTER USER APPROVAL\
+|\
+v\
+CONNECT ACCOUNT\
+|\
+v\
+VERIFY ACTUAL API ACCESS
+
+The system must never treat provider discovery as successful integration.
+
+Build a global connector health system.
+
+For every installed connector show:
+
+- Installed version.
+- Provider status.
+- Credential status.
+- Last successful request.
+- Last failed request.
+- API response status.
+- Missing scope.
+- Rate-limit state.
+- Webhook health.
+- Synchronization health.
+
+Possible states:
+
+HEALTHY
+
+DEGRADED
+
+DISCONNECTED
+
+AUTHENTICATION_REQUIRED
+
+PERMISSION_REQUIRED
+
+RATE_LIMITED
+
+PROVIDER_OUTAGE
+
+VERSION_INCOMPATIBLE
+
+CONFIGURATION_REQUIRED
+
+ERROR
+
+Implement safe diagnostics.
+
+Do not expose secrets.
+
+Do not send provider test requests that have external side effects.
+
+Use read-only health checks where possible.
+
+Create a common webhook architecture for providers that officially support event delivery.
+
+Support:
+
+- Subscription registration.
+- Subscription renewal.
+- Signature validation.
+- Provider verification challenges.
+- Event parsing.
+- Event normalization.
+- Duplicate detection.
+- Timestamp validation.
+- Event queuing.
+- Retry.
+- Event history.
+- Subscription revocation.
+
+Every provider has different webhook requirements.
+
+Use separate provider-specific verification adapters.
+
+Never assume all webhooks use identical signatures.
+
+Do not trust event payloads before verifying them.
+
+External webhooks must never directly execute high-impact commands.
+
+They may create an internal event that passes through the existing ELDORADO security and approval architecture.
+
+Reuse the existing permission engine from previous development phases.
+
+Extend it to external providers.
+
+For every connector capability record:
+
+- Provider.
+- Account.
+- Required scope.
+- Granted scope.
+- Operation.
+- Risk category.
+- Target resource.
+- Approval policy.
+
+Examples:
+
+READ OPERATIONS:
+
+Search authorized content.
+
+Retrieve selected resource metadata.
+
+Summarize permitted documents.
+
+WRITE OPERATIONS:
+
+Create a draft.
+
+Create a task.
+
+Update a selected record.
+
+HIGH-IMPACT OPERATIONS:
+
+Send communications.
+
+Publish content.
+
+Delete records.
+
+Change account configuration.
+
+Modify production resources.
+
+Require appropriate approvals.
+
+Do not allow one provider permission to grant access to unrelated providers.
+
+Do not automatically map broad OAuth permissions into unrestricted ELDORADO tool access.
+
+Different providers have different quotas and usage limits.
+
+Build:
+
+GlobalRateLimitManager
+
+ProviderQuotaManager
+
+ConnectorUsageTracker
+
+Implement:
+
+- Provider-specific limits.
+- Per-user limits.
+- Concurrency limits.
+- Retry-After support.
+- Exponential backoff.
+- Bounded retry.
+- Cost tracking where available.
+- Usage notifications.
+- Request cancellation.
+
+Prevent multiple connectors from causing an uncontrolled number of simultaneous API calls.
+
+Respect provider terms.
+
+Do not bypass rate limits.
+
+Do not rotate accounts or credentials to evade provider limits.
+
+Every connector must preserve its original provider data references.
+
+Create standardized internal resource models where appropriate.
+
+Examples:
+
+MESSAGE RESOURCE
+
+- Resource ID.
+- Provider.
+- Sender.
+- Recipient.
+- Timestamp.
+- Subject or title.
+- Content reference.
+- Permissions.
+- Original provider ID.
+
+PROJECT RESOURCE
+
+- Project ID.
+- Provider.
+- Project name.
+- Status.
+- Owner.
+- Update timestamp.
+- Source reference.
+
+TASK RESOURCE
+
+- Task ID.
+- Provider.
+- Title.
+- Status.
+- Due date.
+- Assigned user.
+- Original resource reference.
+
+FILE RESOURCE
+
+- File ID.
+- Provider.
+- Name.
+- MIME type.
+- Size.
+- Modification date.
+- Source reference.
+
+Do not lose provider-native identifiers.
+
+Do not invent missing fields.
+
+Do not mix data belonging to different user accounts.
+
+Preserve source provenance when information is used by Gemini.
+
+Extend the existing account integration settings.
+
+Create a central privacy dashboard.
+
+Show:
+
+- Every connected provider.
+- Every authorized account.
+- Granted scopes.
+- Synchronized resource categories.
+- Last access.
+- Last successful request.
+- Data retention settings.
+- Connection errors.
+- Active webhook subscriptions.
+- Plugin installation status.
+
+Actions:
+
+- Disconnect provider.
+- Revoke authorization where supported.
+- Stop synchronization.
+- Remove stored credentials.
+- Delete ELDORADO-managed cached records.
+- Export relevant connection data.
+- Disable plugin.
+- Remove plugin.
+
+Clearly distinguish provider-owned data from ELDORADO-managed cached data.
+
+Disconnecting an account must not silently delete original provider resources.
+
+Create a versioned plugin compatibility system.
+
+Every connector must declare:
+
+- Supported ELDORADO version.
+- Supported protocol version.
+- Supported API version.
+- Supported platform.
+- Minimum backend requirements.
+- Required dependencies.
+
+Support:
+
+- Plugin installation.
+- Plugin enablement.
+- Plugin update.
+- Plugin rollback.
+- Plugin disablement.
+- Plugin removal.
+
+Verify signatures or trusted package provenance for distributed connector packages.
+
+Keep privileged integrations isolated.
+
+Do not load untrusted executable JavaScript into the privileged Chrome Extension context.
+
+Use server-managed adapters or appropriately sandboxed runtimes.
+
+Do not allow third-party plugins to access all user credentials.
+
+The existing Universal Command Engine from NEW PART 2 must discover all installed and authorized connector capabilities.
+
+DO NOT REBUILD IT.
+
+Examples:
+
+USER:
+
+"Check my Linear project."
+
+ELDORADO:
+
+1. Understand the command.
+2. Discover Linear capabilities.
+3. Check account connection.
+4. Check permission.
+5. Retrieve authorized project information.
+6. Verify actual response.
+7. Return the result.
+
+USER:
+
+"Show my latest Telegram bot messages."
+
+ELDORADO:
+
+1. Identify the configured Telegram bot.
+2. Identify authorized chat access.
+3. Retrieve supported updates.
+4. Normalize message information.
+5. Return the result.
+
+USER:
+
+"Check my Vercel deployments."
+
+ELDORADO:
+
+1. Verify Vercel connection.
+2. Identify authorized projects.
+3. Retrieve deployment information.
+4. Present actual status.
+5. Link to actual deployment resources where appropriate.
+
+All provider operations must be exposed through existing structured tools.
+
+Never allow a provider adapter to bypass the central permission engine.
+
+Build a complete functional integration marketplace.
+
+This is not just a UI redesign.
+
+It must connect to actual backend integration records.
+
+PAGES:
+
+1. Discover Integrations.
+2. Installed Connectors.
+3. Connected Accounts.
+4. MCP Servers.
+5. API Connectors.
+6. Automation Platforms.
+7. Developer Integrations.
+8. Integration Activity.
+9. Connection Diagnostics.
+10. Permissions.
+11. Plugin Settings.
+
+MARKETPLACE CAPABILITIES:
+
+- Search integrations.
+- Filter by category.
+- Filter by provider.
+- View supported features.
+- View permission requirements.
+- Install verified connectors.
+- Authenticate provider accounts.
+- Verify connections.
+- Disconnect accounts.
+- Update plugins.
+- Remove plugins.
+
+Each connector card must show actual backend metadata.
+
+Do not display a Connect button for a provider that has no working implementation or required configuration.
+
+Show accurate integration state.
+
+Create an ecosystem for external connector developers.
+
+Provide:
+
+- Connector SDK.
+- Plugin manifest.
+- API reference.
+- Authentication interface.
+- Permission declaration.
+- Testing tools.
+- Sandbox environment.
+- Publishing requirements.
+- Version management.
+- Security review process.
+- Compatibility validation.
+
+Allow developers to submit connectors.
+
+Do not automatically trust submissions.
+
+Require:
+
+- Publisher identity.
+- Package validation.
+- Security assessment.
+- Dependency inspection.
+- Permission review.
+- API compatibility testing.
+- Documentation.
+
+Approved connectors may be distributed through the ELDORADO catalog.
+
+Unverified connectors must have a clear warning and restricted access.
+
+Create independent test suites for every provider.
+
+TEST CATEGORIES:
+
+A. COMMUNICATION:
+
+- Discord.
+- Telegram.
+- WhatsApp Business.
+- Zoom.
+- Twilio.
+
+B. SOCIAL:
+
+- Meta.
+- LinkedIn.
+- YouTube.
+- Spotify.
+
+C. PROJECT MANAGEMENT:
+
+- Jira.
+- Confluence.
+- Trello.
+- Asana.
+- Linear.
+- Monday.com.
+- Bitbucket.
+
+D. BUSINESS:
+
+- Salesforce.
+- HubSpot.
+- Shopify.
+- Zoho.
+
+E. STORAGE:
+
+- Dropbox.
+- Box.
+- S3.
+- Azure Blob.
+- Cloudflare R2.
+
+F. DATABASE:
+
+- Supabase.
+- Firebase.
+- MongoDB Atlas.
+- PostgreSQL.
+- Airtable.
+
+G. DEVELOPER:
+
+- GitLab.
+- Vercel.
+- Cloudflare.
+- AWS.
+- Azure.
+- Google Cloud.
+- Sentry.
+- Datadog.
+
+H. AUTOMATION:
+
+- n8n.
+- Zapier.
+- Make.
+- Pipedream.
+
+I. PROTOCOL:
+
+- MCP.
+- OpenAPI.
+- Webhooks.
+
+For each provider test:
+
+- Authentication.
+- Connection status.
+- Permission scope.
+- Read operation.
+- Write operation where implemented.
+- Error handling.
+- Token expiration.
+- Revocation.
+- Rate limits.
+- API response validation.
+- Cross-account isolation.
+
+Use isolated test accounts.
+
+Do not run destructive tests against real production records.
+
+Mocks are allowed for unit tests.
+
+Mocks do not prove that a real provider integration works.
+
+Every production connector needs an actual integration verification report.
+
+Build this ecosystem in a practical order.
+
+PHASE A — INTEGRATION INFRASTRUCTURE
+
+1. Connector registry.
+2. Connector compatibility.
+3. MCP client.
+4. OpenAPI connector.
+5. Provider health.
+6. Permission integration.
+
+PHASE B — COMMUNICATION
+
+1. Telegram Bot API.
+2. Discord.
+3. Zoom.
+4. WhatsApp Business Platform.
+5. Twilio.
+
+PHASE C — PROJECT MANAGEMENT
+
+1. Jira.
+2. Confluence.
+3. Trello.
+4. Asana.
+5. Linear.
+6. Monday.com.
+
+PHASE D — BUSINESS
+
+1. HubSpot.
+2. Salesforce.
+3. Shopify.
+4. Zoho.
+
+PHASE E — CLOUD AND STORAGE
+
+1. Dropbox.
+2. Box.
+3. AWS S3.
+4. Azure Blob.
+5. Google Cloud Storage.
+6. Cloudflare R2.
+
+PHASE F — DEVELOPER INFRASTRUCTURE
+
+1. GitLab.
+2. Bitbucket.
+3. Vercel.
+4. Cloudflare.
+5. AWS.
+6. Azure.
+7. Google Cloud.
+8. Sentry.
+9. Datadog.
+
+PHASE G — SOCIAL AND MEDIA
+
+1. Meta.
+2. LinkedIn.
+3. YouTube.
+4. Spotify.
+
+PHASE H — DATABASE AND AUTOMATION
+
+1. Supabase.
+2. Firebase.
+3. MongoDB Atlas.
+4. PostgreSQL.
+5. Airtable.
+6. n8n.
+7. Zapier.
+8. Make.
+9. Pipedream.
+
+PHASE I — MARKETPLACE
+
+1. Integration catalog.
+2. Plugin installation.
+3. Developer SDK.
+4. Plugin verification.
+5. User permissions.
+6. Integration health.
+7. Production testing.
+
+Complete each provider independently before proceeding to the next.
+
+Do not create empty connectors for every provider just to increase the marketplace count.
+
+Create:
+
+docs/PART_4_GLOBAL_PROVIDER_INVENTORY.md
+
+docs/PART_4_PLUGIN_PLATFORM.md
+
+docs/PART_4_MCP_ARCHITECTURE.md
+
+docs/PART_4_OPENAPI_CONNECTORS.md
+
+docs/PART_4_AUTOMATION_PLATFORMS.md
+
+docs/PART_4_COMMUNICATION_CONNECTORS.md
+
+docs/PART_4_SOCIAL_CONNECTORS.md
+
+docs/PART_4_PROJECT_MANAGEMENT.md
+
+docs/PART_4_CRM_AND_COMMERCE.md
+
+docs/PART_4_CLOUD_AND_STORAGE.md
+
+docs/PART_4_DATABASE_CONNECTORS.md
+
+docs/PART_4_DEVELOPER_INFRASTRUCTURE.md
+
+docs/PART_4_OAUTH_SECURITY.md
+
+docs/PART_4_WEBHOOKS.md
+
+docs/PART_4_CONNECTOR_PRIVACY.md
+
+docs/PART_4_MARKETPLACE.md
+
+docs/PART_4_DEVELOPER_SDK.md
+
+docs/PART_4_TESTING.md
+
+docs/PART_4_DEPLOYMENT.md
+
+docs/PART_4_COMPLETION_REPORT.md
+
+For every connector report:
+
+- Real implementation status.
+- Provider registration.
+- Credentials configured.
+- Authentication tested.
+- Actual operations.
+- Permissions.
+- Rate limits.
+- Webhook status.
+- Integration test status.
+- Missing configuration.
+- Known limitations.
+
+PART 4 IS COMPLETE ONLY WHEN:
+
+1. Existing provider connectors remain functional.
+2. Plugin registry works.
+3. MCP protocol integration works.
+4. MCP permissions are enforced.
+5. OpenAPI imports are validated.
+6. Generic API connections work where supported.
+7. Telegram bot integration works with an authorized bot.
+8. Discord integration works with an authorized application.
+9. WhatsApp Business integration works with an approved business setup.
+10. Zoom integration is authenticated and tested.
+11. Atlassian integrations work where configured.
+12. Salesforce authorization works where configured.
+13. HubSpot integration works.
+14. Dropbox integration works.
+15. Box integration works where configured.
+16. Supported cloud storage operations work.
+17. GitLab integration works.
+18. Vercel integration works where authorized.
+19. Supported cloud infrastructure integrations work.
+20. n8n integration works where configured.
+21. Supported automation platform integrations work.
+22. Connector permissions are isolated.
+23. Tokens are never exposed to frontend code.
+24. Webhooks are validated.
+25. Provider rate limits are handled.
+26. Integration status is real.
+27. Users can disconnect providers.
+28. Plugin updates are validated.
+29. Existing command engine discovers new tools.
+30. Provider results are real and verified.
+31. All implemented connectors have integration tests.
+32. Documentation accurately reflects implementation.
+
+Do not mark all providers complete merely because their names appear in a catalogue.
+
+THIS PROMPT AUTHORIZES PART 4 OF THE NEW FIVE-PART DEVELOPMENT SERIES.
+
+Do not begin Part 5.
+
+Do not recreate existing Google Workspace connectors unnecessarily.
+
+Do not recreate existing Microsoft 365 connectors unnecessarily.
+
+Do not recreate existing GitHub connector unnecessarily.
+
+Do not recreate existing Slack connector unnecessarily.
+
+Do not recreate the existing Universal Command Engine.
+
+Do not create fake OAuth connections.
+
+Do not use unofficial account scraping.
+
+Do not bypass provider restrictions.
+
+Do not use unrestricted credentials.
+
+Do not automatically trust third-party MCP servers.
+
+Do not pretend every external application provides unrestricted public APIs.
+
+Concentrate on expanding actual provider coverage and the real plugin ecosystem.
+
+If a provider requires:
+
+- Developer account registration.
+- API credentials.
+- OAuth application setup.
+- Publisher approval.
+- Business account.
+- App review.
+- Subscription.
+- Additional permissions.
+- Administrator approval.
+
+Document the exact requirement.
+
+Implement the available integration without falsely marking missing configuration as complete.
+
+NOW BEGIN PART 4 DEVELOPMENT.
+
+Inspect my actual ELDORADO codebase.
+
+Audit Parts 1, 2 and 3.
+
+Preserve existing integrations.
+
+Build the Universal Plugin Platform.
+
+Implement the MCP client architecture.
+
+Implement the OpenAPI connector framework.
+
+Implement real communication providers.
+
+Implement real project management integrations.
+
+Implement real business and CRM integrations.
+
+Implement real storage integrations.
+
+Implement real social and media integrations.
+
+Implement real developer and cloud integrations.
+
+Implement automation platform connections.
+
+Build the global integration catalog.
+
+Create a secure connector registration system.
+
+Implement actual OAuth authorization.
+
+Implement secure token handling.
+
+Implement provider-specific API adapters.
+
+Implement webhooks.
+
+Implement provider rate-limit handling.
+
+Implement integration health monitoring.
+
+Connect every verified capability to the existing Universal Command Engine.
+
+Build the Integration Marketplace.
+
+Implement a developer connector SDK.
+
+Create automated integration tests.
+
+Verify actual API responses using isolated authorized accounts.
+
+Maintain Vercel compatibility.
+
+Preserve all existing data and features.
+
+Do not simply provide a theoretical plan.
+
+Implement real source code.
+
+Do not generate placeholder connectors.
+
+Do not generate fake successful OAuth responses.
+
+Do not claim a platform is connected unless real authentication has succeeded.
+
+Do not claim a command is supported unless its adapter actually executes it.
+
+Do not claim every integration is complete if configuration or provider approval remains pending.
+
+FINAL PRODUCT OBJECTIVE:
+
+ELDORADO MUST BECOME A HIGHLY EXTENSIBLE UNIVERSAL APPLICATION CONNECTOR ECOSYSTEM.
+
+THOUSANDS OF POTENTIAL PROVIDER INTEGRATIONS.
+
+ONE VERIFIED PLUGIN CATALOG.
+
+ONE SECURE MCP CLIENT.
+
+ONE UNIVERSAL API CONNECTOR.
+
+ONE STANDARDIZED PROVIDER INTERFACE.
+
+REAL OAUTH.
+
+REAL API OPERATIONS.
+
+REAL WEBHOOKS.
+
+REAL DATA SYNCHRONIZATION.
+
+REAL PROVIDER STATUS.
+
+REAL USER PERMISSIONS.
+
+REAL CONNECTOR TESTING.
+
+NO FAKE INTEGRATIONS.
+
+END OF PART 4 OF 5.
+
+## **वास्तविक integration के कुछ महत्वपूर्ण technical references**
+
+इनको अपने coding agent को देना:
+
+| Platform          | Official documentation                                                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MCP               | [MCP Protocol Specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/index.mdx?utm_source=chatgpt.com) |
+| n8n               | [n8n Integrations](https://docs.n8n.io/?utm_source=chatgpt.com)                                                                                                           |
+| Telegram          | [Telegram Bot API](https://core.telegram.org/bots/api?utm_source=chatgpt.com)                                                                                             |
+| WhatsApp Business | [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/?utm_source=chatgpt.com)                                  |
+| Zoom              | [Zoom OAuth 2.0](https://developers.zoom.us/docs/integrations/oauth/?utm_source=chatgpt.com)                                                                              |
+| Dropbox           | [Dropbox OAuth](https://docs.dropboxapi.com/dropbox-api/docs/oauth?utm_source=chatgpt.com)                                                                                |
+| Atlassian         | [Atlassian OAuth](https://developer.atlassian.com/cloud/oauth/?utm_source=chatgpt.com)                                                                                    |
+| Salesforce        | [Salesforce OAuth and External Client Apps](https://developer.salesforce.com/docs/platform/api-rest/guide/intro-oauth-and-connected-apps.html?utm_source=chatgpt.com)     |
+| Spotify           | [Spotify Web API](https://developer.spotify.com/personal/documentation/web-api?utm_source=chatgpt.com)                                                                    |
+| Linear            | [Linear Webhooks](https://linear.app/developers/webhooks?utm_source=chatgpt.com)                                                                                          |
+
+MCP resources और tools के लिए अलग protocol capabilities होती हैं; इसे सिर्फ generic API calling समझकर implement नहीं करना है।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+n8n में built-in integrations, community integrations और MCP server connectivity उपलब्ध हैं, इसलिए ELDORADO के लिए इसे एक संभावित integration bridge के रूप में evaluate करना उपयोगी होगा।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+## **मेरी सबसे जरूरी सलाह**
+
+## **ELDORADO Connector Completion Strategy**
+
+**Tier 1 — Core integrations**
+
+पहले
+
+Telegram, Discord, Zoom, Jira, Dropbox, Trello, Asana.
+
+**Tier 2 — Business integrations**
+
+Salesforce, HubSpot, Shopify, Twilio, WhatsApp Business, Monday.com.
+
+**Tier 3 — Technical integrations**
+
+GitLab, Vercel, Cloudflare, AWS, Azure, Firebase, Supabase.
+
+**Tier 4 — Universal plugin infrastructure**
+
+MCP, OpenAPI, n8n, Zapier, Make, Pipedream और Developer SDK.
+
+**एक बात याद रखना:** हजारों platforms को manually एक साथ बनाने के बजाय MCP, verified OpenAPI connectors और automation platforms से integration coverage बढ़ाना ज्यादा scalable होगा। लेकिन प्रत्येक connector का authentication और कम-से-कम एक वास्तविक API operation test होना चाहिए।
+
+इससे ELDORADO में केवल 100 fake integration cards नहीं होंगे, बल्कि वास्तव में काम करने वाला expandable integration ecosystem बनेगा।
+
+**PART 4 समाप्त।**

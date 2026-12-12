@@ -1,6 +1,15 @@
-import React from 'react';
-import { Moon, Shield, Sun, Trash2, Volume2, Wrench } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mic2, Moon, Shield, Sun, Trash2, Volume2, Wrench } from 'lucide-react';
+import { previewVoiceProfile } from '../lib/speech';
+import {
+  PERSONA_PRESETS,
+  VOICE_CATALOG,
+  selectConsistentVoice,
+  type AssistantPersonaPreset,
+  type VoiceProfileGender,
+} from '../shared/voiceCatalog';
 import type { TtsEnginePreference } from '../shared/voiceState';
+import { Button } from './primitives';
 
 export interface AssistantSettingsState {
   theme: 'light' | 'dark';
@@ -13,6 +22,11 @@ export interface AssistantSettingsState {
   remote_execution_requires_approval: boolean;
   preferred_voice_uri?: string;
   preferred_mic_id?: string;
+  voice_gender?: VoiceProfileGender;
+  gemini_voice_name?: 'Kore' | 'Zephyr' | 'Charon' | 'Puck' | 'Fenrir';
+  voice_personality?: AssistantPersonaPreset;
+  assistant_name?: string;
+  response_length?: 'concise' | 'balanced' | 'detailed';
   tts_engine?: TtsEnginePreference;
   speaking_rate?: number;
   speech_pitch?: number;
@@ -40,6 +54,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   onUpdateSettings,
   onClearHistory,
 }) => {
+  const [previewNotice, setPreviewNotice] = useState<string | null>(null);
+  const [previewingGender, setPreviewingGender] = useState<VoiceProfileGender | null>(null);
+
   const micSupported = typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia);
   const speechSupported =
     typeof window !== 'undefined' &&
@@ -49,28 +66,210 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
         (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition
     );
 
+  const voiceGender: VoiceProfileGender = settings.voice_gender === 'male' ? 'male' : 'female';
+  const genderVoices = VOICE_CATALOG.filter((v) => v.voiceProfile === voiceGender);
+  const activeVoice = selectConsistentVoice({
+    voiceGender,
+    preferredGeminiVoice: settings.gemini_voice_name,
+  });
   const ttsEngine = settings.tts_engine ?? 'auto';
   const speakingRate = settings.speaking_rate ?? 1.03;
   const speechPitch = settings.speech_pitch ?? 1.0;
   const quietStart = settings.quiet_hours_start ?? 22;
   const quietEnd = settings.quiet_hours_end ?? 7;
 
+  const handleGenderSwitch = async (nextGender: VoiceProfileGender) => {
+    const matching = selectConsistentVoice({ voiceGender: nextGender });
+    await onUpdateSettings({
+      voice_gender: nextGender,
+      gemini_voice_name: matching.geminiVoiceName,
+    });
+  };
+
+  const handlePreviewVoice = async (gender: VoiceProfileGender) => {
+    setPreviewingGender(gender);
+    setPreviewNotice(null);
+    try {
+      const targetVoice = selectConsistentVoice({
+        voiceGender: gender,
+        preferredGeminiVoice:
+          gender === voiceGender ? settings.gemini_voice_name : undefined,
+      });
+      const res = await previewVoiceProfile({
+        voiceGender: gender,
+        geminiVoiceName: targetVoice.geminiVoiceName,
+        personality: settings.voice_personality,
+        language: settings.language,
+        preferredVoiceUri: gender === voiceGender ? settings.preferred_voice_uri : undefined,
+        rate: speakingRate,
+        pitch: speechPitch,
+      });
+      setPreviewNotice(res.message);
+    } finally {
+      setPreviewingGender(null);
+    }
+  };
+
   return (
     <div className="space-y-8 ag-animate-in">
-      <div className="border-b border-black/10 dark:border-white/[0.08] pb-4">
-        <h1 className="text-2xl font-semibold tracking-tight text-[#0A0A0C] dark:text-white">
-          Settings, Theme &amp; Diagnostics
+      <div className="border-b border-[var(--el-border)] pb-4">
+        <h1 className="text-2xl font-semibold tracking-tight text-[var(--el-text-primary)]">
+          Voice Studio, Theme &amp; Diagnostics
         </h1>
-        <p className="text-sm text-[#5F6368] dark:text-neutral-400 mt-0.5">
-          El Dorado palettes, voice &amp; speech synthesis engine, quiet hours, privacy controls, and live system checks.
+        <p className="text-sm text-[var(--el-text-secondary)] mt-0.5">
+          Real Male &amp; Female AI voices, assistant persona presets, appearance themes, privacy retention, and readiness checks.
         </p>
       </div>
 
+      {/* Real Male & Female AI Voice Studio */}
+      <section className="rounded-[var(--el-radius-lg)] border border-[var(--el-border)] bg-[var(--el-bg-surface)] p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--el-border)]">
+          <div className="flex items-center gap-2">
+            <Mic2 className="w-4 h-4 text-[var(--el-accent)]" />
+            <div>
+              <h2 className="text-base font-semibold text-[var(--el-text-primary)]">
+                Male &amp; Female AI Voice Studio
+              </h2>
+              <p className="text-xs text-[var(--el-text-secondary)]">
+                Uses distinct neural speakers ({activeVoice.provider}) and gender-matched browser fallback without artificial pitch-shifting.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={previewingGender === 'male'}
+              onClick={() => void handlePreviewVoice('male')}
+            >
+              {previewingGender === 'male' ? 'Previewing Male...' : 'Preview Male Voice'}
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={previewingGender === 'female'}
+              onClick={() => void handlePreviewVoice('female')}
+            >
+              {previewingGender === 'female' ? 'Previewing Female...' : 'Preview Female Voice'}
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Segmented Male / Female Selector */}
+          <div className="space-y-1.5">
+            <div className="text-xs font-medium text-[var(--el-text-secondary)]">Voice Gender</div>
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-[var(--el-radius-md)] border border-[var(--el-border)] bg-[var(--el-bg-elevated)]">
+              <button
+                type="button"
+                onClick={() => void handleGenderSwitch('female')}
+                className={`py-1.5 px-3 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                  voiceGender === 'female'
+                    ? 'bg-[var(--el-accent)] text-white'
+                    : 'text-[var(--el-text-secondary)] hover:text-[var(--el-text-primary)]'
+                }`}
+              >
+                Female AI
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleGenderSwitch('male')}
+                className={`py-1.5 px-3 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                  voiceGender === 'male'
+                    ? 'bg-[var(--el-accent)] text-white'
+                    : 'text-[var(--el-text-secondary)] hover:text-[var(--el-text-primary)]'
+                }`}
+              >
+                Male AI
+              </button>
+            </div>
+          </div>
+
+          {/* Distinct Speaker Profile */}
+          <label className="space-y-1.5 block">
+            <span className="block text-xs font-medium text-[var(--el-text-secondary)]">
+              Neural Voice Speaker
+            </span>
+            <select
+              aria-label="Neural voice speaker"
+              value={activeVoice.geminiVoiceName}
+              onChange={(e) =>
+                void onUpdateSettings({
+                  gemini_voice_name: e.target.value as AssistantSettingsState['gemini_voice_name'],
+                })
+              }
+              className="w-full rounded-[var(--el-radius-md)] border border-[var(--el-border)] bg-[var(--el-bg-elevated)] px-3 py-2 text-xs text-[var(--el-text-primary)]"
+            >
+              {genderVoices.map((v) => (
+                <option key={v.voiceId} value={v.geminiVoiceName}>
+                  {v.displayName}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {/* Assistant Persona Preset */}
+          <label className="space-y-1.5 block">
+            <span className="block text-xs font-medium text-[var(--el-text-secondary)]">
+              Assistant Personality
+            </span>
+            <select
+              aria-label="Assistant personality preset"
+              value={settings.voice_personality ?? 'professional'}
+              onChange={(e) =>
+                void onUpdateSettings({
+                  voice_personality: e.target.value as AssistantPersonaPreset,
+                })
+              }
+              className="w-full rounded-[var(--el-radius-md)] border border-[var(--el-border)] bg-[var(--el-bg-elevated)] px-3 py-2 text-xs text-[var(--el-text-primary)]"
+            >
+              {PERSONA_PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label} — {p.description}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {/* Response Length & Assistant Label */}
+          <label className="space-y-1.5 block">
+            <span className="block text-xs font-medium text-[var(--el-text-secondary)]">
+              Response Length
+            </span>
+            <select
+              aria-label="Preferred response length"
+              value={settings.response_length ?? 'balanced'}
+              onChange={(e) =>
+                void onUpdateSettings({
+                  response_length: e.target.value as 'concise' | 'balanced' | 'detailed',
+                })
+              }
+              className="w-full rounded-[var(--el-radius-md)] border border-[var(--el-border)] bg-[var(--el-bg-elevated)] px-3 py-2 text-xs text-[var(--el-text-primary)]"
+            >
+              <option value="concise">Concise</option>
+              <option value="balanced">Balanced</option>
+              <option value="detailed">Detailed</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="text-xs text-[var(--el-text-secondary)]">
+          Active Profile: <strong className="text-[var(--el-text-primary)]">{activeVoice.displayName}</strong> — {activeVoice.toneDescription}
+        </div>
+
+        {previewNotice && (
+          <div role="status" className="text-xs text-[var(--el-accent)] font-medium">
+            {previewNotice}
+          </div>
+        )}
+      </section>
+
       {/* Color Presets */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-6 space-y-4">
+        <section className="rounded-[var(--el-radius-lg)] border border-[var(--el-border)] bg-[var(--el-bg-surface)] p-6 space-y-4">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-base font-semibold text-[#0A0A0C] dark:text-white">
+            <h2 className="text-base font-semibold text-[var(--el-text-primary)]">
               Light Theme
             </h2>
             <button
@@ -79,31 +278,31 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
                 settings.theme === 'light'
                   ? 'bg-[#0A0A0C] text-white'
-                  : 'border border-black/15 dark:border-white/15 text-[#5F6368] dark:text-neutral-300 hover:text-[#0A0A0C] dark:hover:text-white'
+                  : 'border border-[var(--el-border)] text-[var(--el-text-secondary)] hover:text-[var(--el-text-primary)]'
               }`}
             >
               <Sun className="w-3.5 h-3.5" />
               <span>{settings.theme === 'light' ? 'Default Light (Active)' : 'Use Default Light'}</span>
             </button>
           </div>
-          <div className="rounded-xl border border-black/10 dark:border-white/[0.08] bg-white dark:bg-[#070708] divide-y divide-black/10 dark:divide-white/[0.08] text-xs">
+          <div className="rounded-xl border border-[var(--el-border)] bg-[var(--el-bg-elevated)] divide-y divide-[var(--el-border)] text-xs">
             <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[#5F6368] dark:text-neutral-300">Background</span>
-              <span className="inline-flex items-center gap-2 font-mono text-[#0A0A0C] dark:text-white">
+              <span className="text-[var(--el-text-secondary)]">Background</span>
+              <span className="inline-flex items-center gap-2 font-mono text-[var(--el-text-primary)]">
                 <span className="w-3.5 h-3.5 rounded bg-[#FFFFFF] border border-black/20" />
                 #FFFFFF
               </span>
             </div>
             <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[#5F6368] dark:text-neutral-300">Foreground</span>
-              <span className="inline-flex items-center gap-2 font-mono text-[#0A0A0C] dark:text-white">
+              <span className="text-[var(--el-text-secondary)]">Foreground</span>
+              <span className="inline-flex items-center gap-2 font-mono text-[var(--el-text-primary)]">
                 <span className="w-3.5 h-3.5 rounded bg-[#0A0A0C] border border-white/20" />
                 #0A0A0C
               </span>
             </div>
             <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[#5F6368] dark:text-neutral-300">Accent</span>
-              <span className="inline-flex items-center gap-2 font-mono text-[#0A0A0C] dark:text-white">
+              <span className="text-[var(--el-text-secondary)]">Accent</span>
+              <span className="inline-flex items-center gap-2 font-mono text-[var(--el-text-primary)]">
                 <span className="w-3.5 h-3.5 rounded bg-[#2F75C3]" />
                 #2F75C3
               </span>
@@ -111,9 +310,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-6 space-y-4">
+        <section className="rounded-[var(--el-radius-lg)] border border-[var(--el-border)] bg-[var(--el-bg-surface)] p-6 space-y-4">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-base font-semibold text-[#0A0A0C] dark:text-white">
+            <h2 className="text-base font-semibold text-[var(--el-text-primary)]">
               Dark Theme
             </h2>
             <button
@@ -122,31 +321,31 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
                 settings.theme === 'dark'
                   ? 'bg-white text-[#070708]'
-                  : 'border border-black/15 dark:border-white/15 text-[#5F6368] dark:text-neutral-300 hover:text-[#0A0A0C] dark:hover:text-white'
+                  : 'border border-[var(--el-border)] text-[var(--el-text-secondary)] hover:text-[var(--el-text-primary)]'
               }`}
             >
               <Moon className="w-3.5 h-3.5" />
               <span>{settings.theme === 'dark' ? 'Default Dark (Active)' : 'Use Default Dark'}</span>
             </button>
           </div>
-          <div className="rounded-xl border border-black/10 dark:border-white/[0.08] bg-white dark:bg-[#070708] divide-y divide-black/10 dark:divide-white/[0.08] text-xs">
+          <div className="rounded-xl border border-[var(--el-border)] bg-[var(--el-bg-elevated)] divide-y divide-[var(--el-border)] text-xs">
             <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[#5F6368] dark:text-neutral-300">Background</span>
-              <span className="inline-flex items-center gap-2 font-mono text-[#0A0A0C] dark:text-white">
+              <span className="text-[var(--el-text-secondary)]">Background</span>
+              <span className="inline-flex items-center gap-2 font-mono text-[var(--el-text-primary)]">
                 <span className="w-3.5 h-3.5 rounded bg-[#070708] border border-white/20" />
                 #070708
               </span>
             </div>
             <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[#5F6368] dark:text-neutral-300">Foreground</span>
-              <span className="inline-flex items-center gap-2 font-mono text-[#0A0A0C] dark:text-white">
+              <span className="text-[var(--el-text-secondary)]">Foreground</span>
+              <span className="inline-flex items-center gap-2 font-mono text-[var(--el-text-primary)]">
                 <span className="w-3.5 h-3.5 rounded bg-[#FFFFFF] border border-black/20" />
                 #FFFFFF
               </span>
             </div>
             <div className="flex items-center justify-between px-4 py-3">
-              <span className="text-[#5F6368] dark:text-neutral-300">Accent</span>
-              <span className="inline-flex items-center gap-2 font-mono text-[#0A0A0C] dark:text-white">
+              <span className="text-[var(--el-text-secondary)]">Accent</span>
+              <span className="inline-flex items-center gap-2 font-mono text-[var(--el-text-primary)]">
                 <span className="w-3.5 h-3.5 rounded bg-[#2F71E3]" />
                 #2F71E3
               </span>
@@ -157,20 +356,20 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Voice & Wake Word Preferences */}
-        <section className="rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-6 space-y-5">
+        <section className="rounded-[var(--el-radius-lg)] border border-[var(--el-border)] bg-[var(--el-bg-surface)] p-6 space-y-5">
           <div className="flex items-center gap-2">
-            <Volume2 className="w-4 h-4 text-[#2F75C3] dark:text-[#2F71E3]" />
-            <h2 className="text-base font-semibold text-[#0A0A0C] dark:text-white">
-              Voice, Speech Engine &amp; Quiet Hours
+            <Volume2 className="w-4 h-4 text-[var(--el-accent)]" />
+            <h2 className="text-base font-semibold text-[var(--el-text-primary)]">
+              Speech Engine, Wake Word &amp; Quiet Hours
             </h2>
           </div>
 
           <div className="flex items-center justify-between gap-4">
             <div>
-              <div className="text-sm font-medium text-[#0A0A0C] dark:text-white">
+              <div className="text-sm font-medium text-[var(--el-text-primary)]">
                 Wake-Word Engine
               </div>
-              <div className="text-xs text-[#5F6368] dark:text-neutral-400">
+              <div className="text-xs text-[var(--el-text-secondary)]">
                 Desktop companion uses openWakeWord (Apache 2.0) locally before cloud speech.
               </div>
             </div>
@@ -182,7 +381,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                   wake_word_engine: e.target.value as AssistantSettingsState['wake_word_engine'],
                 })
               }
-              className="rounded-full border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-3 py-1.5 text-xs text-[#0A0A0C] dark:text-white"
+              className="rounded-full border border-[var(--el-border)] bg-[var(--el-bg-elevated)] px-3 py-1.5 text-xs text-[var(--el-text-primary)]"
             >
               <option value="openwakeword">openWakeWord (Local Apache-2.0)</option>
               <option value="porcupine">Porcupine (Commercial License)</option>
@@ -192,10 +391,10 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
           <div className="flex items-center justify-between gap-4">
             <div>
-              <div className="text-sm font-medium text-[#0A0A0C] dark:text-white">
+              <div className="text-sm font-medium text-[var(--el-text-primary)]">
                 Voice Synthesis Engine
               </div>
-              <div className="text-xs text-[#5F6368] dark:text-neutral-400">
+              <div className="text-xs text-[var(--el-text-secondary)]">
                 Auto uses Browser SpeechSynthesis instantly; Gemini Neural TTS available when configured.
               </div>
             </div>
@@ -207,7 +406,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                   tts_engine: e.target.value as TtsEnginePreference,
                 })
               }
-              className="rounded-full border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-3 py-1.5 text-xs text-[#0A0A0C] dark:text-white"
+              className="rounded-full border border-[var(--el-border)] bg-[var(--el-bg-elevated)] px-3 py-1.5 text-xs text-[var(--el-text-primary)]"
             >
               <option value="auto">Auto (Instant Browser)</option>
               <option value="browser">Browser SpeechSynthesis</option>
@@ -217,7 +416,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <div className="flex items-center justify-between text-xs font-medium text-[#0A0A0C] dark:text-white">
+              <div className="flex items-center justify-between text-xs font-medium text-[var(--el-text-primary)]">
                 <label htmlFor="speaking-rate">Speaking Rate</label>
                 <span className="font-mono tabular-nums">{speakingRate.toFixed(2)}x</span>
               </div>
@@ -234,7 +433,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs font-medium text-[#0A0A0C] dark:text-white">
+              <div className="flex items-center justify-between text-xs font-medium text-[var(--el-text-primary)]">
                 <label htmlFor="speech-pitch">Voice Pitch</label>
                 <span className="font-mono tabular-nums">{speechPitch.toFixed(2)}</span>
               </div>
@@ -252,7 +451,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           </div>
 
           <div>
-            <div className="flex items-center justify-between text-sm font-medium text-[#0A0A0C] dark:text-white">
+            <div className="flex items-center justify-between text-sm font-medium text-[var(--el-text-primary)]">
               <label htmlFor="wake-sensitivity">Wake-Word Detection Sensitivity</label>
               <span className="font-mono text-xs tabular-nums">
                 {Math.round(settings.wake_word_sensitivity * 100)}%
@@ -272,10 +471,10 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             />
           </div>
 
-          <div className="pt-2 border-t border-black/10 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-2 border-t border-[var(--el-border)] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-medium text-[#0A0A0C] dark:text-white">Quiet Hours (Hour 0-23)</div>
-              <div className="text-xs text-[#5F6368] dark:text-neutral-400">
+              <div className="text-sm font-medium text-[var(--el-text-primary)]">Quiet Hours (Hour 0-23)</div>
+              <div className="text-xs text-[var(--el-text-secondary)]">
                 Suppress proactive alerts between start and end hours.
               </div>
             </div>
@@ -291,9 +490,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                     quiet_hours_start: Math.max(0, Math.min(23, Number(e.target.value))),
                   })
                 }
-                className="w-16 rounded-lg border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-2.5 py-1 font-mono text-[#0A0A0C] dark:text-white"
+                className="w-16 rounded-lg border border-[var(--el-border)] bg-[var(--el-bg-elevated)] px-2.5 py-1 font-mono text-[var(--el-text-primary)]"
               />
-              <span className="text-[#5F6368] dark:text-neutral-400">to</span>
+              <span className="text-[var(--el-text-secondary)]">to</span>
               <input
                 type="number"
                 min={0}
@@ -305,27 +504,27 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                     quiet_hours_end: Math.max(0, Math.min(23, Number(e.target.value))),
                   })
                 }
-                className="w-16 rounded-lg border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-2.5 py-1 font-mono text-[#0A0A0C] dark:text-white"
+                className="w-16 rounded-lg border border-[var(--el-border)] bg-[var(--el-bg-elevated)] px-2.5 py-1 font-mono text-[var(--el-text-primary)]"
               />
             </div>
           </div>
         </section>
 
         {/* Privacy & Data Retention */}
-        <section className="rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-6 space-y-5">
+        <section className="rounded-[var(--el-radius-lg)] border border-[var(--el-border)] bg-[var(--el-bg-surface)] p-6 space-y-5">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#2F75C3] dark:text-[#2F71E3]" />
-            <h2 className="text-base font-semibold text-[#0A0A0C] dark:text-white">
+            <Shield className="w-4 h-4 text-[var(--el-accent)]" />
+            <h2 className="text-base font-semibold text-[var(--el-text-primary)]">
               Permissions, Privacy &amp; Data Retention
             </h2>
           </div>
 
           <label className="flex items-center justify-between gap-4 cursor-pointer">
             <div>
-              <div className="text-sm font-medium text-[#0A0A0C] dark:text-white">
+              <div className="text-sm font-medium text-[var(--el-text-primary)]">
                 Save Command History Locally
               </div>
-              <div className="text-xs text-[#5F6368] dark:text-neutral-400">
+              <div className="text-xs text-[var(--el-text-secondary)]">
                 Logs are redacted automatically; disable to avoid storing transcripts.
               </div>
             </div>
@@ -339,10 +538,10 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
 
           <label className="flex items-center justify-between gap-4 cursor-pointer">
             <div>
-              <div className="text-sm font-medium text-[#0A0A0C] dark:text-white">
+              <div className="text-sm font-medium text-[var(--el-text-primary)]">
                 Require Explicit Remote Device Approval
               </div>
-              <div className="text-xs text-[#5F6368] dark:text-neutral-400">
+              <div className="text-xs text-[var(--el-text-secondary)]">
                 Newly paired devices start unapproved for remote execution until verified.
               </div>
             </div>
@@ -356,8 +555,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             />
           </label>
 
-          <div className="pt-2 border-t border-black/10 dark:border-white/[0.08] flex items-center justify-between gap-4">
-            <div className="text-xs text-[#5F6368] dark:text-neutral-400">
+          <div className="pt-2 border-t border-[var(--el-border)] flex items-center justify-between gap-4">
+            <div className="text-xs text-[var(--el-text-secondary)]">
               Delete all saved voice command transcripts from the server store.
             </div>
             <button
@@ -372,38 +571,38 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
         </section>
 
         {/* Troubleshooting & Diagnostics */}
-        <section className="lg:col-span-2 rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-6">
-          <div className="flex items-center gap-2 pb-3 border-b border-black/10 dark:border-white/[0.08]">
-            <Wrench className="w-4 h-4 text-[#2F75C3] dark:text-[#2F71E3]" />
-            <h2 className="text-base font-semibold text-[#0A0A0C] dark:text-white">
+        <section className="lg:col-span-2 rounded-[var(--el-radius-lg)] border border-[var(--el-border)] bg-[var(--el-bg-surface)] p-6">
+          <div className="flex items-center gap-2 pb-3 border-b border-[var(--el-border)]">
+            <Wrench className="w-4 h-4 text-[var(--el-accent)]" />
+            <h2 className="text-base font-semibold text-[var(--el-text-primary)]">
               System Readiness &amp; Troubleshooting Checks
             </h2>
           </div>
 
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div className="p-3.5 rounded-xl border border-black/10 dark:border-white/[0.08] bg-white dark:bg-[#070708]">
-              <div className="text-[#5F6368] dark:text-neutral-400">Server Gemini AI</div>
-              <div className="mt-1 font-semibold text-[#0A0A0C] dark:text-white">
+            <div className="p-3.5 rounded-xl border border-[var(--el-border)] bg-[var(--el-bg-elevated)]">
+              <div className="text-[var(--el-text-secondary)]">Server Gemini AI</div>
+              <div className="mt-1 font-semibold text-[var(--el-text-primary)]">
                 {healthInfo?.gemini_configured
                   ? 'Configured (Server-side)'
                   : 'Offline Fallback Active'}
               </div>
             </div>
-            <div className="p-3.5 rounded-xl border border-black/10 dark:border-white/[0.08] bg-white dark:bg-[#070708]">
-              <div className="text-[#5F6368] dark:text-neutral-400">Browser Microphone API</div>
-              <div className="mt-1 font-semibold text-[#0A0A0C] dark:text-white">
+            <div className="p-3.5 rounded-xl border border-[var(--el-border)] bg-[var(--el-bg-elevated)]">
+              <div className="text-[var(--el-text-secondary)]">Browser Microphone API</div>
+              <div className="mt-1 font-semibold text-[var(--el-text-primary)]">
                 {micSupported ? 'Available' : 'Unavailable (Requires HTTPS)'}
               </div>
             </div>
-            <div className="p-3.5 rounded-xl border border-black/10 dark:border-white/[0.08] bg-white dark:bg-[#070708]">
-              <div className="text-[#5F6368] dark:text-neutral-400">Web Speech Recognition</div>
-              <div className="mt-1 font-semibold text-[#0A0A0C] dark:text-white">
+            <div className="p-3.5 rounded-xl border border-[var(--el-border)] bg-[var(--el-bg-elevated)]">
+              <div className="text-[var(--el-text-secondary)]">Web Speech Recognition</div>
+              <div className="mt-1 font-semibold text-[var(--el-text-primary)]">
                 {speechSupported ? 'Supported in this browser' : 'Use Text Bar or Desktop Companion'}
               </div>
             </div>
-            <div className="p-3.5 rounded-xl border border-black/10 dark:border-white/[0.08] bg-white dark:bg-[#070708]">
-              <div className="text-[#5F6368] dark:text-neutral-400">Gmail OAuth Session</div>
-              <div className="mt-1 font-semibold text-[#0A0A0C] dark:text-white">
+            <div className="p-3.5 rounded-xl border border-[var(--el-border)] bg-[var(--el-bg-elevated)]">
+              <div className="text-[var(--el-text-secondary)]">Gmail OAuth Session</div>
+              <div className="mt-1 font-semibold text-[var(--el-text-primary)]">
                 {hasGmailToken ? 'Authorized in memory' : 'Not connected'}
               </div>
             </div>

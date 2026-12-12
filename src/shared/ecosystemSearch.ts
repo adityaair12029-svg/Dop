@@ -1,4 +1,5 @@
 import { ACTION_CATALOG, type CustomAlias } from './actions';
+import { GLOBAL_INTEGRATIONS_CATALOG } from './integrationsCatalog';
 
 export type SearchResultKind =
   | 'command'
@@ -6,13 +7,15 @@ export type SearchResultKind =
   | 'setting'
   | 'workflow'
   | 'memory'
-  | 'skill';
+  | 'skill'
+  | 'integration';
 
 export type SearchTargetTab =
   | 'console'
   | 'agent'
   | 'memory'
   | 'ecosystem'
+  | 'integrations'
   | 'commands'
   | 'devices'
   | 'platforms'
@@ -78,6 +81,12 @@ export const SETTINGS_SEARCH_CATALOG: SettingSearchItem[] = [
     keywords: ['theme', 'dark', 'appearance', 'obsidian', 'night'],
   },
   {
+    id: 'setting-voice-studio',
+    title: 'Male & Female AI Voice Studio',
+    subtitle: 'Select Charon/Puck/Fenrir (Male) or Kore/Zephyr (Female) voices and assistant persona',
+    keywords: ['voice', 'male', 'female', 'kore', 'zephyr', 'charon', 'puck', 'fenrir', 'tts', 'persona'],
+  },
+  {
     id: 'setting-wake-word',
     title: 'Wake-Word Engine & Sensitivity',
     subtitle: 'Configure openWakeWord, Porcupine, or Web Speech detection threshold',
@@ -98,7 +107,7 @@ export const SETTINGS_SEARCH_CATALOG: SettingSearchItem[] = [
   {
     id: 'setting-diagnostics',
     title: 'System Diagnostics & Microphone Readiness',
-    subtitle: 'Inspect Gemini AI backend, browser microphone API, and Gmail OAuth status',
+    subtitle: 'Inspect Gemini AI backend, browser microphone API, and OAuth status',
     keywords: ['diagnostics', 'microphone', 'speech', 'gemini', 'gmail', 'oauth', 'health'],
   },
 ];
@@ -127,6 +136,15 @@ export function searchEcosystem(
       tab: 'devices' as const,
       filterText: d.name,
       keywords: [d.name, d.platform, d.os_version, d.status, ...d.capabilities],
+    })),
+    ...GLOBAL_INTEGRATIONS_CATALOG.map((p) => ({
+      id: `integration-${p.id}`,
+      kind: 'integration' as const,
+      title: p.name,
+      subtitle: `${p.category} · ${p.authType.toUpperCase()}`,
+      tab: 'integrations' as const,
+      filterText: p.name,
+      keywords: [p.name, p.id, p.category, p.authType, ...p.operations],
     })),
     ...(extras?.workflows ?? []).map((w) => ({
       id: `wf-${w.id}`,
@@ -159,7 +177,7 @@ export function searchEcosystem(
       id: `alias-${a.id}`,
       kind: 'command' as const,
       title: `"${a.phrase}" (Custom Alias)`,
-      subtitle: `${a.action}${a.target ? ` → ${a.target}` : ''}`,
+      subtitle: `${a.action}${a.target ? ` -> ${a.target}` : ''}`,
       tab: 'commands' as const,
       filterText: a.action,
       keywords: [a.phrase, a.action, a.target ?? '', 'alias', 'custom'],
@@ -192,7 +210,7 @@ export function searchEcosystem(
     let score = 1;
     if (item.title.toLowerCase().startsWith(q)) score += 6;
     else if (item.title.toLowerCase().includes(q)) score += 3;
-    if (item.kind === 'device' || item.kind === 'workflow') score += 1;
+    if (item.kind === 'device' || item.kind === 'integration') score += 1;
     scored.push({ item, score });
   }
 

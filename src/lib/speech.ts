@@ -1,4 +1,10 @@
 import {
+  matchBrowserVoiceByGender,
+  selectConsistentVoice,
+  type AssistantPersonaPreset,
+  type VoiceProfileGender,
+} from '../shared/voiceCatalog';
+import {
   clampSpeechPitch,
   clampSpeechRate,
   resolveSpeechLocale,
@@ -163,7 +169,12 @@ export function listSpeechVoices(): SpeechVoiceOption[] {
 function speakWithBrowserSynthesis(
   text: string,
   language: string,
-  opts?: { voiceUri?: string; rate?: number; pitch?: number },
+  opts?: {
+    voiceUri?: string;
+    rate?: number;
+    pitch?: number;
+    voiceGender?: VoiceProfileGender;
+  },
   onEnd?: () => void
 ): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text.trim()) {
@@ -172,14 +183,24 @@ function speakWithBrowserSynthesis(
   }
   try {
     window.speechSynthesis.cancel();
+    const locale = resolveSpeechLocale(language);
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = resolveSpeechLocale(language);
+    utterance.lang = locale;
     utterance.rate = clampSpeechRate(opts?.rate ?? 1.03);
     utterance.pitch = clampSpeechPitch(opts?.pitch ?? 1.0);
-    if (opts?.voiceUri) {
-      const matched = window.speechSynthesis.getVoices().find((v) => v.voiceURI === opts.voiceUri);
+
+    const voices = window.speechSynthesis.getVoices();
+    const matchedMeta = matchBrowserVoiceByGender(
+      voices.map((v) => ({ voiceURI: v.voiceURI, name: v.name, lang: v.lang })),
+      opts?.voiceGender ?? 'female',
+      locale,
+      opts?.voiceUri
+    );
+    if (matchedMeta.voiceURI) {
+      const matched = voices.find((v) => v.voiceURI === matchedMeta.voiceURI);
       if (matched) utterance.voice = matched;
     }
+
     utterance.onend = () => onEnd?.();
     utterance.onerror = () => onEnd?.();
     window.speechSynthesis.speak(utterance);
@@ -192,6 +213,44 @@ export function speakText(text: string, language: string): void {
   void speakWithOptions({ text, language });
 }
 
+async function playAudioBase64(
+  b64: string,
+  mime: string,
+  rate: number,
+  gen: number,
+  onFallback: () => void,
+  onEnd?: () => void
+): Promise<boolean> {
+  try {
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const blob = new Blob([bytes], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    audio.playbackRate = clampSpeechRate(rate);
+    activeAudioUrl = url;
+    activeAudioEl = audio;
+    audio.onended = () => {
+      if (gen === speechGenerationId) {
+        interruptAllSpeech();
+        onEnd?.();
+      }
+    };
+    audio.onerror = () => {
+      if (gen === speechGenerationId) {
+        onFallback();
+      }
+    };
+    await audio.play();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function speakWithOptions(params: {
   text: string;
   language: string;
@@ -200,6 +259,9 @@ export async function speakWithOptions(params: {
     rate?: number;
     pitch?: number;
     ttsEngine?: TtsEnginePreference;
+    voiceGender?: VoiceProfileGender;
+    geminiVoiceName?: string;
+    voicePersonality?: AssistantPersonaPreset;
   };
   onStart?: () => void;
   onEnd?: () => void;
@@ -214,7 +276,13 @@ export async function speakWithOptions(params: {
   const gen = speechGenerationId;
   params.onStart?.();
 
-  const engine = params.prefs?.ttsEngine ?? 'browser';
+  const voiceGender = params.prefs?.voiceGender ?? 'female';
+  const consistent = selectConsistentVoice({
+    voiceGender,
+    preferredGeminiVoice: params.prefs?.geminiVoiceName,
+  });
+
+  const engine = params.prefs?.ttsEngine ?? 'auto';
   if (engine === 'gemini_tts') {
     const controller = new AbortController();
     activeTtsAbort = controller;
@@ -225,7 +293,8 @@ export async function speakWithOptions(params: {
         signal: controller.signal,
         body: JSON.stringify({
           text: clean,
-          voiceName: params.prefs?.voiceUri || undefined,
+          voiceGender,
+          voiceName: consistent.geminiVoiceName,
         }),
       });
       if (gen !== speechGenerationId) return;
@@ -236,33 +305,16 @@ export async function speakWithOptions(params: {
           audioBase64?: string;
           mimeType?: string;
         };
-        const b64 = json?.audioBase64;
-        const mime = json?.mimeType || 'audio/wav';
-        if (json.ok && b64) {
-          const binary = atob(b64);
-          const bytes = new Uint8Array(binary.length);
-          for (let i = 0; i < binary.length; i++) {
-            bytes[i] = binary.charCodeAt(i);
-          }
-          const blob = new Blob([bytes], { type: mime });
-          const url = URL.createObjectURL(blob);
-          const audio = new Audio(url);
-          audio.playbackRate = clampSpeechRate(params.prefs?.rate ?? 1.0);
-          activeAudioUrl = url;
-          activeAudioEl = audio;
-          audio.onended = () => {
-            if (gen === speechGenerationId) {
-              interruptAllSpeech();
-              params.onEnd?.();
-            }
-          };
-          audio.onerror = () => {
-            if (gen === speechGenerationId) {
-              speakWithBrowserSynthesis(clean, params.language, params.prefs, params.onEnd);
-            }
-          };
-          await audio.play();
-          return;
+        if (json.ok && json.audioBase64) {
+          const played = await playAudioBase64(
+            json.audioBase64,
+            json.mimeType || 'audio/wav',
+            params.prefs?.rate ?? 1.0,
+            gen,
+            () => speakWithBrowserSynthesis(clean, params.language, params.prefs, params.onEnd),
+            params.onEnd
+          );
+          if (played) return;
         }
       }
     } catch {
@@ -274,6 +326,95 @@ export async function speakWithOptions(params: {
 
   if (gen !== speechGenerationId) return;
   speakWithBrowserSynthesis(clean, params.language, params.prefs, params.onEnd);
+}
+
+export async function previewVoiceProfile(params: {
+  voiceGender: VoiceProfileGender;
+  geminiVoiceName?: string;
+  personality?: AssistantPersonaPreset;
+  language?: string;
+  preferredVoiceUri?: string;
+  rate?: number;
+  pitch?: number;
+}): Promise<{ mode: 'gemini_tts' | 'browser_fallback'; voiceLabel: string; message: string }> {
+  const chosen = selectConsistentVoice({
+    voiceGender: params.voiceGender,
+    preferredGeminiVoice: params.geminiVoiceName,
+  });
+  const sampleText =
+    params.voiceGender === 'male'
+      ? `Hello, this is ELDORADO X using the ${chosen.geminiVoiceName} male voice profile.`
+      : `Hello, this is ELDORADO X using the ${chosen.geminiVoiceName} female voice profile.`;
+
+  interruptAllSpeech();
+  const gen = speechGenerationId;
+
+  try {
+    const res = await fetch('/api/v1/voice/preview', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(3500),
+      body: JSON.stringify({
+        voiceGender: params.voiceGender,
+        voiceName: chosen.geminiVoiceName,
+        personality: params.personality,
+        text: sampleText,
+      }),
+    });
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (res.ok && ct.includes('application/json')) {
+      const data = (await res.json()) as {
+        ok?: boolean;
+        mode?: 'gemini_tts' | 'browser_fallback';
+        audioBase64?: string;
+        mimeType?: string;
+      };
+      if (data.mode === 'gemini_tts' && data.audioBase64) {
+        const played = await playAudioBase64(
+          data.audioBase64,
+          data.mimeType || 'audio/wav',
+          params.rate ?? 1.0,
+          gen,
+          () =>
+            speakWithBrowserSynthesis(sampleText, params.language ?? 'en', {
+              voiceGender: params.voiceGender,
+              voiceUri: params.preferredVoiceUri,
+              rate: params.rate,
+              pitch: params.pitch,
+            })
+        );
+        if (played) {
+          return {
+            mode: 'gemini_tts',
+            voiceLabel: chosen.displayName,
+            message: `Playing ${chosen.displayName} via Gemini Neural TTS.`,
+          };
+        }
+      }
+    }
+  } catch {
+    // Fallback below
+  }
+
+  speakWithBrowserSynthesis(sampleText, params.language ?? 'en', {
+    voiceGender: params.voiceGender,
+    voiceUri: params.preferredVoiceUri,
+    rate: params.rate,
+    pitch: params.pitch,
+  });
+
+  const browserMatched = matchBrowserVoiceByGender(
+    listSpeechVoices(),
+    params.voiceGender,
+    resolveSpeechLocale(params.language ?? 'en'),
+    params.preferredVoiceUri
+  );
+
+  return {
+    mode: 'browser_fallback',
+    voiceLabel: `${chosen.geminiVoiceName} (${browserMatched.matchedName})`,
+    message: `Previewing ${params.voiceGender} profile using ${browserMatched.matchedName}.`,
+  };
 }
 
 export interface SpeechRecognitionLike {

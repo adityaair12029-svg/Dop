@@ -20,6 +20,11 @@ import type {
   SmartHomeStatusSnapshot,
   WorkflowItem,
 } from '../shared/workspaceTypes';
+import {
+  evaluateCommandPolicy,
+  normalizeCommandInput,
+  resolveContextualReferences,
+} from '../shared/commandRegistry';
 import { detectWakeWord, parseOfflineCommand } from '../shared/wakeword';
 import type { AssistantSettingsState } from '../components/SettingsPanel';
 import type { DeviceRecord, PendingPairingRecord } from '../components/DeviceManager';
@@ -104,6 +109,11 @@ const DEFAULT_LOCAL_STATE: LocalWorkspaceState = {
     voice_feedback_enabled: true,
     store_history: true,
     remote_execution_requires_approval: true,
+    voice_gender: 'female',
+    gemini_voice_name: 'Kore',
+    voice_personality: 'professional',
+    assistant_name: 'ELDORADO X',
+    response_length: 'balanced',
     tts_engine: 'auto',
     speaking_rate: 1.03,
     speech_pitch: 1.0,
@@ -300,7 +310,14 @@ export async function runLocalCommandFallback(params: {
     linux_display_server: params.context.linux_display_server,
   };
 
-  const parsed = parseOfflineCommand(params.text, fullContext, state.aliases);
+  const normalized = normalizeCommandInput(params.text);
+  const lastHistoryTarget = state.history.find((h) => h.action?.target)?.action?.target;
+  const ctxResolved = resolveContextualReferences(normalized, {
+    lastTarget: lastHistoryTarget,
+    lastDeviceName: state.devices.find((d) => d.platform !== 'web')?.name,
+  });
+
+  const parsed = parseOfflineCommand(ctxResolved.resolvedText, fullContext, state.aliases);
   let resultAction: DopeAction = parsed.action ?? {
     action: 'answer_question',
     platform: params.context.platform,
@@ -309,10 +326,10 @@ export async function runLocalCommandFallback(params: {
   let spokenResponse = parsed.spoken_response;
   let supported = parsed.supported;
   let ambiguous = Boolean(parsed.ambiguous);
-  let clarificationQuestion = parsed.clarification_question;
+  const clarificationQuestion = parsed.clarification_question;
 
   if (!parsed.matched && !parsed.ambiguous) {
-    const effective = wake.detected ? wake.command_text : params.text;
+    const effective = wake.detected ? wake.command_text : ctxResolved.resolvedText;
     const wikiAnswer = await lookupWikipediaSummary(effective);
     if (wikiAnswer) {
       resultAction = {
@@ -337,6 +354,12 @@ export async function runLocalCommandFallback(params: {
       ambiguous = false;
     }
   }
+
+  const policy = evaluateCommandPolicy(resultAction.action);
+  resultAction = {
+    ...resultAction,
+    requires_confirmation: Boolean(resultAction.requires_confirmation || policy.requiresApproval),
+  };
 
   const status = !supported
     ? 'unsupported'
@@ -406,6 +429,9 @@ export async function runLocalCommandFallback(params: {
     supported,
     unsupported_reason: parsed.unsupported_reason,
     ai_source: 'offline_fallback' as const,
+    risk_class: policy.riskClass,
+    policy_reason: policy.policyReason,
+    resolved_reference_note: ctxResolved.referenceNote,
   };
 }
 

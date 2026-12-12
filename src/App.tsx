@@ -31,6 +31,7 @@ import { VoiceConsole, type GmailMessageItem, type HistoryRecord } from './compo
 import { AgentWorkspace } from './components/AgentWorkspace';
 import { MemoryKnowledgePanel } from './components/MemoryKnowledgePanel';
 import { EcosystemHub } from './components/EcosystemHub';
+import { IntegrationsHub } from './components/IntegrationsHub';
 import { CommandLibrary } from './components/CommandLibrary';
 import {
   DeviceManager,
@@ -75,6 +76,11 @@ const DEFAULT_SETTINGS: AssistantSettingsState = {
   voice_feedback_enabled: true,
   store_history: true,
   remote_execution_requires_approval: true,
+  voice_gender: 'female',
+  gemini_voice_name: 'Kore',
+  voice_personality: 'professional',
+  assistant_name: 'ELDORADO X',
+  response_length: 'balanced',
   tts_engine: 'auto',
   speaking_rate: 1.03,
   speech_pitch: 1.0,
@@ -128,6 +134,7 @@ export default function App() {
   const [apiOnline, setApiOnline] = useState<boolean>(false);
   const [installModalOpen, setInstallModalOpen] = useState<boolean>(false);
   const [commandSearchPrefill, setCommandSearchPrefill] = useState<string | undefined>(undefined);
+  const [integrationSearchPrefill, setIntegrationSearchPrefill] = useState<string | undefined>(undefined);
 
   const [gmailMessages, setGmailMessages] = useState<GmailMessageItem[]>([]);
   const [gmailLoading, setGmailLoading] = useState(false);
@@ -593,6 +600,12 @@ export default function App() {
         onSelectTab={(tab) => {
           setActiveTab(tab);
           if (tab !== 'commands') setCommandSearchPrefill(undefined);
+          if (tab !== 'integrations') setIntegrationSearchPrefill(undefined);
+          void fetch('/api/v1/continuity/state', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ activeTab: tab, activeThreadId }),
+          }).catch(() => {});
         }}
         account={account}
         hasGmailToken={Boolean(gmailToken)}
@@ -616,8 +629,13 @@ export default function App() {
         onNavigateSearchResult={(res: EcosystemSearchResult) => {
           if (res.tab === 'commands') {
             setCommandSearchPrefill(res.filterText ?? res.title);
+            setIntegrationSearchPrefill(undefined);
+          } else if (res.tab === 'integrations') {
+            setIntegrationSearchPrefill(res.filterText ?? res.title);
+            setCommandSearchPrefill(undefined);
           } else {
             setCommandSearchPrefill(undefined);
+            setIntegrationSearchPrefill(undefined);
           }
           setActiveTab(res.tab);
         }}
@@ -939,10 +957,24 @@ export default function App() {
             />
           )}
 
+          {activeTab === 'integrations' && (
+            <IntegrationsHub initialFilterText={integrationSearchPrefill} />
+          )}
+
           {activeTab === 'commands' && (
             <CommandLibrary
               aliases={aliases}
               initialSearchQuery={commandSearchPrefill}
+              activePlatform="web"
+              companionConnected={devices.some(
+                (d) =>
+                  d.status === 'connected' &&
+                  (d.platform === 'windows' || d.platform === 'macos' || d.platform === 'linux')
+              )}
+              extensionConnected={devices.some(
+                (d) => d.status === 'connected' && d.platform === 'browser_extension'
+              )}
+              hasGmailToken={Boolean(gmailToken)}
               onCreateAlias={async (alias: { phrase: string; action: ActionName; target?: string }) => {
                 const check = validateActionTarget(alias.action, alias.target);
                 if (!check.valid) {

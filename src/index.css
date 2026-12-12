@@ -1,37 +1,38 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+@import "./design-tokens/colors.css";
 
 @layer base {
-  :root {
-    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-sans: 'DM Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-    /* Antigravity Default Light Theme */
-    --ag-bg: #ffffff;
-    --ag-surface: #f7f8fa;
-    --ag-surface-2: #eff1f5;
-    --ag-fg: #0a0a0c;
-    --ag-muted: #5f6368;
-    --ag-border: rgba(10, 10, 12, 0.1);
-    --ag-accent: #2f75c3;
-  }
-
+  :root,
   .dark {
-    /* Antigravity Default Dark Theme */
-    --ag-bg: #070708;
-    --ag-surface: #0d0d10;
-    --ag-surface-2: #141418;
-    --ag-fg: #ffffff;
-    --ag-muted: #9ca3af;
-    --ag-border: rgba(255, 255, 255, 0.09);
-    --ag-accent: #2f71e3;
+    --ag-bg: var(--color-bg-canvas);
+    --ag-surface: var(--color-bg-surface);
+    --ag-surface-2: var(--color-bg-elevated);
+    --ag-fg: var(--color-text-primary);
+    --ag-muted: var(--color-text-muted);
+    --ag-border: var(--color-border-subtle);
+    --ag-accent: var(--color-accent-primary);
+
+    --el-bg-primary: var(--color-bg-canvas);
+    --el-bg-surface: var(--color-bg-surface);
+    --el-bg-elevated: var(--color-bg-elevated);
+    --el-text-primary: var(--color-text-primary);
+    --el-text-secondary: var(--color-text-secondary);
+    --el-text-muted: var(--color-text-muted);
+    --el-border: var(--color-border-default);
+    --el-accent: var(--color-accent-primary);
+    --el-accent-soft: var(--color-accent-soft);
+    --el-danger: var(--color-status-error);
+    --el-radius-sm: var(--radius-sm);
+    --el-radius-md: var(--radius-md);
+    --el-radius-lg: var(--radius-lg);
+    --el-radius-pill: var(--radius-pill);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--ag-bg);
-    color: var(--ag-fg);
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
     font-size: 14px;
     line-height: 1.5;
   }
@@ -51,19 +52,19 @@
 }
 
 .ag-surface {
-  background-color: var(--ag-surface);
-  border: 1px solid var(--ag-border);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .ag-surface-elevated {
-  background-color: var(--ag-surface-2);
-  border: 1px solid var(--ag-border);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-subtle);
 }
 
 @keyframes agLiftoff {
   from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.982);
+    opacity: 0.55;
+    transform: translateY(6px) scale(0.992);
   }
   to {
     opacity: 1;
@@ -121,15 +122,15 @@
 }
 
 .ag-animate-in {
-  animation: agLiftoff 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: agLiftoff var(--motion-standard) var(--ease-out-expo) both;
 }
 
 .ag-flow-enter {
-  animation: agFlowEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: agFlowEnter 320ms var(--ease-out-expo) both;
 }
 
 .ag-workspace-liftoff {
-  animation: agWorkspaceLiftoff 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: agWorkspaceLiftoff 420ms var(--ease-out-expo) both;
 }
 
 .ag-float {
@@ -141,18 +142,18 @@
 }
 
 .ag-composer-pulse {
-  animation: agComposerPulse 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: agComposerPulse 380ms var(--ease-out-expo);
 }
 
 .ag-pressable,
 button:not(:disabled) {
   transition:
-    transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    box-shadow 220ms ease,
-    opacity 180ms ease;
+    transform var(--motion-fast) var(--ease-out-expo),
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    box-shadow var(--motion-standard) ease,
+    opacity var(--motion-fast) ease;
 }
 
 .ag-pressable:active,

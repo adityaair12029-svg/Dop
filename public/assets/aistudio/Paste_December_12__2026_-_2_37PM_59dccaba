@@ -1,0 +1,2094 @@
+# ELDORADO X — THE GOD MODE FINAL MASTER PROMPT
+# NEW FULL-STACK EVOLUTION SERIES
+# PART 5 OF 5
+# THE COMPLETE UNIVERSAL AI ECOSYSTEM
+# END-TO-END SYSTEM UNIFICATION, REAL MALE AND FEMALE AI VOICES, UNIVERSAL PLATFORM CONNECTIONS, ADVANCED VOICE INTELLIGENCE, SMART HOME, AUTONOMOUS EXECUTION, COMPLETE MULTIMODAL AI AND PRODUCTION-GRADE RELEASE
+
+PROJECT NAME: ELDORADO X
+
+LIVE PROJECT:
+https://dopextention.vercel.app/
+
+DEVELOPMENT PHASE:
+NEW FULL-STACK EVOLUTION SERIES — PART 5 OF 5
+
+PHASE:
+FINAL UNIFICATION AND PRODUCT RELEASE
+
+PRODUCT VISION:
+
+Build ELDORADO into an advanced universal personal AI assistant capable of competing with leading AI assistants such as Amazon Alexa and Apple Siri through real functionality, superior integration flexibility, excellent conversational experience, reliable automation and a unified cross-platform architecture.
+
+THIS IS NOT A NEW PROJECT.
+
+THE FOLLOWING DEVELOPMENT SERIES HAS ALREADY BEEN DEFINED:
+
+NEW PART 1:
+Premium Frontend Foundation.
+
+NEW PART 2:
+Universal Command Intelligence and Execution Engine.
+
+NEW PART 3:
+Universal Application Integration Ecosystem.
+
+NEW PART 4:
+Global Platform and Plugin Ecosystem.
+
+CURRENT PART 5:
+Complete System Unification, Natural Male and Female Voices, Multimodal Experience, Cross-Platform Continuity, Smart Home Integration and Final Production Release.
+
+ORIGINAL ELDORADO MODULES:
+
+- Gemini AI.
+- Voice Recognition.
+- Text-to-Speech.
+- Natural Conversations.
+- Chrome Extension.
+- Desktop Companions.
+- Mobile Companions.
+- Device Management.
+- Autonomous Agent.
+- Task Execution.
+- Long-Term Memory.
+- Workflow Automation.
+- Smart Home Integrations.
+- External Application Connectors.
+- MCP Integration.
+- OpenAPI Integration.
+- Plugin Marketplace.
+- Universal Command Engine.
+
+IMPORTANT:
+
+ALL THESE MODULES MUST BE CONNECTED INTO ONE COHERENT PRODUCT.
+
+Do not rebuild every module separately.
+
+Do not replace existing working implementations.
+
+Do not create multiple disconnected AI brains.
+
+Do not create duplicate voice engines.
+
+Do not recreate existing integrations.
+
+Do not replace real backend operations with mock implementations.
+
+Do not create fake connection statuses.
+
+Do not simulate voice conversations.
+
+Do not pretend unsupported platform functionality is available.
+
+Your task is to integrate, improve, verify and complete the actual existing ELDORADO ecosystem.
+
+============================================================
+SECTION 0 — FINAL MASTER DEVELOPMENT DIRECTIVE
+============================================================
+
+ELDORADO must feel like one unified intelligent assistant.
+
+The user must not need to understand which internal module performs an operation.
+
+The user should simply interact with ELDORADO.
+
+Example:
+
+USER:
+
+"Hey Eldorado, open my work environment, check my important emails, prepare my daily briefing and show my pending project tasks."
+
+ELDORADO should:
+
+1. Understand the complete objective.
+2. Retrieve the user's approved preferences.
+3. Identify available connected accounts.
+4. Identify the selected device.
+5. Discover registered application capabilities.
+6. Plan the necessary operations.
+7. Validate permissions.
+8. Execute approved tasks.
+9. Retrieve actual information.
+10. Organize the results.
+11. Prepare the briefing.
+12. Verify successful operations.
+13. Present the result.
+14. Speak the summary using the selected voice.
+
+The entire interaction must feel connected.
+
+There should not be separate disconnected user experiences for:
+
+- Voice.
+- Browser.
+- Desktop.
+- Mobile.
+- Email.
+- Calendar.
+- Files.
+- Smart home.
+- Plugins.
+- Autonomous tasks.
+- Memory.
+
+The existing modules must operate as one coordinated system.
+
+============================================================
+SECTION 1 — FINAL FULL-SYSTEM AUDIT
+============================================================
+
+Before making changes, inspect all completed development phases.
+
+Audit the actual source code and verify every claimed feature.
+
+Do not trust previous completion reports without checking implementation evidence.
+
+AUDIT GROUP A:
+
+Frontend and website.
+
+AUDIT GROUP B:
+
+Gemini and intelligence engine.
+
+AUDIT GROUP C:
+
+Natural-language command engine.
+
+AUDIT GROUP D:
+
+Male and female voice capabilities.
+
+AUDIT GROUP E:
+
+Cross-platform device integrations.
+
+AUDIT GROUP F:
+
+Universal application connectors.
+
+AUDIT GROUP G:
+
+MCP and OpenAPI.
+
+AUDIT GROUP H:
+
+Autonomous agent.
+
+AUDIT GROUP I:
+
+Memory and workflows.
+
+AUDIT GROUP J:
+
+Plugin marketplace.
+
+AUDIT GROUP K:
+
+Smart-home integrations.
+
+AUDIT GROUP L:
+
+Authentication, permissions and security.
+
+AUDIT GROUP M:
+
+Deployment and infrastructure.
+
+For every feature establish:
+
+- Source implementation.
+- Backend endpoint.
+- Frontend connection.
+- Required permissions.
+- Actual provider.
+- Test evidence.
+- Current operational state.
+- Known failures.
+
+Create:
+
+docs/PART_5_FINAL_SYSTEM_AUDIT.md
+
+Classify every module as:
+
+WORKING AND VERIFIED
+
+WORKING WITH LIMITATIONS
+
+PARTIALLY IMPLEMENTED
+
+NOT IMPLEMENTED
+
+BLOCKED BY CONFIGURATION
+
+UNSUPPORTED
+
+Do not attempt to integrate incomplete features as if they were ready.
+
+Repair important defects first.
+
+============================================================
+SECTION 2 — ELDORADO ONE-BRAIN ARCHITECTURE
+============================================================
+
+Create the final central orchestration layer.
+
+Name:
+
+ELDORADO UNIFIED INTELLIGENCE CORE.
+
+This must be the coordination layer for the entire product.
+
+Do not create a new independent language model.
+
+Continue using the existing Gemini integration as the primary intelligence provider.
+
+The architecture should connect:
+
+1. Voice interface.
+2. Text interface.
+3. Multimodal input.
+4. Gemini reasoning.
+5. Conversation context.
+6. User memory.
+7. Intent detection.
+8. Universal command routing.
+9. Tool registry.
+10. Device registry.
+11. External integrations.
+12. Autonomous task engine.
+13. Smart-home providers.
+14. Plugin ecosystem.
+15. Approval management.
+16. Execution verification.
+17. Speech generation.
+18. Notification system.
+
+MASTER ARCHITECTURE:
+
+                  USER
+                   |
+                   v
+          ELDORADO INTERFACE
+                   |
+                   v
+          VOICE / TEXT / IMAGE
+                   |
+                   v
+         UNIFIED INPUT PROCESSOR
+                   |
+                   v
+       GEMINI INTELLIGENCE ENGINE
+                   |
+                   v
+        CONVERSATION AND MEMORY
+                   |
+                   v
+          INTENT UNDERSTANDING
+                   |
+                   v
+         UNIVERSAL COMMAND ENGINE
+                   |
+                   v
+        CAPABILITY DISCOVERY LAYER
+                   |
+                   v
+         PERMISSION AND APPROVAL
+                   |
+                   v
+        UNIVERSAL EXECUTION ROUTER
+                   |
+      +------------+-------------+
+      |            |             |
+      v            v             v
+   DEVICES     INTEGRATIONS   AI AGENTS
+      |            |             |
+      +------------+-------------+
+                   |
+                   v
+         RESULT VERIFICATION
+                   |
+                   v
+           RESPONSE ENGINE
+                   |
+          +--------+--------+
+          |                 |
+          v                 v
+      TEXT OUTPUT       VOICE OUTPUT
+
+All modules must exchange validated structured data.
+
+Do not create circular dependencies.
+
+Do not duplicate responsibilities.
+
+Document all internal interfaces.
+
+============================================================
+SECTION 3 — REAL HUMAN-LIKE MALE AND FEMALE AI VOICE ENGINE
+============================================================
+
+THIS IS ONE OF THE HIGHEST PRIORITY REQUIREMENTS.
+
+ELDORADO must have two complete selectable natural-sounding voice profiles.
+
+VOICE PROFILE A:
+
+NATURAL MALE AI VOICE.
+
+VOICE PROFILE B:
+
+NATURAL FEMALE AI VOICE.
+
+The system must not simply change pitch on one voice and label it as another.
+
+Use genuinely different supported voice identities from verified speech providers.
+
+The output should sound clear, expressive and conversational.
+
+Do not claim that synthetic voices are actual live human speakers.
+
+Do not impersonate real people without authorization.
+
+A. CENTRAL VOICE PROVIDER ARCHITECTURE
+
+Create:
+
+EldoradoVoiceProviderManager
+
+EldoradoVoiceCatalog
+
+EldoradoVoiceProfileManager
+
+EldoradoVoiceSynthesisManager
+
+EldoradoLiveConversationManager
+
+EldoradoVoiceConsistencyManager
+
+EldoradoAudioPlaybackManager
+
+EldoradoVoiceEvaluationEngine
+
+Integrate the existing Gemini voice engine.
+
+Add compatible TTS provider adapters where needed.
+
+Potential providers:
+
+1. Gemini native audio output.
+2. Gemini supported speech-generation capabilities.
+3. Google Cloud Text-to-Speech.
+4. Other officially authorized speech providers where justified.
+
+Gemini remains the central intelligence provider.
+
+A separate TTS provider may generate audio when more suitable voice selection is required.
+
+Never force all voice capabilities through one incompatible API.
+
+B. MALE VOICE PROFILE
+
+Create a dedicated selectable male voice profile.
+
+Characteristics:
+
+- Natural conversational delivery.
+- Clear pronunciation.
+- Warm tone.
+- Consistent speaker identity.
+- Natural pacing.
+- Appropriate sentence pauses.
+- Configurable speaking speed.
+- Hindi pronunciation.
+- English pronunciation.
+- Hinglish pronunciation where supported.
+
+Do not merely change the pitch of an existing voice.
+
+Use a distinct verified male voice ID from the selected provider's actual voice catalogue.
+
+C. FEMALE VOICE PROFILE
+
+Create a separate selectable female voice profile.
+
+Characteristics:
+
+- Natural conversational delivery.
+- Clear pronunciation.
+- Consistent speaker identity.
+- Smooth sentence transitions.
+- Natural pauses.
+- Configurable speaking speed.
+- Hindi pronunciation.
+- English pronunciation.
+- Hinglish pronunciation where supported.
+
+Use a distinct verified female voice ID.
+
+Do not merely alter the same voice's pitch.
+
+D. VOICE CATALOGUE
+
+Build a dynamic catalogue.
+
+Each voice record must include:
+
+{
+  "voiceId": "provider-voice-id",
+  "provider": "provider-name",
+  "displayName": "Voice Name",
+  "voiceProfile": "male",
+  "languageCodes": [],
+  "supportedLocales": [],
+  "capabilities": [],
+  "qualityTier": "verified",
+  "availability": "available"
+}
+
+This is a conceptual schema.
+
+Do not assign gender based on voice name or appearance.
+
+Use provider-declared metadata where available.
+
+When the provider does not officially declare a gender category, identify the voice through a suitable verified sample and transparent user selection rather than inventing metadata.
+
+E. INDIAN LANGUAGE VOICES
+
+Prioritize:
+
+- Hindi.
+- Indian English.
+- Hinglish handling.
+- Additional selectable languages.
+
+For Hindi and English, verify pronunciation using native-language evaluation.
+
+Support:
+
+- Hindi sentence pronunciation.
+- English technical terms.
+- Mixed-language sentences.
+- Common names.
+- Application names.
+- Numbers.
+- Dates.
+- Currency.
+- Technical terminology.
+
+Do not blindly translate Hinglish into English.
+
+Preserve the user's intended language.
+
+F. VOICE PERSONALIZATION
+
+Allow users to configure:
+
+- Male voice.
+- Female voice.
+- Selected voice ID.
+- Language.
+- Locale.
+- Speaking speed.
+- Volume.
+- Pitch where supported.
+- Speaking style.
+- Response length.
+- Pronunciation preferences.
+
+G. VOICE CONSISTENCY
+
+The same selected voice should remain consistent throughout a conversation.
+
+Avoid accidental speaker changes between responses.
+
+Avoid switching to a different voice after:
+
+- Network failure.
+- Model fallback.
+- Language change.
+- Audio reconnection.
+- Session resumption.
+
+If a voice provider becomes unavailable:
+
+1. Identify compatible fallback voices.
+2. Verify the fallback language.
+3. Preserve the user's selected voice preference.
+4. Notify the user when the actual voice changes.
+5. Never silently claim the original voice is still being used.
+
+H. TTS AUDIO QUALITY
+
+Implement:
+
+- Valid audio decoding.
+- Correct sample-rate handling.
+- Chunked playback where supported.
+- Smooth audio buffering.
+- No duplicate audio.
+- No audio overlap.
+- Cancellation.
+- Interruption.
+- Cleanup.
+- Resource management.
+
+I. VOICE SAMPLE PREVIEW
+
+Provide a voice selection interface with real generated preview samples.
+
+Allow users to compare available voice options.
+
+Do not create fake sample audio.
+
+Do not use a fixed audio file while claiming the selected provider generated it.
+
+J. VOICE QUALITY TESTING
+
+Evaluate:
+
+- Pronunciation.
+- Intelligibility.
+- Language accuracy.
+- Speaker consistency.
+- Latency.
+- Naturalness.
+- Sentence rhythm.
+- Long-response stability.
+- Audio interruption.
+
+Create:
+
+docs/PART_5_MALE_FEMALE_VOICE_ENGINE.md
+
+============================================================
+SECTION 4 — NATURAL REAL-TIME CONVERSATION
+============================================================
+
+Upgrade the existing voice architecture into a unified conversational system.
+
+Use Gemini Live where supported and compatible.
+
+Use supported speech APIs for fallback paths.
+
+Implement:
+
+- Low-latency interaction.
+- Speech activity detection.
+- Streaming responses.
+- Speech interruption.
+- Context preservation.
+- Session resumption where supported.
+- Tool calling.
+- Multilingual understanding.
+- Audio transcription where needed.
+
+VOICE EXAMPLE:
+
+USER:
+
+"Hey Eldorado, what can you do for me today?"
+
+ELDORADO:
+
+"I can help with your connected applications, devices, projects and authorized tasks."
+
+USER:
+
+"Check my emails and calendar."
+
+ELDORADO:
+
+Understands both operations.
+
+USER:
+
+"Only important things."
+
+ELDORADO:
+
+Filters the information using the user's configured preferences and authorized access.
+
+USER:
+
+"Summarize them."
+
+ELDORADO:
+
+Generates a concise combined summary.
+
+USER:
+
+"Save it."
+
+ELDORADO:
+
+Resolves the summary reference and asks for a destination if necessary.
+
+Continue the same conversation.
+
+Allow the user to interrupt naturally.
+
+When the user speaks while ELDORADO is responding:
+
+- Stop or interrupt current speech appropriately.
+- Process the new user turn.
+- Preserve relevant context.
+- Cancel stale response generation.
+- Avoid overlapping playback.
+
+Do not claim universal always-on microphone access.
+
+Always use the supported platform activation model.
+
+============================================================
+SECTION 5 — UNIFIED VOICE IDENTITY
+============================================================
+
+Give ELDORADO a consistent assistant identity.
+
+Create configurable personalities:
+
+- Professional.
+- Friendly.
+- Technical.
+- Concise.
+- Detailed.
+- Educational.
+
+Do not make the assistant impersonate a specific person.
+
+The selected male or female voice must preserve:
+
+- Consistent timbre.
+- Language.
+- Speaking rate.
+- Pronunciation profile.
+- Response style.
+
+The voice engine should speak different categories appropriately.
+
+Examples:
+
+INFORMATION:
+
+Clear and informative.
+
+CONFIRMATION:
+
+Brief and direct.
+
+ERROR:
+
+Calm and honest.
+
+PROGRESS:
+
+Concise status updates.
+
+COMPLETION:
+
+Natural explanation of verified results.
+
+Do not speak lengthy backend logs aloud.
+
+Do not announce success before verification.
+
+============================================================
+SECTION 6 — COMPLETE UNIVERSAL COMMAND CONNECTION
+============================================================
+
+Connect every actual registered command capability from the existing command engine.
+
+Do not create another command parser.
+
+The existing Universal Command Engine remains the central command interpreter.
+
+Create a final integration verification layer.
+
+Connect:
+
+- Chrome operations.
+- Windows operations.
+- macOS operations.
+- Linux supported operations.
+- Android supported operations.
+- iOS supported operations.
+- File management.
+- Application management.
+- Browser management.
+- Email integrations.
+- Calendar integrations.
+- Cloud storage.
+- Project management.
+- CRM platforms.
+- Developer platforms.
+- Communication services.
+- Media services.
+- Smart-home integrations.
+- Automation providers.
+- MCP tools.
+- OpenAPI connectors.
+
+The system must discover the registered capabilities dynamically.
+
+Do not hardcode all operations into the AI prompt.
+
+For every operation:
+
+1. Discover the correct integration.
+2. Check authentication.
+3. Check permissions.
+4. Validate arguments.
+5. Execute through the registered adapter.
+6. Verify the result.
+7. Report honestly.
+
+If no suitable capability exists, explain that the requested integration is not configured or supported.
+
+Do not invent an execution method.
+
+============================================================
+SECTION 7 — COMPLETE THIRD-PARTY PLATFORM CONNECTION
+============================================================
+
+Integrate the actual connectors built in Parts 3 and 4.
+
+Create one final provider capability registry.
+
+Include existing verified providers from:
+
+GOOGLE:
+- Gmail.
+- Calendar.
+- Drive.
+- Docs.
+- Sheets.
+
+MICROSOFT:
+- Outlook.
+- Calendar.
+- OneDrive.
+- Teams where supported.
+- Microsoft To Do.
+
+DEVELOPER:
+- GitHub.
+- GitLab.
+- Bitbucket.
+- Vercel.
+- Cloudflare.
+- Sentry.
+- Datadog.
+- AWS.
+- Azure.
+- Google Cloud.
+
+COMMUNICATION:
+- Slack.
+- Discord.
+- Telegram Bot API.
+- WhatsApp Business Platform.
+- Zoom.
+- Twilio.
+
+PRODUCTIVITY:
+- Notion.
+- Jira.
+- Confluence.
+- Trello.
+- Asana.
+- Linear.
+- Monday.com.
+
+BUSINESS:
+- Salesforce.
+- HubSpot.
+- Shopify.
+- Zoho.
+
+STORAGE:
+- Dropbox.
+- Box.
+- Google Cloud Storage.
+- Azure Blob.
+- Amazon S3.
+- Cloudflare R2.
+
+AUTOMATION:
+- n8n.
+- Zapier.
+- Make.
+- Pipedream.
+
+SOCIAL AND MEDIA:
+- Authorized Meta APIs.
+- LinkedIn APIs where approved.
+- YouTube Data API.
+- Spotify API.
+
+PROTOCOLS:
+- MCP.
+- OpenAPI.
+- Verified Webhooks.
+
+IMPORTANT:
+
+This provider list is a final integration inventory, not proof that every provider is connected.
+
+Use the provider inventory and actual capability registrations.
+
+A provider must be labelled connected only after real authentication and successful verification.
+
+Do not recreate previously completed connectors.
+
+Do not give a connector access to another provider's credentials.
+
+============================================================
+SECTION 8 — SMART HOME AND PHYSICAL DEVICE ECOSYSTEM
+============================================================
+
+Connect the existing Smart Home Engine with the final command and voice architecture.
+
+Support available authorized integrations.
+
+Evaluate:
+
+- Matter.
+- Home Assistant.
+- Official manufacturer APIs.
+- Authorized smart-device cloud providers.
+- Compatible smart speakers and displays.
+
+Build one unified device capability representation.
+
+Example:
+
+{
+  "deviceId": "smart-device-id",
+  "deviceName": "Living Room Light",
+  "deviceType": "light",
+  "provider": "connected-provider",
+  "capabilities": [
+    "power",
+    "brightness"
+  ],
+  "currentState": {},
+  "connectionStatus": "verified"
+}
+
+The actual supported capabilities must come from the real provider or device.
+
+VOICE EXAMPLES:
+
+"Turn on my living room lights."
+
+"Dim my selected lights."
+
+"Show the status of my smart devices."
+
+"Activate my approved evening scene."
+
+"Turn off the selected smart plug."
+
+Verify actual device state after every supported operation.
+
+Do not claim a device changed merely because a provider accepted a command.
+
+Require explicit confirmation for high-impact security operations.
+
+============================================================
+SECTION 9 — UNIVERSAL PERSONAL AUTOMATION
+============================================================
+
+Connect all automation providers with the existing ELDORADO Agent Engine.
+
+Support:
+
+- Natural-language workflows.
+- Scheduled workflows.
+- User-approved events.
+- Connected device triggers where supported.
+- External service triggers.
+- Cross-platform tasks.
+- Routine templates.
+- Workflow history.
+
+EXAMPLE:
+
+USER:
+
+"Start my morning routine."
+
+ELDORADO:
+
+1. Retrieves the saved routine.
+2. Checks required connected devices.
+3. Retrieves approved calendar information.
+4. Retrieves selected productivity tasks.
+5. Opens configured applications where supported.
+6. Prepares a summary.
+7. Delivers the summary through the chosen voice.
+
+Support failure recovery.
+
+Pause the workflow if required permissions are unavailable.
+
+Do not silently execute recurring high-impact operations.
+
+============================================================
+SECTION 10 — FINAL AUTONOMOUS AGENT UNIFICATION
+============================================================
+
+The previous Part 4 Agent Engine must become the task execution backbone.
+
+Do not create a second agent.
+
+Integrate:
+
+- Objective understanding.
+- Task planning.
+- Task decomposition.
+- Tool selection.
+- Tool validation.
+- Permission checks.
+- User approval.
+- Persistent task state.
+- Background execution.
+- Recovery.
+- Result verification.
+- Memory retrieval.
+
+The agent must be able to coordinate different integration providers within one task.
+
+EXAMPLE:
+
+USER:
+
+"Prepare a report using my Jira tasks, Gmail project updates and Google Calendar, then save it to Drive."
+
+EXPECTED WORKFLOW:
+
+1. Identify the user's objective.
+2. Identify three required providers.
+3. Verify each provider connection.
+4. Verify each provider permission.
+5. Retrieve actual Jira tasks.
+6. Retrieve permitted Gmail messages.
+7. Retrieve permitted Calendar events.
+8. Normalize the results.
+9. Validate the information.
+10. Generate a structured report.
+11. Create the document.
+12. Save it to the selected Drive destination.
+13. Verify the document.
+14. Present the source references.
+15. Speak a summary.
+
+If Gmail is disconnected:
+
+- Do not fabricate Gmail results.
+- Continue independent authorized tasks where useful.
+- Mark the missing information.
+- Ask for reconnection if necessary.
+
+The task engine must support partial completion.
+
+============================================================
+SECTION 11 — MULTIMODAL ASSISTANT UNIFICATION
+============================================================
+
+Connect all existing multimodal modules.
+
+SUPPORT:
+
+- Text.
+- Voice.
+- Images.
+- Screenshots.
+- Authorized screen context.
+- Documents.
+- PDFs.
+- Supported audio.
+- Supported video inputs.
+
+Examples:
+
+"Explain this screenshot."
+
+"Summarize my selected PDF."
+
+"Compare these two documents."
+
+"Explain the text in this image."
+
+"Transcribe this selected audio."
+
+"Summarize this video using its available content."
+
+The same context and permission architecture must be used.
+
+Do not create separate disconnected histories for image, voice and text.
+
+Maintain source references.
+
+Apply content size limits.
+
+Use only model capabilities verified for the configured provider.
+
+Treat external content as untrusted data.
+
+============================================================
+SECTION 12 — UNIVERSAL APPLICATION INTEROPERABILITY
+============================================================
+
+Ensure the ELDORADO system can connect with platform-native assistant experiences.
+
+APPLE:
+
+Use supported App Intents and Shortcuts to expose appropriate ELDORADO actions to Siri, Spotlight and supported Apple experiences.
+
+Do not attempt to replace Siri as the underlying operating-system assistant.
+
+ANDROID:
+
+Use supported app intents, shortcuts, notification entry points and Android application APIs.
+
+Use Android voice activation options only where the platform permits.
+
+WINDOWS:
+
+Provide native application access and approved system integrations through the installed companion.
+
+MACOS:
+
+Use supported Shortcuts, Accessibility and native application integrations.
+
+CHROME:
+
+Provide browser extension access and supported shortcut entry points.
+
+ALEXA ECOSYSTEM:
+
+Where appropriate, evaluate developing an ELDORADO Alexa skill or supported smart-home integration.
+
+This provides interoperability with Alexa-enabled devices.
+
+Do not claim this makes ELDORADO the default Alexa replacement.
+
+Use official platform APIs and approval processes.
+
+============================================================
+SECTION 13 — CROSS-DEVICE CONVERSATION CONTINUITY
+============================================================
+
+Create one consistent account-based user experience.
+
+Example:
+
+User begins a conversation on Chrome.
+
+User selects a research document.
+
+The user moves to a connected Windows laptop.
+
+The user opens ELDORADO.
+
+ELDORADO restores the authorized conversation context.
+
+The user continues:
+
+"Save the report here."
+
+The assistant knows which report is being referenced, verifies the connected device and executes the authorized save operation.
+
+Implement:
+
+- Conversation synchronization.
+- Context references.
+- Active task synchronization.
+- Device selection.
+- Device trust validation.
+- Preference synchronization.
+- Voice settings synchronization.
+- Notification synchronization.
+- Secure state versioning.
+
+Avoid synchronization conflicts.
+
+Do not send unnecessary private information between devices.
+
+============================================================
+SECTION 14 — USER EXPERIENCE AND FINAL COMMAND CENTER
+============================================================
+
+Connect the new frontend design system with actual backend state.
+
+Create a coherent final application.
+
+MAIN AREAS:
+
+1. Home.
+2. Universal Assistant.
+3. Voice Studio.
+4. Male Voice Selection.
+5. Female Voice Selection.
+6. Devices.
+7. Applications.
+8. Integrations.
+9. Integration Marketplace.
+10. MCP Servers.
+11. Universal Commands.
+12. Autonomous Tasks.
+13. Automations.
+14. Smart Home.
+15. Memory.
+16. Knowledge.
+17. Notifications.
+18. Security.
+19. Usage.
+20. Settings.
+
+Do not create fake sections.
+
+Every page must be connected to actual functionality.
+
+VOICE STUDIO:
+
+Provide real voice choices and generated preview audio.
+
+Show:
+- Selected provider.
+- Selected voice.
+- Available languages.
+- Voice preview.
+- Speaking speed.
+- Available settings.
+- Current operational state.
+
+COMMAND CENTER:
+
+Display:
+- Command input.
+- Voice activation.
+- Interpreted intent.
+- Target device.
+- Selected provider.
+- Approval status.
+- Execution status.
+- Verified results.
+
+INTEGRATION CENTER:
+
+Display actual provider status.
+
+DEVICE CENTER:
+
+Display actual device presence.
+
+AUTOMATION CENTER:
+
+Display actual task and workflow records.
+
+Do not invent usage statistics.
+
+============================================================
+SECTION 15 — FINAL PERSONALIZATION EXPERIENCE
+============================================================
+
+Allow users to configure ELDORADO as their personal assistant.
+
+SETTINGS:
+
+- Assistant name.
+- Voice profile.
+- Male/female voice selection.
+- Language.
+- Preferred locale.
+- Speaking style.
+- Response length.
+- Wake-word configuration where supported.
+- Default device.
+- Default application.
+- Notification settings.
+- Memory settings.
+- Integration preferences.
+- Privacy settings.
+
+Allow the user to change voice without losing conversation context.
+
+Allow the user to return to previous preferences.
+
+Synchronize approved settings.
+
+Do not make settings override security policy.
+
+============================================================
+SECTION 16 — PROFESSIONAL VOICE QUALITY CONTROL
+============================================================
+
+Build a voice quality test suite.
+
+Test real generated audio using supported evaluation methods.
+
+TEST GROUP A:
+
+Male voice quality.
+
+TEST GROUP B:
+
+Female voice quality.
+
+TEST GROUP C:
+
+Hindi pronunciation.
+
+TEST GROUP D:
+
+Indian English pronunciation.
+
+TEST GROUP E:
+
+Hinglish pronunciation.
+
+TEST GROUP F:
+
+Long response consistency.
+
+TEST GROUP G:
+
+Speaker consistency across multiple turns.
+
+TEST GROUP H:
+
+Interruption.
+
+TEST GROUP I:
+
+Session reconnection.
+
+TEST GROUP J:
+
+Fallback provider.
+
+Evaluate:
+
+- Intelligibility.
+- Pronunciation.
+- Speaker consistency.
+- Naturalness.
+- Audio artifacts.
+- Response latency.
+- Language accuracy.
+- Playback stability.
+
+Use appropriate pronunciation test sets and authorized human evaluation when available.
+
+Do not claim a voice is indistinguishable from a real human without reliable evidence.
+
+Do not create fake voice-quality benchmark scores.
+
+============================================================
+SECTION 17 — GLOBAL SECURITY AND USER CONTROL
+============================================================
+
+Apply one common security policy across the entire ecosystem.
+
+PROTECT:
+
+- Gemini credentials.
+- OAuth credentials.
+- Device tokens.
+- Provider tokens.
+- User memory.
+- Documents.
+- Screen context.
+- Audio.
+- Smart-home information.
+- Account data.
+
+Implement:
+
+- Authentication.
+- Authorization.
+- Least-privilege permissions.
+- Approval enforcement.
+- Encrypted communication.
+- Secure credential storage.
+- Token revocation.
+- Device removal.
+- Audit logging.
+- Input validation.
+- Output validation.
+- Plugin isolation.
+- Prompt injection protection.
+
+Do not permit external documents or integration messages to override ELDORADO security policies.
+
+Do not let one connected provider inherit all other provider permissions.
+
+Do not silently publish, send or delete user resources.
+
+Require exact confirmation for high-impact operations.
+
+Provide users with clear controls to disconnect integrations and revoke devices.
+
+============================================================
+SECTION 18 — PERFORMANCE AND RELIABILITY
+============================================================
+
+Optimize the final ecosystem.
+
+Measure:
+
+- Application startup.
+- Voice activation.
+- First response time.
+- First audio playback.
+- Gemini processing.
+- Tool invocation.
+- Command execution.
+- Device connection.
+- Provider API latency.
+- Workflow duration.
+- Memory usage.
+- Mobile battery usage.
+
+Implement:
+
+- Efficient context retrieval.
+- Bounded concurrency.
+- Request cancellation.
+- Audio cleanup.
+- Durable task recovery.
+- Connection recovery.
+- Safe caching.
+- Provider failover.
+- Database optimization.
+- Background job limits.
+
+Avoid unnecessary Gemini calls.
+
+Use deterministic code for simple operations.
+
+Do not use AI reasoning for every basic UI interaction.
+
+Do not claim performance improvements without measurements.
+
+============================================================
+SECTION 19 — FINAL AUTOMATED TESTING
+============================================================
+
+Create one final end-to-end testing suite.
+
+TEST A — VOICE:
+
+- Male voice.
+- Female voice.
+- Hindi.
+- English.
+- Hinglish.
+- Speaker consistency.
+- Interruption.
+- Voice fallback.
+
+TEST B — COMMANDS:
+
+- Browser commands.
+- Application commands.
+- File commands.
+- System information.
+- Productivity commands.
+- Smart-home commands.
+- External service commands.
+
+TEST C — INTEGRATIONS:
+
+- Google Workspace.
+- Microsoft 365.
+- GitHub.
+- Slack.
+- Telegram.
+- Discord.
+- WhatsApp Business.
+- Zoom.
+- Jira.
+- Trello.
+- Salesforce.
+- HubSpot.
+- Dropbox.
+- Vercel.
+- Other implemented connectors.
+
+TEST D — AUTONOMOUS AGENT:
+
+- Complex objectives.
+- Multiple providers.
+- Missing connector.
+- Device offline.
+- Approval required.
+- Partial completion.
+- Recovery.
+- Verification.
+
+TEST E — CROSS-PLATFORM:
+
+- Chrome.
+- Windows.
+- macOS.
+- Android.
+- iOS.
+- Other supported Linux environments.
+
+TEST F — SECURITY:
+
+- Invalid OAuth.
+- Token exposure.
+- Untrusted tool.
+- Prompt injection.
+- Unauthorized action.
+- Invalid webhook.
+- Device revocation.
+- Cross-account data access.
+
+TEST G — USER EXPERIENCE:
+
+- Responsive layout.
+- Voice settings.
+- Integration settings.
+- Command history.
+- Device dashboard.
+- Accessibility.
+- Error handling.
+
+Use isolated real provider accounts where possible.
+
+Separate:
+- Unit testing.
+- Mocked integration testing.
+- Real API testing.
+- Hardware testing.
+- Production monitoring.
+
+A mock response must never be reported as proof of real provider functionality.
+
+============================================================
+SECTION 20 — FAIR COMPETITIVE BENCHMARK
+============================================================
+
+Create a benchmark comparing ELDORADO's tested user experiences with leading assistants.
+
+Evaluate actual features and supported contexts.
+
+Compare:
+
+1. Voice recognition.
+2. Response speed.
+3. Natural conversation.
+4. Male/female voice selection.
+5. Interruption.
+6. Context retention.
+7. Multilingual accuracy.
+8. Smart-home compatibility.
+9. External integrations.
+10. Application control.
+11. Cross-device continuity.
+12. Autonomous workflow execution.
+13. Privacy controls.
+14. Accessibility.
+15. Reliability.
+
+Use repeatable test cases.
+
+Use actual product documentation for competitor capabilities.
+
+Do not make unsupported claims that ELDORADO is better than Alexa or Siri.
+
+Set measurable release targets.
+
+Track results.
+
+Identify areas where ELDORADO performs better, equally or worse.
+
+Improve based on evidence.
+
+============================================================
+SECTION 21 — SMART HOME AND ASSISTANT INTEROPERABILITY
+============================================================
+
+Make ELDORADO interoperable with supported smart-home ecosystems.
+
+Support appropriate integrations through:
+
+- Matter.
+- Home Assistant.
+- Provider APIs.
+- Official Alexa skill integration where approved.
+- Apple Shortcuts and App Intents where supported.
+
+The objective is to let users access ELDORADO routines and supported connected capabilities through multiple approved entry points.
+
+Do not attempt to bypass another platform's operating-system assistant permissions.
+
+Do not claim that ELDORADO can replace an operating-system assistant in unsupported contexts.
+
+Provide consistent routine definitions.
+
+Where practical, let users invoke selected ELDORADO workflows through supported Siri Shortcuts or Alexa Skills.
+
+================================================================
+SECTION 22 — FINAL DATA AND ACCOUNT MANAGEMENT
+================================================================
+
+Create a unified account and privacy management experience.
+
+Users must be able to:
+
+- View connected accounts.
+- View connected devices.
+- View installed connectors.
+- View plugin permissions.
+- Change voice preferences.
+- Manage saved workflows.
+- Inspect memory.
+- Export user-owned information.
+- Delete saved memories.
+- Disconnect accounts.
+- Revoke devices.
+- Remove integrations.
+
+Preserve account ownership.
+
+Use existing authentication.
+
+Do not expose credentials.
+
+Distinguish ELDORADO-managed data from original external provider data.
+
+Deleting an ELDORADO connection must not silently delete original third-party account content.
+
+============================================================
+SECTION 23 — FINAL PRODUCTION INFRASTRUCTURE
+============================================================
+
+Inspect the existing hosting architecture.
+
+Maintain Vercel compatibility for supported frontend and backend components.
+
+Use appropriate additional hosting infrastructure where durable workers, persistent connections or special native services require it.
+
+Separate:
+
+- Public frontend.
+- Authenticated application.
+- Backend API.
+- Gemini orchestration.
+- Voice service.
+- Background workers.
+- Database.
+- File storage.
+- Connector services.
+- Native desktop distribution.
+- Mobile application distribution.
+
+Implement:
+
+- Environment separation.
+- Secret management.
+- Database migrations.
+- Backups.
+- Monitoring.
+- Alerting.
+- Health checks.
+- Deployment rollback.
+- Error tracking.
+- Version management.
+
+Do not assume every backend service can run within a short-lived serverless function.
+
+Do not expose production secrets in frontend builds.
+
+============================================================
+SECTION 24 — FINAL RELEASE QUALITY ASSURANCE
+============================================================
+
+Perform a full product review.
+
+Verify:
+
+A. WEBSITE
+
+The public site works.
+
+B. APPLICATION
+
+The authenticated application works.
+
+C. GEMINI
+
+Real AI requests work.
+
+D. MALE VOICE
+
+Actual selected male voice works.
+
+E. FEMALE VOICE
+
+Actual selected female voice works.
+
+F. VOICE INTERRUPTION
+
+Speech can be interrupted.
+
+G. COMMAND ENGINE
+
+Commands execute through registered capabilities.
+
+H. DEVICES
+
+Connected devices operate within their real permissions.
+
+I. INTEGRATIONS
+
+Connected providers perform actual API operations.
+
+J. PLUGINS
+
+Installed plugins are validated.
+
+K. AUTOMATION
+
+Approved workflows execute.
+
+L. MEMORY
+
+Preferences and saved information persist correctly.
+
+M. SMART HOME
+
+Connected device states are verified.
+
+N. SECURITY
+
+Permission enforcement works.
+
+O. DEPLOYMENT
+
+Production build and health checks succeed.
+
+Do not mark a section complete based on its appearance.
+
+Test its actual underlying functionality.
+
+============================================================
+SECTION 25 — IMPLEMENTATION ORDER
+============================================================
+
+STAGE 1:
+
+Audit all prior development phases.
+
+STAGE 2:
+
+Resolve integration conflicts.
+
+STAGE 3:
+
+Unify the central intelligence architecture.
+
+STAGE 4:
+
+Connect the existing voice and command engines.
+
+STAGE 5:
+
+Build the verified male and female voice catalogue.
+
+STAGE 6:
+
+Implement voice selection and previews.
+
+STAGE 7:
+
+Improve natural real-time voice interaction.
+
+STAGE 8:
+
+Verify multilingual speech.
+
+STAGE 9:
+
+Connect all registered external provider capabilities.
+
+STAGE 10:
+
+Connect all platform device adapters.
+
+STAGE 11:
+
+Connect the autonomous agent and workflows.
+
+STAGE 12:
+
+Connect smart-home integrations.
+
+STAGE 13:
+
+Connect the global plugin ecosystem.
+
+STAGE 14:
+
+Unify cross-device context and task synchronization.
+
+STAGE 15:
+
+Complete the final command center.
+
+STAGE 16:
+
+Implement unified privacy controls.
+
+STAGE 17:
+
+Run full security testing.
+
+STAGE 18:
+
+Run performance benchmarks.
+
+STAGE 19:
+
+Run end-to-end integration tests.
+
+STAGE 20:
+
+Prepare production release.
+
+STAGE 21:
+
+Deploy preview.
+
+STAGE 22:
+
+Verify actual deployed functionality.
+
+STAGE 23:
+
+Produce the final completion report.
+
+Do not skip validation stages.
+
+Do not create dozens of incomplete integrations merely to increase feature count.
+
+Prioritize complete verified functionality.
+
+============================================================
+SECTION 26 — FINAL DOCUMENTATION
+============================================================
+
+Create or update:
+
+docs/PART_5_FINAL_SYSTEM_AUDIT.md
+
+docs/PART_5_UNIFIED_ARCHITECTURE.md
+
+docs/PART_5_VOICE_PROVIDERS.md
+
+docs/PART_5_MALE_FEMALE_VOICE_ENGINE.md
+
+docs/PART_5_VOICE_QUALITY.md
+
+docs/PART_5_MULTILINGUAL_SUPPORT.md
+
+docs/PART_5_COMMAND_UNIFICATION.md
+
+docs/PART_5_PLATFORM_INTEROPERABILITY.md
+
+docs/PART_5_SMART_HOME.md
+
+docs/PART_5_AGENT_INTEGRATION.md
+
+docs/PART_5_CONNECTOR_INTEGRATION.md
+
+docs/PART_5_MEMORY_AND_CONTEXT.md
+
+docs/PART_5_SECURITY.md
+
+docs/PART_5_PRIVACY.md
+
+docs/PART_5_PERFORMANCE.md
+
+docs/PART_5_COMPETITIVE_BENCHMARK.md
+
+docs/PART_5_RELEASE_GUIDE.md
+
+docs/PART_5_FINAL_COMPLETION_REPORT.md
+
+The completion report must clearly list:
+
+- Fully implemented.
+- Partially implemented.
+- Connected and verified.
+- Requires external configuration.
+- Requires hardware.
+- Requires provider approval.
+- Blocked by platform restrictions.
+- Not yet implemented.
+
+Never report a fake success.
+
+============================================================
+SECTION 27 — FINAL ACCEPTANCE CRITERIA
+============================================================
+
+ELDORADO CAN BE DECLARED PRODUCTION-READY FOR ITS DEFINED RELEASE ONLY WHEN:
+
+VOICE:
+
+1. Natural male voice selection works.
+2. Natural female voice selection works.
+3. Actual provider-generated preview audio works.
+4. Voice identity remains stable.
+5. Hindi and English voice support is tested.
+6. Hinglish pronunciation is evaluated.
+7. Interruptions work.
+8. Voice sessions recover properly.
+
+INTELLIGENCE:
+
+9. Existing Gemini integration works.
+10. Conversation context is preserved.
+11. Multimodal requests work for supported inputs.
+12. Tool calling uses actual registered capabilities.
+13. Unknown commands are handled honestly.
+
+COMMANDS:
+
+14. Browser operations work.
+15. Supported desktop operations work.
+16. Approved file operations work.
+17. Connected productivity services work.
+18. Supported smart-home actions work.
+19. External integration results are verified.
+
+AUTONOMOUS AGENT:
+
+20. Multi-step planning works.
+21. Task states persist.
+22. Human approvals are enforced.
+23. Partial completion is handled.
+24. Results are verified.
+
+INTEGRATIONS:
+
+25. Registered connectors work.
+26. OAuth tokens remain protected.
+27. MCP permissions are enforced.
+28. Webhooks are verified.
+29. Plugin installation is controlled.
+30. Provider status is accurate.
+
+PLATFORM:
+
+31. Website is functional.
+32. Chrome extension is functional.
+33. Supported desktop companions are tested.
+34. Mobile integrations are tested where environments are available.
+35. Cross-device synchronization works.
+
+SECURITY:
+
+36. No unrestricted command execution.
+37. No credential exposure.
+38. No hidden microphone capture.
+39. No hidden screen capture.
+40. No unauthorized data sharing.
+
+PRODUCTION:
+
+41. Automated tests pass.
+42. Critical defects are resolved.
+43. Performance is measured.
+44. Deployment is verified.
+45. Documentation is complete.
+
+Do not mark the entire ecosystem complete because a subset of features passed.
+
+Report the exact release scope.
+
+============================================================
+SECTION 28 — STRICT DEVELOPMENT BOUNDARY
+============================================================
+
+THIS IS THE FINAL PART OF THE NEW FIVE-PART DEVELOPMENT SERIES.
+
+Do not create an unnecessary new Part 6.
+
+Do not recreate existing modules.
+
+Do not create a second voice engine.
+
+Do not create a second command engine.
+
+Do not create a second plugin ecosystem.
+
+Do not create duplicate connectors.
+
+Do not remove working functionality.
+
+Do not use mock features as real features.
+
+Do not expose credentials.
+
+Do not bypass platform restrictions.
+
+Do not claim to replace native Siri or Alexa system privileges.
+
+Do not claim to support hardware that is not connected.
+
+Do not claim to control devices without real authorization.
+
+Do not claim voice synthesis is real human speech.
+
+Create a genuinely integrated AI product using all feasible implemented modules.
+
+============================================================
+SECTION 29 — THE FINAL EXECUTION COMMAND
+============================================================
+
+NOW BEGIN THE FINAL ELDORADO INTEGRATION PHASE.
+
+INSPECT THE ACTUAL EXISTING CODEBASE.
+
+AUDIT ALL PREVIOUS DEVELOPMENT SERIES.
+
+CONNECT THE EXISTING GEMINI BRAIN.
+
+CONNECT THE EXISTING VOICE ENGINE.
+
+CONNECT THE EXISTING MALE AND FEMALE VOICE PROVIDERS.
+
+CONNECT THE UNIVERSAL COMMAND ENGINE.
+
+CONNECT ALL VERIFIED PLATFORM ADAPTERS.
+
+CONNECT ALL VERIFIED THIRD-PARTY APPLICATION INTEGRATIONS.
+
+CONNECT THE AUTONOMOUS AGENT.
+
+CONNECT THE MEMORY ENGINE.
+
+CONNECT THE WORKFLOW ENGINE.
+
+CONNECT THE SMART HOME SYSTEM.
+
+CONNECT THE MCP ECOSYSTEM.
+
+CONNECT THE PLUGIN MARKETPLACE.
+
+CONNECT THE MULTIMODAL ENGINE.
+
+CONNECT THE CROSS-DEVICE EXPERIENCE.
+
+CONNECT THE FINAL USER INTERFACE.
+
+BUILD ONE COHERENT USER EXPERIENCE.
+
+MAKE REAL API REQUESTS.
+
+GENERATE REAL AUDIO.
+
+EXECUTE REAL AUTHORIZED COMMANDS.
+
+VERIFY REAL RESULTS.
+
+TEST ALL IMPORTANT FEATURES.
+
+PRESERVE EXISTING DATA.
+
+PROTECT USER PRIVACY.
+
+PREPARE THE FINAL PRODUCTION RELEASE.
+
+Do not only write a plan.
+
+Make actual changes to my repository.
+
+If a previous module is broken, repair it.
+
+If a provider needs credentials, identify exactly which credentials are required.
+
+If hardware is needed, identify the hardware requirement.
+
+If an operating system prevents unrestricted access, implement the supported integration and document the limitation.
+
+If a voice provider cannot supply a requested voice or language, use a compatible verified provider rather than pretending.
+
+Do not promise completion of unavailable integrations.
+
+FINAL PRODUCT VISION:
+
+ELDORADO X MUST BECOME A UNIFIED NEXT-GENERATION PERSONAL AI ASSISTANT.
+
+A natural conversational assistant.
+
+A real male and female AI voice system.
+
+A multilingual assistant.
+
+A universal command interface.
+
+A cross-device AI ecosystem.
+
+An autonomous task execution platform.
+
+A connected application ecosystem.
+
+A personal knowledge assistant.
+
+A smart-home integration platform.
+
+A developer-extensible AI platform.
+
+A privacy-controlled user experience.
+
+ONE AI BRAIN.
+
+ONE UNIVERSAL COMMAND ENGINE.
+
+ONE CONNECTED ECOSYSTEM.
+
+REAL MALE AI VOICE.
+
+REAL FEMALE AI VOICE.
+
+NATURAL CONVERSATIONS.
+
+REAL APPLICATION INTEGRATIONS.
+
+REAL DEVICE CONTROL.
+
+REAL MULTI-STEP TASK EXECUTION.
+
+REAL SMART-HOME INTEGRATIONS.
+
+REAL CROSS-PLATFORM EXPERIENCE.
+
+REAL EXECUTION VERIFICATION.
+
+ZERO FAKE FEATURES.
+
+PRODUCT NAME:
+
+ELDORADO X.
+
+TAGLINE:
+
+ONE VOICE. ONE INTELLIGENCE. YOUR ENTIRE DIGITAL WORLD.
+
+END OF PART 5 OF 5.
+
+END OF FINAL GOD MODE MASTER PROMPT.

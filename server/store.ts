@@ -3,7 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { CustomAlias, DopeAction, DopePlatform } from '../src/shared/actions';
 import type { AgentStepRecord } from '../src/shared/agentEngine';
+import type { CommandExecutionRecord } from '../src/shared/commandRegistry';
 import type { SkillManifest, SmartHomeEntity } from '../src/shared/ecosystem';
+import type { ConnectorStatus, IntegrationProviderSpec } from '../src/shared/integrationsCatalog';
+import type { AssistantPersonaPreset, VoiceProfileGender } from '../src/shared/voiceCatalog';
+import type { EncryptedTokenBlob } from './integrations/vault';
 
 export interface CommandHistoryItem {
   id: string;
@@ -47,6 +51,13 @@ export interface AssistantSettings {
   voice_feedback_enabled: boolean;
   store_history: boolean;
   remote_execution_requires_approval: boolean;
+  preferred_voice_uri?: string;
+  preferred_mic_id?: string;
+  voice_gender?: VoiceProfileGender;
+  gemini_voice_name?: 'Kore' | 'Zephyr' | 'Charon' | 'Puck' | 'Fenrir';
+  voice_personality?: AssistantPersonaPreset;
+  assistant_name?: string;
+  response_length?: 'concise' | 'balanced' | 'detailed';
   speech_rate?: number;
   speech_pitch?: number;
   tts_engine?: 'auto' | 'browser' | 'gemini_tts';
@@ -185,9 +196,79 @@ export interface NotificationRecord {
   created_at: string;
 }
 
+export interface StoredIntegrationConnection {
+  providerId: string;
+  status: ConnectorStatus;
+  accountLabel?: string;
+  scopes: string[];
+  connectedAt?: string;
+  lastSyncAt?: string;
+  lastSyncCursor?: string;
+  lastError?: string;
+  encryptedSecret?: EncryptedTokenBlob;
+}
+
+export interface InstalledMarketplacePlugin {
+  id: string;
+  providerId: string;
+  name: string;
+  version: string;
+  category: IntegrationProviderSpec['category'];
+  enabled: boolean;
+  permissions: string[];
+  installedAt: string;
+}
+
+export interface RegisteredMcpServer {
+  id: string;
+  name: string;
+  endpointUrl: string;
+  transport: 'streamable_http';
+  status: 'registered' | 'reachable' | 'error';
+  toolsCount: number;
+  tools: Array<{ name: string; description?: string }>;
+  lastCheckedAt?: string;
+  lastError?: string;
+  createdAt: string;
+}
+
+export interface StoredOpenApiConnector {
+  id: string;
+  title: string;
+  version: string;
+  serverUrl: string;
+  operations: Array<{
+    id: string;
+    method: string;
+    path: string;
+    summary: string;
+    requiresApproval: boolean;
+  }>;
+  createdAt: string;
+}
+
+export interface WebhookEventLog {
+  id: string;
+  provider: string;
+  eventType: string;
+  verified: boolean;
+  receivedAt: string;
+  summary: string;
+}
+
+export interface ContinuitySnapshot {
+  activeThreadId: string;
+  activeTab: string;
+  lastTarget?: string;
+  lastApp?: string;
+  lastDeviceId?: string;
+  updatedAt: string;
+}
+
 export interface DopeStoreState {
   schemaVersion: number;
   history: CommandHistoryItem[];
+  command_ledger: CommandExecutionRecord[];
   aliases: CustomAlias[];
   devices: PairedDevice[];
   pending_pairings: PendingPairing[];
@@ -201,6 +282,12 @@ export interface DopeStoreState {
   skills: SkillRecord[];
   device_executions: DeviceExecutionRecord[];
   notifications: NotificationRecord[];
+  integration_connections: Record<string, StoredIntegrationConnection>;
+  installed_plugins: InstalledMarketplacePlugin[];
+  mcp_servers: RegisteredMcpServer[];
+  openapi_connectors: StoredOpenApiConnector[];
+  webhook_events: WebhookEventLog[];
+  continuity: ContinuitySnapshot;
   usage_metrics: {
     gemini_requests: number;
     gemini_failures: number;
@@ -251,8 +338,9 @@ const DEFAULT_BUILTIN_SKILLS: SkillRecord[] = [
 ];
 
 const DEFAULT_STATE: DopeStoreState = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   history: [],
+  command_ledger: [],
   aliases: [
     {
       id: 'alias-study',
@@ -292,6 +380,11 @@ const DEFAULT_STATE: DopeStoreState = {
     voice_feedback_enabled: true,
     store_history: true,
     remote_execution_requires_approval: true,
+    voice_gender: 'female',
+    gemini_voice_name: 'Kore',
+    voice_personality: 'professional',
+    assistant_name: 'ELDORADO X',
+    response_length: 'balanced',
     speech_rate: 1.03,
     speech_pitch: 1.0,
     tts_engine: 'auto',
@@ -357,6 +450,16 @@ const DEFAULT_STATE: DopeStoreState = {
   skills: structuredClone(DEFAULT_BUILTIN_SKILLS),
   device_executions: [],
   notifications: [],
+  integration_connections: {},
+  installed_plugins: [],
+  mcp_servers: [],
+  openapi_connectors: [],
+  webhook_events: [],
+  continuity: {
+    activeThreadId: 'conv-default',
+    activeTab: 'console',
+    updatedAt: new Date().toISOString(),
+  },
   usage_metrics: {
     gemini_requests: 0,
     gemini_failures: 0,
@@ -368,8 +471,9 @@ let cachedState: DopeStoreState | null = null;
 
 function migrateStoreState(parsed: Partial<DopeStoreState>): DopeStoreState {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     history: Array.isArray(parsed.history) ? parsed.history : [],
+    command_ledger: Array.isArray(parsed.command_ledger) ? parsed.command_ledger : [],
     aliases: Array.isArray(parsed.aliases) ? parsed.aliases : [...DEFAULT_STATE.aliases],
     devices: Array.isArray(parsed.devices) ? parsed.devices : [...DEFAULT_STATE.devices],
     pending_pairings: Array.isArray(parsed.pending_pairings) ? parsed.pending_pairings : [],
@@ -398,6 +502,18 @@ function migrateStoreState(parsed: Partial<DopeStoreState>): DopeStoreState {
         : structuredClone(DEFAULT_BUILTIN_SKILLS),
     device_executions: Array.isArray(parsed.device_executions) ? parsed.device_executions : [],
     notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
+    integration_connections:
+      parsed.integration_connections && typeof parsed.integration_connections === 'object'
+        ? parsed.integration_connections
+        : {},
+    installed_plugins: Array.isArray(parsed.installed_plugins) ? parsed.installed_plugins : [],
+    mcp_servers: Array.isArray(parsed.mcp_servers) ? parsed.mcp_servers : [],
+    openapi_connectors: Array.isArray(parsed.openapi_connectors) ? parsed.openapi_connectors : [],
+    webhook_events: Array.isArray(parsed.webhook_events) ? parsed.webhook_events : [],
+    continuity:
+      parsed.continuity && typeof parsed.continuity === 'object'
+        ? parsed.continuity
+        : structuredClone(DEFAULT_STATE.continuity),
     usage_metrics: parsed.usage_metrics ?? {
       gemini_requests: 0,
       gemini_failures: 0,
@@ -416,7 +532,7 @@ function ensureStoreLoaded(): DopeStoreState {
       const parsed = JSON.parse(raw) as Partial<DopeStoreState>;
       const migrated = migrateStoreState(parsed);
       cachedState = migrated;
-      if ((parsed.schemaVersion ?? 1) < 2) {
+      if ((parsed.schemaVersion ?? 1) < 3) {
         persistStore(cachedState);
       }
       return cachedState;
@@ -445,7 +561,9 @@ function persistStore(state: DopeStoreState): void {
 export function redactSensitiveText(text: string): string {
   return text
     .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, 'Bearer [REDACTED]')
-    .replace(/AIza[0-9A-Za-z-_]{20,}/g, '[REDACTED_KEY]');
+    .replace(/AIza[0-9A-Za-z-_]{20,}/g, '[REDACTED_KEY]')
+    .replace(/ghp_[0-9A-Za-z]{20,}/g, '[REDACTED_GITHUB_TOKEN]')
+    .replace(/xox[baprs]-[0-9A-Za-z-]+/g, '[REDACTED_SLACK_TOKEN]');
 }
 
 export function getStoreState(): DopeStoreState {
@@ -458,6 +576,17 @@ export function getStoreState(): DopeStoreState {
     }
   }
   return state;
+}
+
+export function addCommandExecutionRecord(record: CommandExecutionRecord): void {
+  const state = ensureStoreLoaded();
+  state.command_ledger.unshift({
+    ...record,
+    rawInput: redactSensitiveText(record.rawInput),
+    spokenResponse: redactSensitiveText(record.spokenResponse),
+  });
+  state.command_ledger = state.command_ledger.slice(0, 120);
+  persistStore(state);
 }
 
 export function addHistoryEntry(entry: CommandHistoryItem): void {
@@ -497,6 +626,7 @@ export function updateHistoryStatus(
 export function clearHistory(): void {
   const state = ensureStoreLoaded();
   state.history = [];
+  state.command_ledger = [];
   persistStore(state);
 }
 
