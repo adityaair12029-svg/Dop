@@ -1,5 +1,21 @@
 {
+  "schemaVersion": 2,
   "history": [
+    {
+      "id": "cmd-dfd61810",
+      "timestamp": "2026-12-12T08:00:07.088Z",
+      "raw_input": "Hey El Dorado, what is 25 * 48?",
+      "wake_word_detected": true,
+      "language_hint": "auto",
+      "action": {
+        "action": "answer_question",
+        "platform": "web",
+        "requires_confirmation": false
+      },
+      "spoken_response": "25 * 48 = 1200.",
+      "status": "executed",
+      "ai_source": "offline_fallback"
+    },
     {
       "id": "cmd-a006eb1c",
       "timestamp": "2026-11-23T13:52:59.843Z",
@@ -147,13 +163,521 @@
   ],
   "pending_pairings": [],
   "settings": {
-    "theme": "dark",
+    "theme": "light",
     "language": "auto",
     "wake_word_enabled": false,
     "wake_word_engine": "openwakeword",
     "wake_word_sensitivity": 0.65,
     "voice_feedback_enabled": true,
     "store_history": true,
-    "remote_execution_requires_approval": true
+    "remote_execution_requires_approval": true,
+    "speech_rate": 1.03,
+    "speech_pitch": 1,
+    "tts_engine": "auto",
+    "quiet_hours_start": 22,
+    "quiet_hours_end": 7,
+    "morning_briefing_enabled": true
+  },
+  "conversations": [
+    {
+      "id": "conv-default",
+      "title": "Primary Workspace Thread",
+      "created_at": "2026-12-12T07:59:20.133Z",
+      "updated_at": "2026-12-12T08:00:07.089Z",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Hey El Dorado, what is 25 * 48?",
+          "id": "turn-4bec8640",
+          "timestamp": "2026-12-12T08:00:07.078Z"
+        },
+        {
+          "role": "assistant",
+          "text": "25 * 48 = 1200.",
+          "source": "offline_fallback",
+          "actionName": "answer_question",
+          "id": "turn-d3295221",
+          "timestamp": "2026-12-12T08:00:07.089Z"
+        }
+      ]
+    }
+  ],
+  "agent_tasks": [
+    {
+      "id": "task-aacee31c",
+      "objective": "Summarize my morning schedule and save a quick note",
+      "status": "COMPLETED",
+      "created_at": "2026-12-12T08:01:34.155Z",
+      "updated_at": "2026-12-12T08:01:34.174Z",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Check saved user memory and workspace context",
+          "tool": "read_memory",
+          "args": {
+            "query": "Summarize my morning schedule and save a quick note"
+          },
+          "dependsOn": [],
+          "risk": "low",
+          "requiresApproval": false,
+          "argsHash": "a4a6e04f88a24be2",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "startedAt": "2026-12-12T08:01:34.169Z",
+          "resultSummary": "Retrieved 0 memory record(s) out of 3 total.",
+          "completedAt": "2026-12-12T08:01:34.170Z",
+          "verificationNote": "Server-verified outcome."
+        },
+        {
+          "id": "step-2",
+          "title": "Generate real-state daily briefing",
+          "tool": "generate_briefing",
+          "args": {
+            "focus": "Summarize my morning schedule and save a quick note"
+          },
+          "dependsOn": [
+            "step-1"
+          ],
+          "risk": "low",
+          "requiresApproval": false,
+          "argsHash": "e391464168a154b1",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "startedAt": "2026-12-12T08:01:34.171Z",
+          "resultSummary": "Good morning: 1 autonomous task(s) are currently active. 1 connected device(s) · 3 saved memory record(s).",
+          "completedAt": "2026-12-12T08:01:34.172Z",
+          "verificationNote": "Server-verified outcome."
+        },
+        {
+          "id": "step-3",
+          "title": "Record verified task summary to memory",
+          "tool": "save_memory",
+          "args": {
+            "category": "task_summary",
+            "title": "Summarize my morning schedule and save a quick note",
+            "content": "Completed planned execution for objective: Summarize my morning schedule and save a quick note"
+          },
+          "dependsOn": [
+            "step-2"
+          ],
+          "risk": "sensitive",
+          "requiresApproval": false,
+          "argsHash": "5aea6bcc1f5c1d6a",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "startedAt": "2026-12-12T08:01:34.172Z",
+          "resultSummary": "Saved memory \"Summarize my morning schedule and save a quick note\" (mem-687da1a0).",
+          "completedAt": "2026-12-12T08:01:34.173Z",
+          "verificationNote": "Server-verified outcome."
+        }
+      ],
+      "events": [
+        {
+          "id": "ev-356250e2",
+          "timestamp": "2026-12-12T08:01:34.155Z",
+          "type": "TASK_CREATED",
+          "message": "Validated DAG with 3 step(s)."
+        },
+        {
+          "id": "ev-14eeb9c4",
+          "timestamp": "2026-12-12T08:01:34.169Z",
+          "type": "STEP_STARTED",
+          "step_id": "step-1",
+          "message": "Running read_memory"
+        },
+        {
+          "id": "ev-c7a49296",
+          "timestamp": "2026-12-12T08:01:34.170Z",
+          "type": "STEP_FINISHED",
+          "step_id": "step-1",
+          "message": "Retrieved 0 memory record(s) out of 3 total."
+        },
+        {
+          "id": "ev-0bee97bf",
+          "timestamp": "2026-12-12T08:01:34.171Z",
+          "type": "STEP_STARTED",
+          "step_id": "step-2",
+          "message": "Running generate_briefing"
+        },
+        {
+          "id": "ev-a8f4d236",
+          "timestamp": "2026-12-12T08:01:34.172Z",
+          "type": "STEP_FINISHED",
+          "step_id": "step-2",
+          "message": "Good morning: 1 autonomous task(s) are currently active. 1 connected device(s) · 3 saved memory record(s)."
+        },
+        {
+          "id": "ev-62afa47c",
+          "timestamp": "2026-12-12T08:01:34.172Z",
+          "type": "STEP_STARTED",
+          "step_id": "step-3",
+          "message": "Running save_memory"
+        },
+        {
+          "id": "ev-756c619f",
+          "timestamp": "2026-12-12T08:01:34.173Z",
+          "type": "STEP_FINISHED",
+          "step_id": "step-3",
+          "message": "Saved memory \"Summarize my morning schedule and save a quick note\" (mem-687da1a0)."
+        },
+        {
+          "id": "ev-3676929d",
+          "timestamp": "2026-12-12T08:01:34.174Z",
+          "type": "TASK_FINISHED",
+          "message": "All agent steps verified and completed."
+        }
+      ],
+      "result_summary": "All agent steps verified and completed."
+    },
+    {
+      "id": "task-1f2bbfee",
+      "objective": "Draft and send status email to alex@example.com",
+      "status": "COMPLETED_WITH_UNVERIFIED",
+      "created_at": "2026-12-12T08:00:08.104Z",
+      "updated_at": "2026-12-12T08:00:14.599Z",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Check saved user memory and workspace context",
+          "tool": "read_memory",
+          "args": {
+            "query": "Draft and send status email to alex@example.com"
+          },
+          "dependsOn": [],
+          "risk": "low",
+          "requiresApproval": false,
+          "argsHash": "81e798570bb280e2",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "startedAt": "2026-12-12T08:00:08.119Z",
+          "resultSummary": "Retrieved 0 memory record(s) out of 1 total.",
+          "completedAt": "2026-12-12T08:00:08.120Z",
+          "verificationNote": "Server-verified outcome."
+        },
+        {
+          "id": "step-2",
+          "title": "Send email to alex@example.com (approval gated)",
+          "tool": "send_email",
+          "args": {
+            "to": "alex@example.com",
+            "subject": "El Dorado Autonomous Task Update",
+            "body": "Draft and send status email to alex@example.com"
+          },
+          "dependsOn": [
+            "step-1"
+          ],
+          "risk": "high_impact",
+          "requiresApproval": true,
+          "argsHash": "afea28c874ac4e8d",
+          "status": "UNVERIFIED",
+          "attempts": 1,
+          "startedAt": "2026-12-12T08:00:14.597Z",
+          "resultSummary": "Approved outbound email draft for alex@example.com. Complete final send in Console with active Gmail OAuth token.",
+          "completedAt": "2026-12-12T08:00:14.598Z",
+          "verificationNote": "Executed without external live confirmation."
+        },
+        {
+          "id": "step-3",
+          "title": "Record verified task summary to memory",
+          "tool": "save_memory",
+          "args": {
+            "category": "task_summary",
+            "title": "Draft and send status email to alex@example.com",
+            "content": "Completed planned execution for objective: Draft and send status email to alex@example.com"
+          },
+          "dependsOn": [
+            "step-2"
+          ],
+          "risk": "sensitive",
+          "requiresApproval": false,
+          "argsHash": "7b66a6eca0b1f9e2",
+          "status": "COMPLETED",
+          "attempts": 1,
+          "startedAt": "2026-12-12T08:00:14.598Z",
+          "resultSummary": "Saved memory \"Draft and send status email to alex@example.com\" (mem-ac38cfb1).",
+          "completedAt": "2026-12-12T08:00:14.598Z",
+          "verificationNote": "Server-verified outcome."
+        }
+      ],
+      "events": [
+        {
+          "id": "ev-3e947c59",
+          "timestamp": "2026-12-12T08:00:08.104Z",
+          "type": "TASK_CREATED",
+          "message": "Validated DAG with 3 step(s)."
+        },
+        {
+          "id": "ev-9911de01",
+          "timestamp": "2026-12-12T08:00:08.120Z",
+          "type": "STEP_STARTED",
+          "step_id": "step-1",
+          "message": "Running read_memory"
+        },
+        {
+          "id": "ev-3b073a6f",
+          "timestamp": "2026-12-12T08:00:08.120Z",
+          "type": "STEP_FINISHED",
+          "step_id": "step-1",
+          "message": "Retrieved 0 memory record(s) out of 1 total."
+        },
+        {
+          "id": "ev-97f80fc8",
+          "timestamp": "2026-12-12T08:00:08.121Z",
+          "type": "APPROVAL_GATE",
+          "step_id": "step-2",
+          "message": "No matching approval record found."
+        },
+        {
+          "id": "ev-16151d42",
+          "timestamp": "2026-12-12T08:00:14.597Z",
+          "type": "STEP_STARTED",
+          "step_id": "step-2",
+          "message": "Running send_email"
+        },
+        {
+          "id": "ev-3cd2cd8e",
+          "timestamp": "2026-12-12T08:00:14.598Z",
+          "type": "STEP_FINISHED",
+          "step_id": "step-2",
+          "message": "Approved outbound email draft for alex@example.com. Complete final send in Console with active Gmail OAuth token."
+        },
+        {
+          "id": "ev-7cd36e90",
+          "timestamp": "2026-12-12T08:00:14.598Z",
+          "type": "STEP_STARTED",
+          "step_id": "step-3",
+          "message": "Running save_memory"
+        },
+        {
+          "id": "ev-eba21f66",
+          "timestamp": "2026-12-12T08:00:14.599Z",
+          "type": "STEP_FINISHED",
+          "step_id": "step-3",
+          "message": "Saved memory \"Draft and send status email to alex@example.com\" (mem-ac38cfb1)."
+        },
+        {
+          "id": "ev-b2a53286",
+          "timestamp": "2026-12-12T08:00:14.599Z",
+          "type": "TASK_FINISHED",
+          "message": "Completed with one or more steps marked UNVERIFIED."
+        }
+      ],
+      "result_summary": "Completed with one or more steps marked UNVERIFIED."
+    }
+  ],
+  "approvals": [
+    {
+      "id": "apr-9ff71c3e",
+      "task_id": "task-1f2bbfee",
+      "step_id": "step-2",
+      "tool": "send_email",
+      "args": {
+        "to": "alex@example.com",
+        "subject": "El Dorado Autonomous Task Update",
+        "body": "Draft and send status email to alex@example.com"
+      },
+      "args_hash": "afea28c874ac4e8d",
+      "risk_level": "high_impact",
+      "summary": "Send email to alex@example.com (approval gated) (send_email)",
+      "status": "consumed",
+      "created_at": "2026-12-12T08:00:08.121Z",
+      "expires_at": 1797063008121,
+      "decided_at": "2026-12-12T08:00:14.597Z"
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem-687da1a0",
+      "category": "task_summary",
+      "title": "Summarize my morning schedule and save a quick note",
+      "content": "Completed planned execution for objective: Summarize my morning schedule and save a quick note",
+      "tags": [
+        "agent"
+      ],
+      "pinned": false,
+      "source": "agent",
+      "created_at": "2026-12-12T08:01:34.173Z",
+      "updated_at": "2026-12-12T08:01:34.173Z"
+    },
+    {
+      "id": "mem-6350cbde",
+      "category": "note",
+      "title": "Quarterly Audit",
+      "content": "Run regression test suite before release.",
+      "tags": [],
+      "pinned": false,
+      "source": "user",
+      "created_at": "2026-12-12T08:00:15.602Z",
+      "updated_at": "2026-12-12T08:00:15.602Z"
+    },
+    {
+      "id": "mem-ac38cfb1",
+      "category": "task_summary",
+      "title": "Draft and send status email to alex@example.com",
+      "content": "Completed planned execution for objective: Draft and send status email to alex@example.com",
+      "tags": [
+        "agent"
+      ],
+      "pinned": false,
+      "source": "agent",
+      "created_at": "2026-12-12T08:00:14.598Z",
+      "updated_at": "2026-12-12T08:00:14.598Z"
+    },
+    {
+      "id": "mem-default-voice",
+      "category": "preference",
+      "title": "Multilingual Voice Mode",
+      "content": "Supports English, Hindi (hi-IN), and Hinglish voice commands with explicit confirmation for high-impact tools.",
+      "tags": [
+        "voice",
+        "multilingual"
+      ],
+      "pinned": true,
+      "source": "user",
+      "created_at": "2026-12-12T07:59:20.133Z",
+      "updated_at": "2026-12-12T07:59:20.133Z"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf-morning-check",
+      "name": "Workspace Readiness Check",
+      "description": "Inspect connected devices and compile a live briefing without modifying external state.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Inspect connected devices and capabilities",
+          "tool": "list_devices",
+          "args": {},
+          "dependsOn": []
+        },
+        {
+          "id": "step-2",
+          "title": "Build current daily briefing",
+          "tool": "generate_briefing",
+          "args": {
+            "focus": "Workspace readiness"
+          },
+          "dependsOn": [
+            "step-1"
+          ]
+        }
+      ],
+      "schedule_interval_minutes": 0,
+      "enabled": false,
+      "created_at": "2026-12-12T07:59:20.133Z"
+    }
+  ],
+  "smart_home": {
+    "provider": "unconfigured",
+    "base_url": "",
+    "entities": []
+  },
+  "skills": [
+    {
+      "manifest": {
+        "id": "morning-focus",
+        "name": "Morning Focus Digest",
+        "version": "1.0.0",
+        "author": "El Dorado Workspace",
+        "description": "Summarize daily priorities and workspace highlights",
+        "permissions": [
+          "memory:read",
+          "commands:suggest"
+        ],
+        "triggerPhrases": [
+          "morning focus",
+          "daily digest"
+        ],
+        "actionTemplate": {
+          "kind": "prompt_template",
+          "template": "Summarize pinned memories and generate a morning briefing"
+        }
+      },
+      "builtin": false,
+      "enabled": true,
+      "installed_at": "2026-12-12T08:00:16.202Z"
+    },
+    {
+      "builtin": true,
+      "enabled": true,
+      "installed_at": "2026-12-12T07:59:20.133Z",
+      "manifest": {
+        "id": "eldorado.focus.wiki",
+        "name": "Quick Knowledge Lookup",
+        "version": "1.0.0",
+        "author": "El Dorado Core",
+        "description": "Open curated Wikipedia summaries directly from voice or agent queries.",
+        "permissions": [
+          "browser:open_url",
+          "commands:suggest"
+        ],
+        "triggerPhrases": [
+          "open wikipedia summary",
+          "research topic"
+        ],
+        "actionTemplate": {
+          "kind": "web_search",
+          "template": "wikipedia summary {{topic}}"
+        }
+      }
+    },
+    {
+      "builtin": true,
+      "enabled": true,
+      "installed_at": "2026-12-12T07:59:20.133Z",
+      "manifest": {
+        "id": "eldorado.morning.briefing",
+        "name": "Morning Overview Helper",
+        "version": "1.0.0",
+        "author": "El Dorado Core",
+        "description": "Summarize active tasks, workflows, and device connectivity cleanly.",
+        "permissions": [
+          "memory:read",
+          "briefing:read",
+          "notifications:create"
+        ],
+        "triggerPhrases": [
+          "give me my morning briefing",
+          "daily summary"
+        ],
+        "actionTemplate": {
+          "kind": "prompt_template",
+          "template": "Summarize my pending approvals, tasks, and workflows."
+        }
+      }
+    }
+  ],
+  "device_executions": [],
+  "notifications": [
+    {
+      "kind": "task",
+      "title": "Agent Task Completed",
+      "body": "Summarize my morning schedule and save a quick note",
+      "id": "notif-bb5963eb",
+      "read": false,
+      "created_at": "2026-12-12T08:01:34.174Z"
+    },
+    {
+      "kind": "task",
+      "title": "Agent Task Finished (Unverified)",
+      "body": "Draft and send status email to alex@example.com",
+      "id": "notif-4bb45991",
+      "read": false,
+      "created_at": "2026-12-12T08:00:14.599Z"
+    },
+    {
+      "kind": "approval",
+      "title": "Agent Approval Needed",
+      "body": "Draft and send status email to alex@example.com: \"Send email to alex@example.com (approval gated)\" requires explicit permission.",
+      "id": "notif-a909a12f",
+      "read": false,
+      "created_at": "2026-12-12T08:00:08.121Z"
+    }
+  ],
+  "usage_metrics": {
+    "gemini_requests": 0,
+    "gemini_failures": 0,
+    "total_tokens_estimated": 0
   }
 }

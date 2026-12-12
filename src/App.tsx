@@ -1,5 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { ActionName, CustomAlias, DopeAction, DopePlatform } from './shared/actions';
+import { isQuietHoursActive, type DailyBriefingSnapshot } from './shared/ecosystem';
+import type { EcosystemSearchResult } from './shared/ecosystemSearch';
+import type {
+  AgentTaskItem,
+  ApprovalItem,
+  ConversationThreadItem,
+  DeviceExecutionItem,
+  MemoryItem,
+  NotificationItem,
+  SkillItem,
+  SmartHomeStatusSnapshot,
+  WorkflowItem,
+} from './shared/workspaceTypes';
 import {
   continueWithAntigravityProfile,
   formatGoogleAuthError,
@@ -15,8 +28,10 @@ import { GoogleSignInModal } from './components/GoogleSignInModal';
 import { AntigravityLoginScreen } from './components/AntigravityLoginScreen';
 import { InteractiveClickFlow } from './components/InteractiveClickFlow';
 import { VoiceConsole, type GmailMessageItem, type HistoryRecord } from './components/VoiceConsole';
+import { AgentWorkspace } from './components/AgentWorkspace';
+import { MemoryKnowledgePanel } from './components/MemoryKnowledgePanel';
+import { EcosystemHub } from './components/EcosystemHub';
 import { CommandLibrary } from './components/CommandLibrary';
-import type { EcosystemSearchResult } from './shared/ecosystemSearch';
 import {
   DeviceManager,
   type DeviceRecord,
@@ -28,13 +43,23 @@ import { SettingsPanel, type AssistantSettingsState } from './components/Setting
 import {
   isJsonResponse,
   loadLocalState,
+  localBuildBriefing,
   localClearHistory,
   localCompletePairing,
   localConfirmDecision,
+  localCreateAgentTask,
   localCreateAlias,
+  localCreateThread,
+  localCreateWorkflow,
+  localDecideApproval,
   localDeleteAlias,
+  localDeleteMemory,
+  localDeleteSkill,
+  localDeleteWorkflow,
   localInitPairing,
+  localInstallSkill,
   localRevokeDevice,
+  localSaveMemory,
   localToggleApproval,
   localUpdateSettings,
   runLocalCommandFallback,
@@ -50,6 +75,12 @@ const DEFAULT_SETTINGS: AssistantSettingsState = {
   voice_feedback_enabled: true,
   store_history: true,
   remote_execution_requires_approval: true,
+  tts_engine: 'auto',
+  speaking_rate: 1.03,
+  speech_pitch: 1.0,
+  quiet_hours_start: 22,
+  quiet_hours_end: 7,
+  morning_briefing_enabled: true,
 };
 
 export default function App() {
@@ -70,6 +101,25 @@ export default function App() {
   const [aliases, setAliases] = useState<CustomAlias[]>([]);
   const [devices, setDevices] = useState<DeviceRecord[]>([]);
   const [pendingPairings, setPendingPairings] = useState<PendingPairingRecord[]>([]);
+
+  const [threads, setThreads] = useState<ConversationThreadItem[]>([]);
+  const [activeThreadId, setActiveThreadId] = useState<string>('conv-default');
+  const [tasks, setTasks] = useState<AgentTaskItem[]>([]);
+  const [approvals, setApprovals] = useState<ApprovalItem[]>([]);
+  const [memories, setMemories] = useState<MemoryItem[]>([]);
+  const [workflows, setWorkflows] = useState<WorkflowItem[]>([]);
+  const [skills, setSkills] = useState<SkillItem[]>([]);
+  const [executions, setExecutions] = useState<DeviceExecutionItem[]>([]);
+  const [allowedDesktopDirs, setAllowedDesktopDirs] = useState<string[]>([]);
+  const [smartHome, setSmartHome] = useState<SmartHomeStatusSnapshot>({
+    provider: 'unconfigured',
+    base_url: '',
+    entities: [],
+  });
+  const [briefing, setBriefing] = useState<DailyBriefingSnapshot | null>(null);
+  const [quietHoursActive, setQuietHoursActive] = useState<boolean>(false);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+
   const [healthInfo, setHealthInfo] = useState<{
     gemini_configured: boolean;
     connected_devices: number;
@@ -97,6 +147,32 @@ export default function App() {
     document.documentElement.classList.toggle('dark', isGate ? true : settings.theme === 'dark');
   }, [settings.theme, account, bypassGate]);
 
+  const applyLocalFallbackSnapshot = useCallback(() => {
+    const local = loadLocalState();
+    setHistory(local.history);
+    setAliases(local.aliases);
+    setDevices(local.devices);
+    setPendingPairings(local.pending_pairings);
+    setSettings(local.settings);
+    setThreads(local.conversations);
+    setTasks(local.agent_tasks);
+    setApprovals(local.approvals);
+    setMemories(local.memories);
+    setWorkflows(local.workflows);
+    setSkills(local.skills);
+    setExecutions(local.device_executions);
+    setSmartHome(local.smart_home);
+    const brief = localBuildBriefing();
+    setBriefing(brief.briefing);
+    setQuietHoursActive(brief.quiet_hours_active);
+    setNotifications(brief.notifications);
+    setHealthInfo({
+      gemini_configured: false,
+      connected_devices: local.devices.filter((d) => d.status === 'connected').length,
+      catalog_count: 25,
+    });
+  }, []);
+
   const loadWorkspaceData = useCallback(async () => {
     try {
       const [hRes, aRes, dRes, sRes, healthRes] = await Promise.all([
@@ -104,7 +180,7 @@ export default function App() {
         fetch('/api/dope/aliases').catch(() => null),
         fetch('/api/dope/devices').catch(() => null),
         fetch('/api/dope/settings').catch(() => null),
-        fetch('/api/dope/health').catch(() => null),
+        fetch('/api/v1/health').catch(() => null),
       ]);
 
       if (hRes && isJsonResponse(hRes) && aRes && isJsonResponse(aRes) && sRes && isJsonResponse(sRes)) {
@@ -113,7 +189,7 @@ export default function App() {
         const s = (await sRes.json()) as { settings: AssistantSettingsState };
         setHistory(h.history);
         setAliases(a.aliases);
-        setSettings(s.settings);
+        setSettings((prev) => ({ ...DEFAULT_SETTINGS, ...prev, ...s.settings }));
         if (dRes && isJsonResponse(dRes)) {
           const d = (await dRes.json()) as {
             devices: DeviceRecord[];
@@ -125,34 +201,103 @@ export default function App() {
         if (healthRes && isJsonResponse(healthRes)) {
           setHealthInfo(await healthRes.json());
           setApiOnline(true);
-          return;
+        } else {
+          setApiOnline(false);
         }
-        setApiOnline(false);
+
+        // Hydrate exact /api/v1/* endpoints in parallel
+        const [
+          convRes,
+          taskRes,
+          memRes,
+          wfRes,
+          skRes,
+          capRes,
+          shRes,
+          briefRes,
+        ] = await Promise.all([
+          fetch('/api/v1/conversations').catch(() => null),
+          fetch('/api/v1/agent/tasks').catch(() => null),
+          fetch('/api/v1/agent/memory').catch(() => null),
+          fetch('/api/v1/agent/workflows').catch(() => null),
+          fetch('/api/v1/skills').catch(() => null),
+          fetch('/api/v1/devices/capabilities').catch(() => null),
+          fetch('/api/v1/smarthome/status').catch(() => null),
+          fetch('/api/v1/briefing').catch(() => null),
+        ]);
+
+        if (convRes && isJsonResponse(convRes)) {
+          const j = (await convRes.json()) as { conversations?: ConversationThreadItem[] };
+          if (j.conversations) setThreads(j.conversations);
+        }
+        if (taskRes && isJsonResponse(taskRes)) {
+          const j = (await taskRes.json()) as {
+            tasks?: AgentTaskItem[];
+            approvals?: ApprovalItem[];
+          };
+          if (j.tasks) setTasks(j.tasks);
+          if (j.approvals) setApprovals(j.approvals);
+        }
+        if (memRes && isJsonResponse(memRes)) {
+          const j = (await memRes.json()) as { memories?: MemoryItem[] };
+          if (j.memories) setMemories(j.memories);
+        }
+        if (wfRes && isJsonResponse(wfRes)) {
+          const j = (await wfRes.json()) as { workflows?: WorkflowItem[] };
+          if (j.workflows) setWorkflows(j.workflows);
+        }
+        if (skRes && isJsonResponse(skRes)) {
+          const j = (await skRes.json()) as { skills?: SkillItem[] };
+          if (j.skills) setSkills(j.skills);
+        }
+        if (capRes && isJsonResponse(capRes)) {
+          const j = (await capRes.json()) as {
+            approved_desktop_dirs?: string[];
+            executions?: DeviceExecutionItem[];
+          };
+          if (j.approved_desktop_dirs) setAllowedDesktopDirs(j.approved_desktop_dirs);
+          if (j.executions) setExecutions(j.executions);
+        }
+        if (shRes && isJsonResponse(shRes)) {
+          const j = (await shRes.json()) as SmartHomeStatusSnapshot;
+          if (j.provider) {
+            setSmartHome({
+              provider: j.provider,
+              base_url: j.base_url || '',
+              last_sync_at: j.last_sync_at,
+              last_error: j.last_error,
+              entities: Array.isArray(j.entities) ? j.entities : [],
+            });
+          }
+        }
+        if (briefRes && isJsonResponse(briefRes)) {
+          const j = (await briefRes.json()) as {
+            briefing?: DailyBriefingSnapshot;
+            preferences?: {
+              quiet_hours_start?: number;
+              quiet_hours_end?: number;
+            };
+            notifications?: NotificationItem[];
+          };
+          if (j.briefing) setBriefing(j.briefing);
+          const quiet = isQuietHoursActive(
+            new Date().getHours(),
+            j.preferences?.quiet_hours_start ?? 22,
+            j.preferences?.quiet_hours_end ?? 7
+          );
+          setQuietHoursActive(quiet);
+          if (j.notifications) setNotifications(j.notifications);
+        }
         return;
       }
 
       setApiOnline(Boolean(healthRes && isJsonResponse(healthRes)));
-      const local = loadLocalState();
-      setHistory(local.history);
-      setAliases(local.aliases);
-      setDevices(local.devices);
-      setPendingPairings(local.pending_pairings);
-      setSettings(local.settings);
-      setHealthInfo({
-        gemini_configured: false,
-        connected_devices: local.devices.filter((d) => d.status === 'connected').length,
-        catalog_count: 25,
-      });
+      applyLocalFallbackSnapshot();
     } catch {
       setApiOnline(false);
-      const local = loadLocalState();
-      setHistory(local.history);
-      setAliases(local.aliases);
-      setDevices(local.devices);
-      setPendingPairings(local.pending_pairings);
-      setSettings(local.settings);
+      applyLocalFallbackSnapshot();
     }
-  }, []);
+  }, [applyLocalFallbackSnapshot]);
 
   const checkApiHealth = useCallback(async () => {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -160,7 +305,7 @@ export default function App() {
       return;
     }
     try {
-      const res = await fetch('/api/dope/health', {
+      const res = await fetch('/api/v1/health', {
         cache: 'no-store',
         signal: AbortSignal.timeout(2500),
       });
@@ -284,7 +429,7 @@ export default function App() {
       });
       if (isJsonResponse(res)) {
         const data = (await res.json()) as { settings: AssistantSettingsState };
-        setSettings(data.settings);
+        setSettings((prev) => ({ ...DEFAULT_SETTINGS, ...prev, ...data.settings }));
       }
     } catch {
       // Local state already updated cleanly for static Vercel deployments
@@ -299,39 +444,32 @@ export default function App() {
       linux_display_server?: 'x11' | 'wayland';
     }
   ) => {
-    const conversationHistory = history
-      .slice(0, 4)
-      .reverse()
-      .flatMap((h) => [
-        { role: 'user' as const, text: h.raw_input },
-        { role: 'assistant' as const, text: h.spoken_response },
-      ]);
-
     let data: Awaited<ReturnType<typeof runLocalCommandFallback>> | null = null;
     try {
-      const res = await fetch('/api/dope/command', {
+      const res = await fetch('/api/v1/assistant/turn', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(3000),
+        signal: AbortSignal.timeout(4500),
         body: JSON.stringify({
           text,
           language: settings.language,
+          conversationId: activeThreadId,
           context,
-          conversationHistory,
         }),
       });
       if (isJsonResponse(res)) {
-        data = await res.json();
+        data = (await res.json()) as Awaited<ReturnType<typeof runLocalCommandFallback>>;
         setApiOnline(true);
       }
     } catch {
-      // Fall back smoothly when no Express backend is present or request times out
+      // Fallback handled below
     }
 
     if (!data) {
       data = await runLocalCommandFallback({
         text,
         language: settings.language,
+        conversationId: activeThreadId,
         context,
       });
     }
@@ -348,6 +486,44 @@ export default function App() {
     }
 
     return data;
+  };
+
+  const handleSubmitMultimodal = async (payload: {
+    prompt: string;
+    mimeType: string;
+    fileName: string;
+    base64Data: string;
+  }) => {
+    try {
+      const res = await fetch('/api/v1/assistant/multimodal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: payload.prompt,
+          mimeType: payload.mimeType,
+          dataBase64: payload.base64Data,
+          language: settings.language,
+        }),
+      });
+      if (isJsonResponse(res)) {
+        const json = (await res.json()) as { spoken_response: string; action: DopeAction };
+        await loadWorkspaceData();
+        return {
+          spoken_response: json.spoken_response,
+          action: json.action,
+        };
+      }
+    } catch {
+      // Static fallback message below
+    }
+    return {
+      spoken_response: `Attached "${payload.fileName}" (${payload.mimeType}). Connect a server backend with GEMINI_API_KEY for multimodal vision/document extraction.`,
+      action: {
+        action: 'answer_question' as const,
+        platform: 'web' as const,
+        requires_confirmation: false,
+      },
+    };
   };
 
   const handleConfirmDecision = async (decision: 'confirm' | 'cancel') => {
@@ -424,6 +600,19 @@ export default function App() {
         theme={settings.theme}
         devices={devices}
         aliases={aliases}
+        workflows={workflows.map((w) => ({ id: w.id, name: w.name, description: w.description }))}
+        memories={memories.map((m) => ({
+          id: m.id,
+          title: m.title,
+          category: m.category,
+          content: m.content,
+        }))}
+        skills={skills.map((s) => ({
+          id: s.manifest.id,
+          name: s.manifest.name,
+          description: s.manifest.description,
+          enabled: s.enabled,
+        }))}
         onNavigateSearchResult={(res: EcosystemSearchResult) => {
           if (res.tab === 'commands') {
             setCommandSearchPrefill(res.filterText ?? res.title);
@@ -473,6 +662,8 @@ export default function App() {
               userName={account?.displayName ?? 'Explorer'}
               language={settings.language}
               onChangeLanguage={(lang) => void handleUpdateSettings({ language: lang })}
+              settings={settings}
+              onUpdateSettings={handleUpdateSettings}
               voiceFeedbackEnabled={settings.voice_feedback_enabled}
               onToggleVoiceFeedback={() =>
                 void handleUpdateSettings({
@@ -480,6 +671,29 @@ export default function App() {
                 })
               }
               history={history}
+              threads={threads}
+              activeThreadId={activeThreadId}
+              onSelectThread={setActiveThreadId}
+              onCreateThread={async (title) => {
+                try {
+                  const res = await fetch('/api/v1/conversations', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title }),
+                  });
+                  if (isJsonResponse(res)) {
+                    const j = (await res.json()) as { conversation?: ConversationThreadItem };
+                    if (j.conversation) setActiveThreadId(j.conversation.id);
+                    await loadWorkspaceData();
+                    return;
+                  }
+                } catch {
+                  // Fallback below
+                }
+                const created = localCreateThread(title);
+                setActiveThreadId(created.id);
+                await loadWorkspaceData();
+              }}
               hasGmailToken={Boolean(gmailToken)}
               gmailMessages={gmailMessages}
               gmailLoading={gmailLoading}
@@ -490,8 +704,238 @@ export default function App() {
                 setSignInModalOpen(true);
               }}
               onSubmitCommand={handleSubmitCommand}
+              onSubmitMultimodal={handleSubmitMultimodal}
               onOpenExtensionStudio={() => setActiveTab('platforms')}
               onOpenInstallModal={() => setInstallModalOpen(true)}
+            />
+          )}
+
+          {activeTab === 'agent' && (
+            <AgentWorkspace
+              tasks={tasks}
+              approvals={approvals}
+              workflows={workflows}
+              onRunGoal={async (objective) => {
+                try {
+                  const res = await fetch('/api/v1/agent/tasks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ objective }),
+                  });
+                  if (isJsonResponse(res)) {
+                    await loadWorkspaceData();
+                    return;
+                  }
+                } catch {
+                  // Fallback below
+                }
+                localCreateAgentTask(objective);
+                await loadWorkspaceData();
+              }}
+              onDecideApproval={async (approvalId, decision) => {
+                try {
+                  const res = await fetch(
+                    `/api/v1/agent/approvals/${encodeURIComponent(approvalId)}/decide`,
+                    {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ decision }),
+                    }
+                  );
+                  if (isJsonResponse(res)) {
+                    await loadWorkspaceData();
+                    return;
+                  }
+                } catch {
+                  // Fallback below
+                }
+                localDecideApproval(approvalId, decision);
+                await loadWorkspaceData();
+              }}
+              onControlTask={async (taskId, action) => {
+                await fetch(
+                  `/api/v1/agent/tasks/${encodeURIComponent(taskId)}/${action}`,
+                  { method: 'POST' }
+                ).catch(() => {});
+                await loadWorkspaceData();
+              }}
+              onCreateWorkflow={async (name, objective, intervalMinutes) => {
+                try {
+                  const res = await fetch('/api/v1/agent/workflows', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      name,
+                      objective,
+                      schedule_interval_minutes: intervalMinutes,
+                    }),
+                  });
+                  if (isJsonResponse(res)) {
+                    await loadWorkspaceData();
+                    return;
+                  }
+                } catch {
+                  // Fallback below
+                }
+                localCreateWorkflow({
+                  name,
+                  objective,
+                  schedule_interval_minutes: intervalMinutes,
+                });
+                await loadWorkspaceData();
+              }}
+              onRunWorkflow={async (wfId) => {
+                const wf = workflows.find((w) => w.id === wfId);
+                try {
+                  const res = await fetch(
+                    `/api/v1/agent/workflows/${encodeURIComponent(wfId)}/run`,
+                    { method: 'POST' }
+                  );
+                  if (isJsonResponse(res)) {
+                    await loadWorkspaceData();
+                    return;
+                  }
+                } catch {
+                  // Fallback below
+                }
+                if (wf) localCreateAgentTask(wf.description);
+                await loadWorkspaceData();
+              }}
+              onDeleteWorkflow={async (wfId) => {
+                localDeleteWorkflow(wfId);
+                await fetch(`/api/v1/agent/workflows/${encodeURIComponent(wfId)}`, {
+                  method: 'DELETE',
+                }).catch(() => {});
+                await loadWorkspaceData();
+              }}
+            />
+          )}
+
+          {activeTab === 'memory' && (
+            <MemoryKnowledgePanel
+              memories={memories}
+              onCreateMemory={async (input) => {
+                try {
+                  const res = await fetch('/api/v1/agent/memory', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(input),
+                  });
+                  if (isJsonResponse(res)) {
+                    await loadWorkspaceData();
+                    return;
+                  }
+                } catch {
+                  // Fallback below
+                }
+                localSaveMemory(input);
+                await loadWorkspaceData();
+              }}
+              onTogglePin={async (id, pinned) => {
+                await fetch(`/api/v1/agent/memory/${encodeURIComponent(id)}`, {
+                  method: 'PATCH',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ pinned }),
+                }).catch(() => {});
+                await loadWorkspaceData();
+              }}
+              onDeleteMemory={async (id) => {
+                localDeleteMemory(id);
+                await fetch(`/api/v1/agent/memory/${encodeURIComponent(id)}`, {
+                  method: 'DELETE',
+                }).catch(() => {});
+                await loadWorkspaceData();
+              }}
+            />
+          )}
+
+          {activeTab === 'ecosystem' && (
+            <EcosystemHub
+              briefing={briefing}
+              quietHoursActive={quietHoursActive}
+              notifications={notifications}
+              smartHome={smartHome}
+              skills={skills}
+              onRefreshBriefing={loadWorkspaceData}
+              onMarkNotificationRead={async (id) => {
+                await fetch(`/api/v1/notifications/${encodeURIComponent(id)}/read`, {
+                  method: 'POST',
+                }).catch(() => {});
+                await loadWorkspaceData();
+              }}
+              onSyncSmartHome={async () => {
+                await fetch('/api/v1/smarthome/sync', { method: 'POST' }).catch(() => {});
+                await loadWorkspaceData();
+              }}
+              onControlSmartHome={async (entityId, service, confirmSensitive) => {
+                await fetch('/api/v1/smarthome/control', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    entity_id: entityId,
+                    service,
+                    confirmed: confirmSensitive ? true : false,
+                  }),
+                }).catch(() => {});
+                await loadWorkspaceData();
+              }}
+              onInstallSkill={async (manifestJson) => {
+                const parsed = JSON.parse(manifestJson);
+                let handledOnServer = false;
+                try {
+                  const res = await fetch('/api/v1/skills', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(parsed),
+                  });
+                  if (isJsonResponse(res)) {
+                    await loadWorkspaceData();
+                    return;
+                  }
+                  if (res.status >= 400 && res.status < 500) {
+                    handledOnServer = true;
+                    const err = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+                    throw new Error(err?.error?.message || 'Skill manifest rejected.');
+                  }
+                } catch (e) {
+                  if (handledOnServer) throw e;
+                }
+                localInstallSkill(parsed);
+                await loadWorkspaceData();
+              }}
+              onToggleSkill={async (id, enabled) => {
+                await fetch(`/api/v1/skills/${encodeURIComponent(id)}`, {
+                  method: 'PATCH',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ enabled }),
+                }).catch(() => {});
+                await loadWorkspaceData();
+              }}
+              onDeleteSkill={async (id) => {
+                localDeleteSkill(id);
+                await fetch(`/api/v1/skills/${encodeURIComponent(id)}`, {
+                  method: 'DELETE',
+                }).catch(() => {});
+                await loadWorkspaceData();
+              }}
+              onRunSkillGoal={async (objective) => {
+                setActiveTab('agent');
+                try {
+                  const res = await fetch('/api/v1/agent/tasks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ objective }),
+                  });
+                  if (isJsonResponse(res)) {
+                    await loadWorkspaceData();
+                    return;
+                  }
+                } catch {
+                  // Fallback below
+                }
+                localCreateAgentTask(objective);
+                await loadWorkspaceData();
+              }}
             />
           )}
 
@@ -536,6 +980,8 @@ export default function App() {
             <DeviceManager
               devices={devices}
               pendingPairings={pendingPairings}
+              executions={executions}
+              allowedDesktopDirs={allowedDesktopDirs}
               onInitPairing={async (device_name, platform) => {
                 try {
                   const res = await fetch('/api/dope/devices/pair/init', {

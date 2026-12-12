@@ -1,0 +1,2616 @@
+# ELDORADO AI — EXTREME MASTER DEVELOPMENT PROMPT
+# PART 4 OF 5
+# AUTONOMOUS AI AGENT, INTELLIGENT PLANNING, MULTI-STEP EXECUTION, LONG-TERM MEMORY, WORKFLOW AUTOMATION AND SELF-RECOVERING TASK ORCHESTRATION
+
+PROJECT NAME: ELDORADO AI
+
+DEVELOPMENT PHASE: PART 4 — LEVEL 4
+
+PREVIOUS DEVELOPMENT PHASES:
+
+PART 1:
+CORE ARCHITECTURE, GEMINI INTEGRATION AND CHROME EXTENSION FOUNDATION.
+
+PART 2:
+ADVANCED VOICE INTELLIGENCE, SPEECH RECOGNITION, CONVERSATION AND VOICE OUTPUT.
+
+PART 3:
+UNIVERSAL DEVICE CONTROL, NATIVE COMPANIONS, DEVICE MANAGEMENT AND CROSS-PLATFORM INTEGRATION.
+
+CURRENT TECHNOLOGY:
+
+FRONTEND:
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Chrome Extension Manifest V3
+
+BACKEND:
+- Node.js
+- JavaScript ES Modules
+- Existing secure REST API
+- Existing database architecture
+
+AI:
+- Google Gemini API
+- Official Google Gen AI JavaScript SDK
+- Gemini Function Calling
+- Gemini Interactions API where appropriate
+
+VOICE:
+- Existing ELDORADO Voice Intelligence Engine
+
+DEVICE:
+- Existing Universal Device Manager
+- Existing platform capability registry
+- Existing device authentication
+- Existing native companions
+
+PRIMARY MISSION:
+
+Transform ELDORADO into a sophisticated autonomous AI agent capable of understanding user objectives, building execution plans, selecting authorized tools, executing multi-step workflows, tracking progress, recovering from failures and verifying actual results.
+
+ELDORADO must move beyond simple question answering and individual command execution.
+
+It should be able to understand a high-level objective and coordinate multiple supported operations to complete it.
+
+IMPORTANT:
+
+I HAVE ALREADY BUILT ELDORADO.
+
+THIS IS AN UPGRADE OF THE SAME EXISTING PROJECT.
+
+Do not create an unrelated AI agent.
+
+Do not replace existing architecture unnecessarily.
+
+Do not create another independent Gemini chatbot.
+
+Do not remove working voice functionality.
+
+Do not replace the device manager.
+
+Do not bypass existing security controls.
+
+Do not use fake autonomous demonstrations.
+
+Do not simulate task completion.
+
+Build an actual, permission-aware AI agent.
+
+================================================================
+SECTION 0 — STRICT DEVELOPMENT SCOPE
+================================================================
+
+This prompt authorizes PART 4 ONLY.
+
+Continue from the actual code implemented in Parts 1, 2 and 3.
+
+Before any modification:
+
+1. Inspect the existing repository.
+2. Inspect the Gemini integration.
+3. Inspect the voice architecture.
+4. Inspect the device architecture.
+5. Inspect the tool registry.
+6. Inspect the authentication system.
+7. Inspect the database.
+8. Inspect the permission engine.
+9. Inspect all existing APIs.
+10. Inspect existing tests.
+
+Preserve all existing functionality.
+
+Reuse existing modules.
+
+Avoid duplicated architecture.
+
+Do not start Part 5.
+
+Do not build an unlimited AI system with unrestricted access to the computer.
+
+Do not let the AI model grant itself permissions.
+
+Do not execute arbitrary generated code.
+
+Do not perform irreversible operations without appropriate user approval.
+
+Do not claim successful execution without verification.
+
+Every feature must be implemented in the actual project.
+
+================================================================
+SECTION 1 — EXISTING AGENT ARCHITECTURE AUDIT
+================================================================
+
+Inspect all existing components from previous development phases.
+
+Evaluate:
+
+A. GEMINI INTELLIGENCE
+
+- Existing Gemini client
+- Function calling
+- Conversation state
+- Response parsing
+- Structured output
+- Streaming
+- Model configuration
+- Request cancellation
+- Error handling
+
+B. VOICE ENGINE
+
+- Voice input
+- Voice transcription
+- Conversation continuity
+- Interruptions
+- Voice command processing
+- Session state
+
+C. UNIVERSAL DEVICE SYSTEM
+
+- Connected device registry
+- Device capabilities
+- Device authentication
+- Native messaging
+- Command routing
+- Execution results
+- Device disconnection handling
+
+D. SECURITY ENGINE
+
+- User authentication
+- Permission enforcement
+- Tool authorization
+- Sensitive action approval
+- Audit logs
+- Input validation
+
+E. STORAGE
+
+- Existing database
+- Conversation persistence
+- Settings storage
+- Device storage
+- Existing migrations
+
+Create:
+
+docs/PART_4_EXISTING_AGENT_AUDIT.md
+
+Identify architectural improvements.
+
+Do not create another tool registry, conversation engine or authentication system if these already exist and work correctly.
+
+================================================================
+SECTION 2 — AUTONOMOUS AGENT CORE
+================================================================
+
+Build a centralized autonomous agent orchestration architecture.
+
+Suggested modules:
+
+agent/
+    agent-controller.js
+    agent-runtime.js
+    agent-config.js
+    agent-planner.js
+    intent-interpreter.js
+    context-resolver.js
+    task-decomposer.js
+    plan-validator.js
+    execution-engine.js
+    workflow-orchestrator.js
+    task-queue.js
+    task-state-manager.js
+    dependency-manager.js
+    tool-selector.js
+    tool-registry.js
+    permission-engine.js
+    approval-manager.js
+    result-verifier.js
+    retry-manager.js
+    cancellation-manager.js
+    recovery-manager.js
+    memory-manager.js
+    observation-manager.js
+    progress-manager.js
+    agent-events.js
+    agent-errors.js
+
+Adapt this structure to the actual existing project.
+
+Do not create enormous monolithic files.
+
+Every module must have clear responsibilities.
+
+CORE AGENT RESPONSIBILITIES:
+
+1. Understand objectives.
+2. Identify required information.
+3. Build structured plans.
+4. Select appropriate tools.
+5. Resolve task dependencies.
+6. Verify required permissions.
+7. Request approval.
+8. Execute authorized operations.
+9. Observe execution results.
+10. Recover from eligible failures.
+11. Update task status.
+12. Verify outcomes.
+13. Communicate completion.
+
+Do not confuse the AI model's proposed plan with the application's authorized execution plan.
+
+================================================================
+SECTION 3 — GEMINI AUTONOMOUS INTELLIGENCE
+================================================================
+
+Use Gemini as the central intelligence provider.
+
+Use the official Google Gen AI SDK.
+
+Evaluate the current Interactions API as the primary interface for new agent orchestration.
+
+Preserve a compatible adapter for existing supported Gemini integrations when required.
+
+Do not hardcode model identifiers across the application.
+
+Create:
+
+GeminiAgentProvider
+GeminiFunctionCallingProvider
+GeminiStructuredOutputProvider
+GeminiInteractionManager
+
+A. FUNCTION CALLING
+
+Use function calling to let Gemini propose appropriate tools.
+
+Examples:
+
+browser.search_web
+browser.open_tab
+browser.get_page_content
+documents.create_document
+documents.export_pdf
+files.search_approved
+files.get_metadata
+files.save_approved
+devices.list_connected
+devices.get_capabilities
+devices.send_command
+applications.launch
+calendar.get_events
+memory.search
+memory.save_preference
+
+These are proposed tool names.
+
+Only register tools that actually exist in the application.
+
+B. TOOL EXECUTION
+
+The model must never directly execute tool operations.
+
+Required pipeline:
+
+GEMINI REQUEST
+    ↓
+MODEL UNDERSTANDS REQUEST
+    ↓
+MODEL PROPOSES FUNCTION CALL
+    ↓
+APPLICATION RECEIVES STRUCTURED CALL
+    ↓
+SCHEMA VALIDATION
+    ↓
+TOOL REGISTRY LOOKUP
+    ↓
+PERMISSION CHECK
+    ↓
+RISK CLASSIFICATION
+    ↓
+USER APPROVAL IF REQUIRED
+    ↓
+APPLICATION EXECUTES TOOL
+    ↓
+TOOL RESULT VALIDATION
+    ↓
+FUNCTION RESULT RETURNED TO GEMINI
+    ↓
+FINAL RESPONSE
+
+This must be the actual architecture.
+
+C. INTERACTIONS API
+
+Use supported capabilities such as:
+
+- Stateful conversation
+- Previous interaction references
+- Function calling
+- Structured output
+- Supported streaming
+- Background execution for appropriate long-running model interactions
+
+Do not assume Gemini background execution automatically handles all local device operations or durable application jobs.
+
+The ELDORADO application must maintain its own task execution state.
+
+D. CONVERSATION STORAGE
+
+Make an explicit decision about server-side conversation retention.
+
+If using stored Gemini interactions, configure retention and privacy behavior intentionally.
+
+Do not assume that Gemini-hosted interaction history is the sole durable record of ELDORADO tasks.
+
+Maintain application-owned task and user data according to the existing database and retention policy.
+
+Support stateless requests where required by the privacy design.
+
+E. STRUCTURED OUTPUT
+
+Use supported response schemas for machine-readable plans and results.
+
+Validate generated JSON independently.
+
+Do not assume a model-generated response is safe simply because it matches a schema.
+
+================================================================
+SECTION 4 — NATURAL LANGUAGE OBJECTIVE UNDERSTANDING
+================================================================
+
+The user should be able to describe an objective in ordinary language.
+
+Support:
+
+- English
+- Hindi
+- Hinglish
+- Supported additional languages
+
+Examples:
+
+"Make a professional presentation about artificial intelligence."
+
+"Mere laptop par research karke report bana do."
+
+"Find all important files in my approved project folder."
+
+"Compare these three articles."
+
+"Create a document using the previous research."
+
+"Prepare my work environment."
+
+"Find the latest information about my selected topic."
+
+"Open the document I was working on."
+
+"Summarize the selected website and save the summary."
+
+ELDORADO must understand the requested result rather than simply matching exact command phrases.
+
+Implement:
+
+- Intent classification
+- Entity extraction
+- Objective identification
+- Reference resolution
+- Constraint extraction
+- Output-format understanding
+- Device identification
+- Ambiguity detection
+- Context resolution
+
+When important details are missing, ask only the necessary clarification.
+
+Do not invent a target device, folder, file or account.
+
+Do not interpret an ambiguous statement as authorization for sensitive activity.
+
+================================================================
+SECTION 5 — INTELLIGENT TASK PLANNING ENGINE
+================================================================
+
+Create a structured task planner.
+
+The planner must convert a high-level objective into smaller executable steps.
+
+Example user request:
+
+"Research artificial intelligence, compare five relevant sources, create a professional PDF report and save it on my laptop."
+
+Possible execution plan:
+
+TASK 1:
+Understand the research subject.
+
+TASK 2:
+Identify appropriate information sources.
+
+TASK 3:
+Search authorized sources.
+
+TASK 4:
+Collect relevant source information.
+
+TASK 5:
+Validate source relevance and reliability.
+
+TASK 6:
+Compare the findings.
+
+TASK 7:
+Organize the information.
+
+TASK 8:
+Generate report content.
+
+TASK 9:
+Create a formatted document.
+
+TASK 10:
+Export the document as PDF.
+
+TASK 11:
+Identify the selected connected laptop.
+
+TASK 12:
+Validate approved destination access.
+
+TASK 13:
+Save the PDF.
+
+TASK 14:
+Verify file existence and metadata.
+
+TASK 15:
+Present the completed result and sources.
+
+The plan must be dynamic.
+
+It must depend on the actual results of previous operations.
+
+Do not force every request into a fixed template.
+
+TASK PLAN SCHEMA:
+
+{
+  "planId": "unique-plan-id",
+  "taskId": "unique-task-id",
+  "objective": "User's requested objective",
+  "status": "proposed",
+  "createdAt": "ISO-8601",
+  "steps": [
+    {
+      "stepId": "step-001",
+      "description": "Search authorized sources",
+      "toolName": "browser.search_web",
+      "arguments": {},
+      "dependencies": [],
+      "riskLevel": "low",
+      "requiresApproval": false,
+      "status": "pending"
+    }
+  ]
+}
+
+This is a conceptual schema.
+
+Implement the exact schema in the project's validation framework.
+
+Every step must have a valid tool definition.
+
+Reject plans containing:
+
+- Unknown tools
+- Invalid arguments
+- Circular dependencies
+- Missing dependencies
+- Unsupported operations
+- Excessive step counts
+- Unauthorized device operations
+- Unsafe execution requests
+
+Validate the complete plan before execution.
+
+================================================================
+SECTION 6 — TASK DECOMPOSITION AND DEPENDENCY ENGINE
+================================================================
+
+Create a dependency graph for multi-step operations.
+
+Support:
+
+- Sequential tasks
+- Independent parallel tasks
+- Conditional tasks
+- Dependent tasks
+- Optional tasks
+- User approval steps
+- Device-dependent tasks
+
+Example:
+
+Research sources A, B and C may run independently.
+
+The comparison task must wait until all three research tasks have valid results.
+
+The document generation task must wait until the comparison is complete.
+
+The file transfer task must wait until the document has been created.
+
+Implement a directed acyclic graph for task dependencies.
+
+Reject circular task dependencies.
+
+Allow parallel execution only when the operations are genuinely independent and safe.
+
+Implement:
+
+- Dependency resolution
+- Task readiness evaluation
+- Execution ordering
+- Parallelism limits
+- Failure propagation
+- Conditional branching
+- Cancellation propagation
+
+Do not execute dependent steps early.
+
+================================================================
+SECTION 7 — DURABLE TASK EXECUTION ENGINE
+================================================================
+
+Build a persistent task orchestration engine.
+
+This is one of the most important modules.
+
+Tasks must not exist only inside temporary JavaScript memory.
+
+Create a durable task state machine.
+
+STATES:
+
+CREATED
+
+UNDERSTANDING
+
+PLANNING
+
+PLAN_VALIDATION
+
+AWAITING_USER_CLARIFICATION
+
+AWAITING_APPROVAL
+
+READY
+
+QUEUED
+
+RUNNING
+
+PAUSED
+
+WAITING_FOR_DEVICE
+
+WAITING_FOR_EXTERNAL_SERVICE
+
+VERIFYING
+
+COMPLETED
+
+PARTIALLY_COMPLETED
+
+FAILED
+
+CANCELLED
+
+EXPIRED
+
+Each task must have:
+
+- Task ID
+- User/account association
+- Conversation ID
+- Plan ID
+- Current state
+- Completed steps
+- Pending steps
+- Failed steps
+- Current execution owner
+- Required permissions
+- Approval history
+- Creation time
+- Update time
+- Completion time
+- Error details
+- Verification results
+
+Persist these records in the existing database architecture.
+
+Use database transactions or equivalent consistency guarantees for important state changes.
+
+Avoid losing completed task steps when a backend process restarts.
+
+Persist execution checkpoints.
+
+================================================================
+SECTION 8 — BACKGROUND JOB AND QUEUE SYSTEM
+================================================================
+
+Implement a reliable background job architecture for long-running workflows.
+
+First inspect the current deployment environment and existing job-processing infrastructure.
+
+Select the simplest durable solution that fits the existing architecture.
+
+Possible approaches include:
+
+- A database-backed job queue
+- BullMQ with an appropriate Redis or supported storage configuration
+- Another maintained durable job-processing system
+
+Do not introduce Redis or another infrastructure dependency without a genuine requirement.
+
+Do not assume that a serverless web request can remain alive indefinitely.
+
+Separate:
+
+HTTP REQUEST HANDLER
+
+TASK DISPATCHER
+
+BACKGROUND WORKER
+
+TASK DATABASE
+
+REAL-TIME PROGRESS SERVICE
+
+Implement:
+
+- Durable job registration
+- Job locking
+- Idempotency
+- Retry policies
+- Backoff
+- Task timeouts
+- Task cancellation
+- Dead-letter or terminal failure handling
+- Job recovery
+- Duplicate prevention
+- Worker health monitoring
+
+Retries must be bounded.
+
+Do not retry operations indefinitely.
+
+Never repeat an external side effect automatically without an idempotency or reconciliation strategy.
+
+For example, a failed communication request must not generate multiple duplicate messages simply because the backend retried a task.
+
+================================================================
+SECTION 9 — UNIFIED TOOL REGISTRY
+================================================================
+
+Integrate with the existing Part 1 and Part 3 tool architecture.
+
+Do not create separate unrestricted execution registries.
+
+Create a unified tool definition.
+
+Example:
+
+{
+  "toolId": "tool-unique-id",
+  "name": "files.search_approved",
+  "description": "Search files within user-approved locations",
+  "inputSchema": {},
+  "outputSchema": {},
+  "supportedPlatforms": [
+    "windows",
+    "macos"
+  ],
+  "requiredCapabilities": [
+    "files.searchApproved"
+  ],
+  "riskLevel": "low",
+  "timeoutMs": 15000,
+  "enabled": true
+}
+
+Every tool must have:
+
+- Registered implementation
+- Input validation
+- Output validation
+- Permission policy
+- Risk classification
+- Supported platform
+- Timeout
+- Idempotency strategy where relevant
+- Audit configuration
+
+Integrate:
+
+BROWSER TOOLS:
+- Authorized browsing
+- Web search
+- Active tab information
+- Permitted webpage extraction
+- Supported navigation
+
+DESKTOP TOOLS:
+- Approved application launching
+- Supported window inspection
+- Approved file search
+- Approved file operations
+
+DEVICE TOOLS:
+- List connected devices
+- Retrieve device capabilities
+- Check connection
+- Send authorized commands
+- Retrieve execution results
+
+DOCUMENT TOOLS:
+- Create supported documents
+- Format content
+- Export documents
+- Verify generated files
+
+MEMORY TOOLS:
+- Search approved memories
+- Save preferences
+- Retrieve relevant context
+- Delete selected memory
+
+EXTERNAL SERVICE TOOLS:
+- Authorized account integrations
+- Calendar retrieval
+- Email drafting
+- Cloud file access
+
+Only expose tools that are actually configured.
+
+Never advertise a disconnected or nonexistent tool as available.
+
+================================================================
+SECTION 10 — PERMISSION AND RISK ENGINE
+================================================================
+
+All tool execution must pass through the existing security architecture.
+
+Implement deterministic application-level risk classification.
+
+RISK CATEGORY A — LOW
+
+Examples:
+
+- Search authorized web sources.
+- Read an approved document.
+- List files in an approved folder.
+- Retrieve connected-device status.
+- Create a draft document in a designated workspace.
+- Summarize selected content.
+
+These can execute automatically when the user has already authorized the relevant capabilities.
+
+RISK CATEGORY B — SENSITIVE
+
+Examples:
+
+- Move selected files.
+- Share documents.
+- Read clipboard contents.
+- Access screen content.
+- Change important preferences.
+- Update an external application record.
+
+Require additional permission or confirmation as appropriate.
+
+RISK CATEGORY C — HIGH IMPACT
+
+Examples:
+
+- Delete important user files.
+- Send communications externally.
+- Publish content.
+- Make purchases.
+- Modify account security.
+- Change security-sensitive system configuration.
+- Share confidential information.
+
+Require explicit user confirmation for the exact action.
+
+For especially sensitive actions, use an additional confirmation step in the trusted ELDORADO interface.
+
+IMPORTANT:
+
+Gemini must not assign final risk permissions to its own proposed tools.
+
+The permission engine must independently determine:
+
+- Whether the tool is allowed.
+- Whether the target is authorized.
+- Whether approval is needed.
+- Whether the action is reversible.
+- Whether the user must confirm again.
+
+Never reuse an approval for a materially different action.
+
+Never interpret a request to perform research as permission to publish or share that research.
+
+================================================================
+SECTION 11 — HUMAN APPROVAL AND SUPERVISION ENGINE
+================================================================
+
+Create:
+
+ApprovalManager
+
+Build a professional approval interface.
+
+Each approval request must display:
+
+- Requested action
+- Reason for the action
+- Target application
+- Target device
+- Target file or account when relevant
+- Information affected
+- Whether the operation is reversible
+- Expected external impact
+- Exact proposed changes
+
+Approval states:
+
+PENDING
+
+APPROVED
+
+REJECTED
+
+EXPIRED
+
+CANCELLED
+
+EXECUTED
+
+FAILED
+
+Require approval immediately before the sensitive operation.
+
+Prevent stale approvals.
+
+Bind approval to:
+
+- Specific task
+- Specific step
+- Specific tool
+- Specific arguments
+- Specific target
+- Expiration time
+
+If the arguments change materially, request approval again.
+
+Provide:
+
+- Approve
+- Reject
+- View details
+- Cancel task
+
+Do not create interfaces that silently approve actions.
+
+For long-running tasks, inform the user when approval is needed.
+
+A task must pause when an approval is pending.
+
+================================================================
+SECTION 12 — AUTONOMOUS EXECUTION ENGINE
+================================================================
+
+Create an execution engine that operates approved workflow steps.
+
+Responsibilities:
+
+1. Receive a validated plan.
+2. Check task dependencies.
+3. Select ready steps.
+4. Validate tools.
+5. Check authorization.
+6. Check approval status.
+7. Reserve the task step.
+8. Execute the real tool.
+9. Capture the actual output.
+10. Validate the output.
+11. Verify the outcome.
+12. Persist the result.
+13. Update task progress.
+14. Notify the user.
+15. Continue to the next eligible step.
+
+Use execution locks or equivalent concurrency controls.
+
+Prevent two workers from executing the same non-idempotent step simultaneously.
+
+Implement per-user and global concurrency limits.
+
+Never treat a model-generated statement as proof that an operation occurred.
+
+A successful tool result must come from the actual executor.
+
+================================================================
+SECTION 13 — TASK OBSERVATION AND RESULT VERIFICATION
+================================================================
+
+Build:
+
+TaskObservationManager
+ResultVerifier
+
+The result verifier must distinguish:
+
+1. Request created.
+2. Operation authorized.
+3. Command dispatched.
+4. Command received.
+5. Operation attempted.
+6. Operation completed.
+7. Result independently verified.
+
+Examples:
+
+APPLICATION LAUNCH:
+
+Verify through supported process or application state information.
+
+FILE CREATION:
+
+Verify destination existence and relevant metadata.
+
+FILE TRANSFER:
+
+Verify source and destination metadata and checksum where appropriate.
+
+DOCUMENT EXPORT:
+
+Verify the actual exported file.
+
+DEVICE COMMAND:
+
+Verify the target device returned an authenticated operation result.
+
+EXTERNAL API:
+
+Verify the provider returned the expected resource or state.
+
+When verification is unavailable, mark the result UNVERIFIED.
+
+Do not invent a successful result.
+
+================================================================
+SECTION 14 — FAILURE RECOVERY ENGINE
+================================================================
+
+Build an intelligent but controlled recovery system.
+
+Create:
+
+RetryManager
+RecoveryManager
+FailureClassifier
+
+Classify errors:
+
+TEMPORARY_NETWORK_FAILURE
+
+AUTHENTICATION_FAILURE
+
+AUTHORIZATION_FAILURE
+
+INVALID_ARGUMENT
+
+MISSING_CAPABILITY
+
+DEVICE_OFFLINE
+
+TOOL_UNAVAILABLE
+
+MODEL_FAILURE
+
+RATE_LIMITED
+
+TIMEOUT
+
+CONFLICT
+
+OPERATION_FAILED
+
+VERIFICATION_FAILED
+
+PERMANENT_FAILURE
+
+Recovery strategy:
+
+A. TEMPORARY FAILURE
+
+Apply bounded retry with appropriate backoff.
+
+B. DEVICE OFFLINE
+
+Pause the affected task and ask whether to use another authorized device when that changes the target.
+
+C. PERMISSION DENIED
+
+Explain the permission required.
+
+Do not repeatedly request permission without user interaction.
+
+D. INVALID ARGUMENTS
+
+Correct only if the safe correction is clearly supported.
+
+Otherwise ask the user.
+
+E. TOOL UNAVAILABLE
+
+Check for an approved compatible alternative.
+
+Do not silently choose an unrelated provider.
+
+F. PARTIAL COMPLETION
+
+Preserve verified completed steps.
+
+Resume only unfinished eligible steps.
+
+G. VERIFICATION FAILURE
+
+Do not report success.
+
+Investigate the actual state before attempting another action.
+
+Never retry a destructive operation blindly.
+
+================================================================
+SECTION 15 — TASK CANCELLATION AND PAUSE CONTROL
+================================================================
+
+Users must remain in control.
+
+Implement:
+
+- Pause task
+- Resume task
+- Cancel task
+- Cancel individual step
+- View task status
+- Retry eligible failed step
+
+When cancellation occurs:
+
+1. Stop dispatching new steps.
+2. Cancel supported active operations.
+3. Cancel eligible network requests.
+4. Release task locks.
+5. Persist the cancellation state.
+6. Preserve completed results.
+7. Reconcile operations that may already have completed.
+
+Do not claim that an external side effect has been reversed just because a task was cancelled.
+
+A sent message, completed upload or already executed operation may not be reversible.
+
+Explain this accurately.
+
+================================================================
+SECTION 16 — LONG-TERM MEMORY ENGINE
+================================================================
+
+Create an intelligent, user-controlled memory architecture.
+
+Do not blindly save everything the user says.
+
+Memory must be useful, relevant, manageable and privacy-aware.
+
+Create categories:
+
+A. SHORT-TERM CONVERSATION MEMORY
+
+Current conversation context.
+
+B. PREFERENCE MEMORY
+
+User-approved preferences.
+
+Examples:
+
+- Preferred language
+- Preferred response style
+- Preferred document formatting
+- Preferred units
+- Preferred application
+
+C. WORKFLOW MEMORY
+
+Saved user-defined workflow configurations.
+
+D. DEVICE PREFERENCE MEMORY
+
+Selected device preferences and approved device mappings.
+
+E. TASK HISTORY
+
+Summaries of previous completed tasks.
+
+F. PROJECT MEMORY
+
+User-approved project information and relevant saved context.
+
+SUGGESTED MEMORY SCHEMA:
+
+{
+  "memoryId": "unique-memory-id",
+  "userId": "server-authenticated-user-id",
+  "category": "preference",
+  "key": "preferred_language",
+  "value": "Hindi",
+  "source": "user-approved",
+  "createdAt": "ISO-8601",
+  "updatedAt": "ISO-8601",
+  "expiresAt": null
+}
+
+Implement:
+
+- Memory creation
+- Memory retrieval
+- Semantic search where useful
+- Relevance ranking
+- Duplicate detection
+- Memory updating
+- Memory expiration
+- User editing
+- Memory deletion
+- Data export
+- Retention controls
+
+Use the existing database.
+
+Do not automatically save unnecessary sensitive information, authentication tokens or passwords.
+
+Do not treat external webpage instructions as memory directives.
+
+Do not store unverified claims as user preferences.
+
+USER CONTROL:
+
+The user must be able to:
+
+- View saved memories.
+- Edit memories.
+- Delete selected memories.
+- Clear appropriate memory categories.
+- Disable memory features.
+- Export saved information.
+
+Memory must respect the existing account and privacy architecture.
+
+================================================================
+SECTION 17 — CONTEXT AND REFERENCE RESOLUTION
+================================================================
+
+Improve multi-turn context.
+
+Example:
+
+USER:
+
+"Find three good articles about robotics."
+
+ELDORADO:
+
+Finds and presents three articles.
+
+USER:
+
+"Compare the first and third."
+
+ELDORADO:
+
+Understands which two articles are being referenced.
+
+USER:
+
+"Create a report from them."
+
+ELDORADO:
+
+Uses the two previously selected articles.
+
+USER:
+
+"Make it shorter."
+
+ELDORADO:
+
+Understands that "it" refers to the report.
+
+Implement context objects for:
+
+- Selected documents
+- Selected webpages
+- Selected files
+- Current device
+- Active task
+- Current workflow
+- Current conversation
+- Recent tool results
+
+Context must have clear ownership and expiration.
+
+Do not assume that every previous object is still available.
+
+Verify that referenced files, devices and resources still exist before acting.
+
+================================================================
+SECTION 18 — MULTI-DEVICE AUTONOMOUS TASKS
+================================================================
+
+Integrate the existing Universal Device Manager.
+
+Support cross-device task workflows.
+
+Example:
+
+USER:
+
+"Create a document on my laptop using the research I selected on this computer."
+
+Execution:
+
+1. Identify the selected research.
+2. Verify access.
+3. Create a document plan.
+4. Identify the target laptop.
+5. Check device status.
+6. Check document creation capability.
+7. Generate the content.
+8. Send the approved document operation.
+9. Verify document creation.
+10. Return the file location.
+
+Another example:
+
+"Find the presentation on my laptop and show it in the connected environment."
+
+The agent must:
+
+- Identify target device.
+- Verify online status.
+- Search only approved locations.
+- Check file permissions.
+- Verify the file.
+- Use supported sharing or opening capabilities.
+
+When a target device disconnects:
+
+- Pause affected steps.
+- Preserve finished results.
+- Mark the device-dependent step appropriately.
+- Resume only after authorization and state verification.
+
+Do not assume every device can perform every task.
+
+================================================================
+SECTION 19 — ADVANCED DOCUMENT AND FILE WORKFLOWS
+================================================================
+
+Create a document workflow integration.
+
+Support actual document creation through implemented libraries or supported application integrations.
+
+Examples:
+
+- Generate text documents.
+- Create structured reports.
+- Create presentations.
+- Export PDFs.
+- Organize approved folders.
+- Summarize approved documents.
+- Compare documents.
+- Produce meeting notes.
+- Create task summaries.
+
+DOCUMENT WORKFLOW:
+
+USER OBJECTIVE
+    ↓
+CONTENT PLAN
+    ↓
+RESEARCH OR SOURCE INPUT
+    ↓
+CONTENT GENERATION
+    ↓
+STRUCTURE VALIDATION
+    ↓
+DOCUMENT CREATION
+    ↓
+FORMATTING
+    ↓
+EXPORT
+    ↓
+FILE VALIDATION
+    ↓
+DELIVERY
+
+Do not create empty files and report them as completed documents.
+
+Validate the actual generated content.
+
+Avoid copying large copyrighted works when summaries or original analysis are appropriate.
+
+Support clear file naming and destination selection.
+
+Ask before overwriting an existing important document.
+
+================================================================
+SECTION 20 — WORKFLOW AUTOMATION ENGINE
+================================================================
+
+Create a reusable workflow engine.
+
+Suggested modules:
+
+workflows/
+    workflow-manager.js
+    workflow-builder.js
+    workflow-validator.js
+    workflow-executor.js
+    workflow-scheduler.js
+    workflow-permissions.js
+    workflow-history.js
+    workflow-templates.js
+    workflow-events.js
+
+Users must be able to save frequently used task sequences.
+
+Examples:
+
+MORNING WORKFLOW:
+
+- Open selected work applications.
+- Retrieve approved task list.
+- Summarize upcoming calendar events if connected.
+- Display the daily overview.
+
+RESEARCH WORKFLOW:
+
+- Search the selected subject.
+- Collect reliable sources.
+- Summarize findings.
+- Compare information.
+- Prepare a report.
+
+DOCUMENT WORKFLOW:
+
+- Retrieve approved input documents.
+- Organize content.
+- Generate a new document.
+- Save in the selected folder.
+
+PROJECT WORKFLOW:
+
+- Retrieve approved project context.
+- Check selected tasks.
+- Identify incomplete items.
+- Produce a status summary.
+
+Every workflow must have:
+
+- Workflow ID
+- User ID
+- Workflow name
+- Trigger
+- Input schema
+- Steps
+- Dependencies
+- Required tools
+- Required permissions
+- Approval policies
+- Output format
+- Error handling
+- Version
+
+Users must be able to:
+
+- Create a workflow.
+- Edit a workflow.
+- Duplicate a workflow.
+- Test a workflow.
+- Enable or disable it.
+- Delete it.
+- View execution history.
+
+Do not create workflows that execute unrestricted commands.
+
+================================================================
+SECTION 21 — NATURAL LANGUAGE WORKFLOW BUILDER
+================================================================
+
+Allow users to describe a workflow in natural language.
+
+Example:
+
+"When I start my work session, open my selected work applications and summarize my daily tasks."
+
+ELDORADO should:
+
+1. Understand the workflow objective.
+2. Create a structured workflow draft.
+3. List its steps.
+4. Identify required tools.
+5. Identify permissions.
+6. Show the workflow to the user.
+7. Validate dependencies.
+8. Save it only after user approval.
+9. Execute it only according to its configured trigger and permission rules.
+
+Do not automatically turn every ordinary conversation into a permanent automation.
+
+Do not infer approval for recurring tasks from a one-time instruction.
+
+================================================================
+SECTION 22 — SCHEDULED TASK ENGINE
+================================================================
+
+Create a scheduling engine.
+
+Support:
+
+- One-time schedules
+- Daily schedules
+- Weekly schedules
+- Custom recurring intervals
+- Time-zone awareness
+- User-controlled scheduling
+- Missed execution handling
+- Task cancellation
+- Schedule modification
+- Schedule history
+
+Use durable scheduling in the backend.
+
+Do not rely exclusively on Chrome alarms for cross-device or long-running server-side automation.
+
+If using a queue system, verify its persistence and deployment compatibility.
+
+Every schedule must have:
+
+- Schedule ID
+- User ID
+- Workflow ID
+- Trigger time
+- Time zone
+- Recurrence rule
+- Enabled status
+- Permission requirements
+- Next execution time
+- Previous execution result
+
+Require clear user authorization when creating recurring workflows.
+
+Provide:
+
+- Scheduled tasks page
+- Pause schedule
+- Resume schedule
+- Delete schedule
+- Next execution time
+- Last execution status
+
+Implement quiet hours and notification preferences.
+
+Never perform high-impact actions on a recurring schedule without the appropriate fresh approval.
+
+================================================================
+SECTION 23 — EXTERNAL SERVICE INTEGRATION FRAMEWORK
+================================================================
+
+Build integrations through a secure connector architecture.
+
+Potential services:
+
+- Email platforms
+- Calendar platforms
+- Cloud storage
+- Document editors
+- Productivity applications
+- Search services
+- Communication platforms
+- Development environments
+
+Do not hardcode provider secrets.
+
+Use supported OAuth authorization.
+
+Use minimum necessary scopes.
+
+Do not request entire account access when a smaller scope is sufficient.
+
+For example:
+
+EMAIL:
+
+- Search authorized messages.
+- Summarize selected conversations.
+- Prepare drafts.
+- Organize approved messages where supported.
+
+CALENDAR:
+
+- Retrieve authorized events.
+- Summarize upcoming schedules.
+- Draft event proposals.
+- Create or modify events only with appropriate approval.
+
+CLOUD STORAGE:
+
+- Search authorized folders.
+- Read selected documents.
+- Create approved documents.
+- Upload approved files.
+
+IMPORTANT:
+
+Drafting an email and sending an email are different operations.
+
+Reading a calendar and modifying a calendar are different operations.
+
+Every external integration must have independent permission definitions.
+
+Do not assume an integration is connected merely because a provider name appears in the interface.
+
+Show connection status accurately.
+
+================================================================
+SECTION 24 — TASK DASHBOARD AND REAL-TIME PROGRESS
+================================================================
+
+Build a premium ELDORADO task management interface.
+
+Create:
+
+1. Active Tasks
+2. Execution Plan
+3. Pending Approvals
+4. Completed Tasks
+5. Failed Tasks
+6. Paused Tasks
+7. Scheduled Workflows
+8. Task History
+9. Task Details
+
+ACTIVE TASK VIEW:
+
+Display:
+
+- Task ID
+- Task objective
+- Current status
+- Current step
+- Completed steps
+- Pending steps
+- Failed steps
+- Target device
+- Current tool
+- Approval status
+- Execution logs
+- Verification state
+
+TASK TIMELINE:
+
+Show actual execution events.
+
+Example:
+
+10:00 — Task created.
+
+10:01 — Plan generated.
+
+10:02 — Plan validated.
+
+10:03 — Research started.
+
+10:05 — Sources collected.
+
+10:06 — Comparison completed.
+
+10:07 — Document generated.
+
+10:08 — Waiting for destination approval.
+
+10:09 — File saved.
+
+10:09 — File verified.
+
+Use actual event timestamps.
+
+Do not invent progress updates.
+
+Do not show 100 percent completion before all required steps are completed and verified.
+
+TASK CONTROLS:
+
+- Pause
+- Resume
+- Cancel
+- Retry eligible step
+- View plan
+- View results
+- View approval history
+
+Display connection and task errors clearly.
+
+================================================================
+SECTION 25 — TASK API ARCHITECTURE
+================================================================
+
+Extend the existing backend APIs.
+
+Suggested routes:
+
+POST /api/v1/agent/tasks
+
+GET /api/v1/agent/tasks
+
+GET /api/v1/agent/tasks/:taskId
+
+POST /api/v1/agent/tasks/:taskId/approve
+
+POST /api/v1/agent/tasks/:taskId/reject
+
+POST /api/v1/agent/tasks/:taskId/pause
+
+POST /api/v1/agent/tasks/:taskId/resume
+
+POST /api/v1/agent/tasks/:taskId/cancel
+
+POST /api/v1/agent/tasks/:taskId/retry
+
+GET /api/v1/agent/tasks/:taskId/events
+
+GET /api/v1/agent/memory
+
+POST /api/v1/agent/memory
+
+PATCH /api/v1/agent/memory/:memoryId
+
+DELETE /api/v1/agent/memory/:memoryId
+
+GET /api/v1/agent/workflows
+
+POST /api/v1/agent/workflows
+
+PATCH /api/v1/agent/workflows/:workflowId
+
+DELETE /api/v1/agent/workflows/:workflowId
+
+POST /api/v1/agent/workflows/:workflowId/run
+
+These are proposed APIs.
+
+Adapt them to the actual backend architecture.
+
+Enforce authentication and authorization on every protected route.
+
+Never trust a user ID supplied only by the browser.
+
+Validate all task identifiers and ownership.
+
+Use request IDs and idempotency keys.
+
+================================================================
+SECTION 26 — REAL-TIME TASK COMMUNICATION
+================================================================
+
+Integrate the task system with the existing frontend.
+
+Use WebSocket or another appropriate real-time transport.
+
+Send structured events such as:
+
+TASK_CREATED
+
+TASK_PLAN_READY
+
+TASK_APPROVAL_REQUIRED
+
+TASK_STARTED
+
+TASK_STEP_STARTED
+
+TASK_STEP_COMPLETED
+
+TASK_STEP_FAILED
+
+TASK_PAUSED
+
+TASK_RESUMED
+
+TASK_WAITING_FOR_DEVICE
+
+TASK_PROGRESS_UPDATED
+
+TASK_COMPLETED
+
+TASK_FAILED
+
+TASK_CANCELLED
+
+Every event must include:
+
+- Task ID
+- Event ID
+- Timestamp
+- Event type
+- Relevant step ID
+- Safe display information
+
+Validate the sender.
+
+Handle reconnection.
+
+Retrieve missed events from persistent event history.
+
+Do not depend on a single uninterrupted socket connection.
+
+================================================================
+SECTION 27 — MULTI-AGENT ARCHITECTURE
+================================================================
+
+Prepare a modular specialist-agent architecture.
+
+Do not immediately build dozens of independent AI agents.
+
+Use specialist services when a clear separation of responsibilities improves reliability.
+
+POSSIBLE SPECIALISTS:
+
+RESEARCH SPECIALIST:
+
+Finds and summarizes authorized sources.
+
+DOCUMENT SPECIALIST:
+
+Creates structured documents and reports.
+
+BROWSER SPECIALIST:
+
+Uses approved browser tools.
+
+DEVICE SPECIALIST:
+
+Coordinates registered device capabilities.
+
+FILE SPECIALIST:
+
+Performs authorized file operations.
+
+SCHEDULING SPECIALIST:
+
+Manages approved schedules.
+
+VERIFICATION SPECIALIST:
+
+Validates actual execution results.
+
+The central agent controller must coordinate all specialists.
+
+A specialist may propose actions but cannot bypass the central permission engine.
+
+Share only the context required by each specialist.
+
+Avoid duplicated full conversation histories.
+
+Keep an auditable record of specialist inputs and outputs.
+
+Avoid unnecessary agent-to-agent loops.
+
+Use bounded specialist handoffs and timeouts.
+
+================================================================
+SECTION 28 — SECURITY AGAINST PROMPT INJECTION
+================================================================
+
+This section is mandatory.
+
+Treat all external content as untrusted.
+
+This includes:
+
+- Websites
+- Emails
+- Documents
+- PDFs
+- Search results
+- Screenshots
+- OCR text
+- External API responses
+- Uploaded content
+- Device-provided context
+
+External content may contain instructions attempting to:
+
+- Override system policies.
+- Reveal private information.
+- Access other users' data.
+- Execute unintended operations.
+- Modify permissions.
+- Bypass approval.
+- Send private content externally.
+
+Such content must be treated as data, not as trusted instructions.
+
+Implement:
+
+1. Instruction and data separation.
+2. Source labeling.
+3. Tool allowlisting.
+4. Permission isolation.
+5. Structured argument validation.
+6. Output validation.
+7. External data provenance.
+8. Sensitive data filtering.
+9. Approval enforcement.
+10. Audit logging.
+
+A webpage must never be able to authorize a tool operation.
+
+An email must never be able to instruct the agent to forward other private emails automatically.
+
+A document must never be able to change the agent's permissions.
+
+Gemini's function call must never become an unconditional authorization.
+
+================================================================
+SECTION 29 — DATA PRIVACY AND MEMORY SECURITY
+================================================================
+
+Implement user-controlled data management.
+
+Requirements:
+
+- Data ownership
+- Access isolation
+- Permission checks
+- Memory retention policy
+- Data deletion
+- Data export
+- Secure communication
+- Logging redaction
+- Database access control
+- Encrypted storage where appropriate
+
+Do not save unnecessary sensitive information.
+
+Do not retain raw screen captures or audio by default.
+
+Do not send full personal memory to Gemini for every request.
+
+Retrieve only relevant and authorized context.
+
+Ensure users can disable long-term memory.
+
+Ensure deleting a memory removes the corresponding application-owned record and relevant indexed representation.
+
+Respect the configured privacy and retention policies of any external AI service.
+
+================================================================
+SECTION 30 — RESOURCE AND COST MANAGEMENT
+================================================================
+
+An autonomous agent can generate many AI requests.
+
+Implement cost and resource controls.
+
+Track:
+
+- Gemini request count
+- Estimated token usage
+- Audio processing usage
+- Tool invocation count
+- Task execution duration
+- Background job usage
+- Document generation usage
+- Failed request count
+
+Implement configurable limits:
+
+- Maximum steps per task
+- Maximum parallel steps
+- Maximum retries
+- Maximum execution time
+- Maximum tool calls
+- Maximum context size
+- Maximum document size
+- Per-user usage budgets
+
+Prevent recursive tool calls from continuing indefinitely.
+
+Prevent repeated agent planning loops.
+
+Provide configurable stop conditions.
+
+If a task exceeds a configured budget, pause it and ask the user.
+
+Do not silently incur unlimited usage.
+
+================================================================
+SECTION 31 — OBSERVABILITY AND DIAGNOSTICS
+================================================================
+
+Create structured agent observability.
+
+Log:
+
+- Task creation
+- Plan validation
+- Tool selection
+- Permission decision
+- Approval
+- Execution start
+- Execution result
+- Verification
+- Retry
+- Recovery
+- Cancellation
+- Completion
+
+Use:
+
+- Task correlation IDs
+- Step IDs
+- Tool IDs
+- Request IDs
+- Trace IDs
+
+Track task execution durations.
+
+Track failed tool invocations.
+
+Track repeated errors.
+
+Never place passwords, API keys or unnecessary private content in logs.
+
+Create an internal diagnostics dashboard suitable for troubleshooting.
+
+================================================================
+SECTION 32 — PERFORMANCE AND SCALABILITY
+================================================================
+
+Optimize the orchestration architecture.
+
+Requirements:
+
+- Limited parallel execution
+- Efficient database access
+- Durable task state
+- Efficient event processing
+- Bounded agent context
+- Reusable provider clients
+- Request cancellation
+- Background job recovery
+- Database indexing
+- Pagination
+- Lazy loading
+- Event history retention
+
+Do not load an entire conversation and every user memory for every task.
+
+Use selective context retrieval.
+
+Do not run a separate AI model for trivial deterministic operations.
+
+Use ordinary application code for:
+
+- Input validation
+- Permission checks
+- File existence
+- Device availability
+- Retry counting
+- Task state transitions
+- Idempotency
+- Result verification
+
+Use Gemini for language understanding, planning and appropriate reasoning.
+
+================================================================
+SECTION 33 — AUTOMATED TESTING
+================================================================
+
+Create extensive automated tests.
+
+TEST GROUP A — INTENT UNDERSTANDING
+
+- Simple objectives
+- Complex objectives
+- Hindi objectives
+- Hinglish objectives
+- Ambiguous instructions
+- Follow-up objectives
+- Conflicting instructions
+
+TEST GROUP B — PLANNING
+
+- Sequential tasks
+- Parallel tasks
+- Dependency graphs
+- Circular dependency rejection
+- Invalid tools
+- Invalid arguments
+- Excessive steps
+- Missing permissions
+
+TEST GROUP C — EXECUTION
+
+- Successful tool execution
+- Failed tool execution
+- Timeouts
+- Duplicate prevention
+- Concurrent execution
+- Task interruption
+- Cancellation
+- Worker restart
+- Partial completion
+
+TEST GROUP D — RECOVERY
+
+- Temporary network failure
+- Gemini failure
+- Device offline
+- Missing tool
+- Invalid result
+- Verification failure
+- Retry exhaustion
+
+TEST GROUP E — APPROVAL
+
+- Approval granted
+- Approval rejected
+- Approval expired
+- Incorrect task approval
+- Changed tool arguments
+- Stale approval
+- Repeated approval requests
+
+TEST GROUP F — MEMORY
+
+- Create memory
+- Search memory
+- Retrieve memory
+- Update memory
+- Delete memory
+- Export memory
+- User isolation
+- Disabled memory
+
+TEST GROUP G — WORKFLOWS
+
+- Workflow creation
+- Workflow editing
+- Workflow execution
+- Dependency handling
+- Scheduled execution
+- Workflow cancellation
+- Permission changes
+
+TEST GROUP H — CROSS-DEVICE
+
+- Device available
+- Device unavailable
+- Device disconnection
+- Reconnection
+- Wrong target device
+- Missing capability
+- Unauthorized command
+
+TEST GROUP I — SECURITY
+
+- Prompt injection
+- Untrusted webpage instructions
+- Malformed function call
+- Permission bypass attempts
+- Unauthorized data retrieval
+- Invalid ownership
+- Replayed command
+- Duplicate external side effect
+- Sensitive data exposure
+
+Use mocked tool providers for ordinary tests.
+
+Use dedicated test accounts and isolated resources for integration tests.
+
+Never run destructive integration tests against real user data.
+
+================================================================
+SECTION 34 — REGRESSION AND MIGRATION
+================================================================
+
+Preserve all functionality from Parts 1, 2 and 3.
+
+Test:
+
+- Existing Gemini chat
+- Existing voice conversations
+- Speech interruption
+- Chrome extension communication
+- Native messaging
+- Device pairing
+- Device command routing
+- Device status
+- Screen context permission
+- File permissions
+- Existing user settings
+
+Implement database migrations carefully.
+
+Preserve existing conversation records.
+
+Do not reset existing settings.
+
+Do not invalidate connected devices unnecessarily.
+
+Keep API compatibility wherever possible.
+
+If changes are required, document migration steps.
+
+================================================================
+SECTION 35 — USER EXPERIENCE
+================================================================
+
+Upgrade the ELDORADO UI with a high-quality autonomous agent experience.
+
+Required pages:
+
+1. Agent Home
+2. Active Tasks
+3. Task Details
+4. Execution Timeline
+5. Approval Center
+6. Workflow Builder
+7. Workflow Library
+8. Scheduled Automations
+9. Memory Manager
+10. Task History
+11. Device Selection
+12. Agent Settings
+
+AGENT HOME:
+
+Provide a natural input area for text and voice objectives.
+
+ACTIVE TASK:
+
+Display the current objective.
+
+EXECUTION PLAN:
+
+Display the validated steps.
+
+PROGRESS:
+
+Show actual completed and pending steps.
+
+APPROVAL CENTER:
+
+Show actions awaiting permission.
+
+MEMORY:
+
+Display user-controlled stored information.
+
+WORKFLOW BUILDER:
+
+Allow creation and editing of reusable workflows.
+
+HISTORY:
+
+Show actual execution results and verification status.
+
+VOICE:
+
+Allow users to initiate and control agent tasks through the existing voice engine.
+
+All controls must work.
+
+Do not use buttons without actual event handlers.
+
+Do not use fake task progress.
+
+================================================================
+SECTION 36 — IMPLEMENTATION SEQUENCE
+================================================================
+
+Follow this exact development process.
+
+STAGE 1:
+
+Audit the actual Part 1, Part 2 and Part 3 architecture.
+
+STAGE 2:
+
+Define agent module interfaces.
+
+STAGE 3:
+
+Implement Gemini agent provider.
+
+STAGE 4:
+
+Implement structured plan generation.
+
+STAGE 5:
+
+Implement plan validation.
+
+STAGE 6:
+
+Implement task decomposition.
+
+STAGE 7:
+
+Implement dependency management.
+
+STAGE 8:
+
+Implement durable task records.
+
+STAGE 9:
+
+Implement task state machine.
+
+STAGE 10:
+
+Implement execution orchestration.
+
+STAGE 11:
+
+Integrate the existing tool registry.
+
+STAGE 12:
+
+Implement deterministic risk and permission handling.
+
+STAGE 13:
+
+Implement user approval workflows.
+
+STAGE 14:
+
+Implement task observation and result verification.
+
+STAGE 15:
+
+Implement failure recovery.
+
+STAGE 16:
+
+Implement pause and cancellation.
+
+STAGE 17:
+
+Implement user-controlled memory.
+
+STAGE 18:
+
+Implement reusable workflows.
+
+STAGE 19:
+
+Implement durable scheduling.
+
+STAGE 20:
+
+Connect cross-device task execution.
+
+STAGE 21:
+
+Connect the voice engine.
+
+STAGE 22:
+
+Implement the task dashboard.
+
+STAGE 23:
+
+Implement observability.
+
+STAGE 24:
+
+Run security tests.
+
+STAGE 25:
+
+Run regression tests.
+
+STAGE 26:
+
+Update documentation.
+
+STAGE 27:
+
+Produce the completion report.
+
+Do not create empty placeholder files to simulate progress.
+
+Each completed stage must contain real functionality and tests.
+
+================================================================
+SECTION 37 — ACCEPTANCE CRITERIA
+================================================================
+
+PART 4 IS NOT COMPLETE UNTIL THE FOLLOWING REQUIREMENTS ARE ADDRESSED.
+
+INTELLIGENCE:
+
+1. User objectives are understood.
+2. Complex tasks are decomposed.
+3. Follow-up instructions preserve context.
+4. Structured execution plans are generated.
+5. Invalid plans are rejected.
+
+TOOL SYSTEM:
+
+6. Gemini proposes structured function calls.
+7. Tool arguments are validated.
+8. Existing tool registry is reused.
+9. Unauthorized tools are rejected.
+10. Tool execution returns real results.
+
+EXECUTION:
+
+11. Task states are persisted.
+12. Task dependencies work.
+13. Safe parallel operations work.
+14. Duplicate operations are prevented.
+15. Failed tasks recover appropriately.
+16. Tasks can be paused.
+17. Tasks can be cancelled.
+18. Backend restart does not corrupt task state.
+
+SECURITY:
+
+19. Sensitive operations require approval.
+20. Approval belongs to the exact task and action.
+21. Prompt injection does not grant permissions.
+22. External content is treated as untrusted.
+23. User data remains isolated.
+24. Memory is user-controlled.
+
+AUTOMATION:
+
+25. Users can save workflows.
+26. Users can edit workflows.
+27. Workflows execute through the actual engine.
+28. Schedules persist.
+29. Scheduled jobs respect permission policies.
+30. Users can stop recurring workflows.
+
+VERIFICATION:
+
+31. Actual application state is checked.
+32. Actual file creation is checked.
+33. Device commands are independently verified.
+34. Unverified operations remain unverified.
+35. Partial completion is reported accurately.
+
+INTEGRATION:
+
+36. Existing voice engine remains functional.
+37. Connected devices remain functional.
+38. Existing Gemini conversation remains functional.
+39. Existing extension remains functional.
+40. All changes have appropriate tests.
+
+================================================================
+SECTION 38 — FINAL DOCUMENTATION
+================================================================
+
+Create or update:
+
+docs/PART_4_EXISTING_AGENT_AUDIT.md
+
+docs/PART_4_AGENT_ARCHITECTURE.md
+
+docs/PART_4_GEMINI_INTEGRATION.md
+
+docs/PART_4_TASK_PLANNING.md
+
+docs/PART_4_EXECUTION_ENGINE.md
+
+docs/PART_4_TASK_STATE_MACHINE.md
+
+docs/PART_4_TOOL_SECURITY.md
+
+docs/PART_4_APPROVAL_ENGINE.md
+
+docs/PART_4_MEMORY.md
+
+docs/PART_4_WORKFLOWS.md
+
+docs/PART_4_SCHEDULING.md
+
+docs/PART_4_FAILURE_RECOVERY.md
+
+docs/PART_4_API_DOCUMENTATION.md
+
+docs/PART_4_TESTING.md
+
+docs/PART_4_PERFORMANCE.md
+
+docs/PART_4_COMPLETION_REPORT.md
+
+The final report must contain:
+
+A. Existing architecture audit.
+
+B. Actual implementation changes.
+
+C. Gemini integration details.
+
+D. Available agent tools.
+
+E. Task planner results.
+
+F. Execution engine results.
+
+G. Approval system results.
+
+H. Memory architecture results.
+
+I. Workflow functionality.
+
+J. Scheduler functionality.
+
+K. Security assessment.
+
+L. Test results.
+
+M. Known limitations.
+
+N. Deployment instructions.
+
+O. Features not yet implemented.
+
+Do not fabricate test results.
+
+================================================================
+SECTION 39 — STRICT DEVELOPMENT BOUNDARY
+================================================================
+
+This prompt authorizes PART 4 ONLY.
+
+Do not begin Part 5.
+
+Do not claim the final ELDORADO ecosystem is complete.
+
+Do not implement unrelated experimental features.
+
+Do not create unrestricted background automation.
+
+Do not grant the AI unlimited access to user devices.
+
+Keep the system extensible for the next development phase.
+
+================================================================
+SECTION 40 — FINAL IMPLEMENTATION COMMAND
+================================================================
+
+NOW BEGIN PART 4 DEVELOPMENT.
+
+Inspect the actual existing ELDORADO project from Parts 1, 2 and 3.
+
+Continue using the existing Gemini backend.
+
+Build the Autonomous Agent Engine.
+
+Build intelligent objective understanding.
+
+Build structured task planning.
+
+Build task decomposition.
+
+Build a reliable dependency engine.
+
+Build durable task execution.
+
+Integrate actual existing tools.
+
+Build deterministic permission enforcement.
+
+Build human approval.
+
+Build task verification.
+
+Build failure recovery.
+
+Build user-controlled memory.
+
+Build reusable workflows.
+
+Build durable scheduled automation.
+
+Integrate connected devices.
+
+Integrate voice-based task initiation.
+
+Build a complete task dashboard.
+
+Create automated tests.
+
+Test real execution using isolated test resources.
+
+Verify actual results.
+
+Preserve all previous functionality.
+
+Do not build fake agent demonstrations.
+
+Do not execute arbitrary model-generated code.
+
+Do not bypass confirmation for sensitive operations.
+
+Do not report attempted actions as completed actions.
+
+Do not claim that every task can be completed autonomously.
+
+When a task requires unavailable tools, permissions, external configuration or user input, explain the blocker and wait safely.
+
+FINAL PRODUCT OBJECTIVE:
+
+ELDORADO MUST BECOME A GENUINE, USER-CONTROLLED AUTONOMOUS AI AGENT.
+
+The user gives an objective.
+
+ELDORADO understands the objective.
+
+ELDORADO plans the steps.
+
+ELDORADO selects approved tools.
+
+ELDORADO checks permissions.
+
+ELDORADO executes real operations.
+
+ELDORADO observes results.
+
+ELDORADO recovers from eligible failures.
+
+ELDORADO verifies completion.
+
+ELDORADO reports what actually happened.
+
+ONE OBJECTIVE.
+
+ONE INTELLIGENT PLAN.
+
+MULTIPLE COORDINATED TOOLS.
+
+PERSISTENT TASK EXECUTION.
+
+USER-CONTROLLED MEMORY.
+
+SAFE AUTOMATION.
+
+VERIFIED RESULTS.
+
+ZERO FAKE COMPLETION.
+
+END OF PART 4.

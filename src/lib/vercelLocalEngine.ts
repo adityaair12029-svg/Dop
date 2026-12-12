@@ -1,5 +1,25 @@
 import type { ActionName, CustomAlias, DopeAction, DopePlatform } from '../shared/actions';
 import { validateDopeAction } from '../shared/actions';
+import {
+  buildDeterministicPlan,
+  classifyToolRisk,
+  computeArgsHash,
+  validatePlanDag,
+  type AgentStepRecord,
+} from '../shared/agentEngine';
+import { buildDailyBriefing, isQuietHoursActive, validateSkillManifest } from '../shared/ecosystem';
+import type {
+  AgentTaskItem,
+  ApprovalItem,
+  ConversationThreadItem,
+  DeviceExecutionItem,
+  MemoryCategory,
+  MemoryItem,
+  NotificationItem,
+  SkillItem,
+  SmartHomeStatusSnapshot,
+  WorkflowItem,
+} from '../shared/workspaceTypes';
 import { detectWakeWord, parseOfflineCommand } from '../shared/wakeword';
 import type { AssistantSettingsState } from '../components/SettingsPanel';
 import type { DeviceRecord, PendingPairingRecord } from '../components/DeviceManager';
@@ -23,14 +43,24 @@ import deskMacRaw from '../../platforms/desktop-companion/adapters/macos_adapter
 import deskLinuxRaw from '../../platforms/desktop-companion/adapters/linux_adapter.py?raw';
 import deskPdfRaw from '../../platforms/desktop-companion/adapters/pdf_adapter.py?raw';
 
-const STORAGE_KEY = 'el_dorado_local_state_v1';
+const STORAGE_KEY = 'el_dorado_local_state_v2';
+const LEGACY_STORAGE_KEY = 'el_dorado_local_state_v1';
 
-interface LocalWorkspaceState {
+export interface LocalWorkspaceState {
   history: HistoryRecord[];
   aliases: CustomAlias[];
   devices: DeviceRecord[];
   pending_pairings: PendingPairingRecord[];
   settings: AssistantSettingsState;
+  conversations: ConversationThreadItem[];
+  agent_tasks: AgentTaskItem[];
+  approvals: ApprovalItem[];
+  memories: MemoryItem[];
+  workflows: WorkflowItem[];
+  skills: SkillItem[];
+  device_executions: DeviceExecutionItem[];
+  notifications: NotificationItem[];
+  smart_home: SmartHomeStatusSnapshot;
 }
 
 const DEFAULT_LOCAL_STATE: LocalWorkspaceState = {
@@ -74,12 +104,51 @@ const DEFAULT_LOCAL_STATE: LocalWorkspaceState = {
     voice_feedback_enabled: true,
     store_history: true,
     remote_execution_requires_approval: true,
+    tts_engine: 'auto',
+    speaking_rate: 1.03,
+    speech_pitch: 1.0,
+    quiet_hours_start: 22,
+    quiet_hours_end: 7,
+    morning_briefing_enabled: true,
+  },
+  conversations: [
+    {
+      id: 'conv-default',
+      title: 'Primary Workspace',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      turns: [],
+    },
+  ],
+  agent_tasks: [],
+  approvals: [],
+  memories: [
+    {
+      id: 'mem-welcome',
+      title: 'El Dorado Security Principle',
+      content: 'High-impact actions like sending emails or locking smart home doors always pause for explicit confirmation.',
+      category: 'note',
+      tags: ['security', 'agent'],
+      pinned: true,
+      source: 'user',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    },
+  ],
+  workflows: [],
+  skills: [],
+  device_executions: [],
+  notifications: [],
+  smart_home: {
+    provider: 'unconfigured',
+    base_url: '',
+    entities: [],
   },
 };
 
 export function loadLocalState(): LocalWorkspaceState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_LOCAL_STATE);
     const parsed = JSON.parse(raw) as Partial<LocalWorkspaceState>;
     return {
@@ -88,6 +157,20 @@ export function loadLocalState(): LocalWorkspaceState {
       devices: Array.isArray(parsed.devices) ? parsed.devices : structuredClone(DEFAULT_LOCAL_STATE.devices),
       pending_pairings: Array.isArray(parsed.pending_pairings) ? parsed.pending_pairings : [],
       settings: { ...DEFAULT_LOCAL_STATE.settings, ...(parsed.settings ?? {}) },
+      conversations:
+        Array.isArray(parsed.conversations) && parsed.conversations.length > 0
+          ? parsed.conversations
+          : structuredClone(DEFAULT_LOCAL_STATE.conversations),
+      agent_tasks: Array.isArray(parsed.agent_tasks) ? parsed.agent_tasks : [],
+      approvals: Array.isArray(parsed.approvals) ? parsed.approvals : [],
+      memories: Array.isArray(parsed.memories) ? parsed.memories : structuredClone(DEFAULT_LOCAL_STATE.memories),
+      workflows: Array.isArray(parsed.workflows) ? parsed.workflows : [],
+      skills: Array.isArray(parsed.skills) ? parsed.skills : [],
+      device_executions: Array.isArray(parsed.device_executions) ? parsed.device_executions : [],
+      notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
+      smart_home: parsed.smart_home?.provider
+        ? parsed.smart_home
+        : { provider: 'unconfigured', base_url: '', entities: [] },
     };
   } catch {
     return structuredClone(DEFAULT_LOCAL_STATE);
@@ -192,6 +275,7 @@ async function lookupWikipediaSummary(questionText: string): Promise<string | nu
 export async function runLocalCommandFallback(params: {
   text: string;
   language: string;
+  conversationId?: string;
   context: {
     platform: DopePlatform;
     pdf_viewer_type: 'browser_pdf_testbench' | 'unsupported_viewer';
@@ -263,10 +347,11 @@ export async function runLocalCommandFallback(params: {
         : 'executed';
 
   const id = `cmd-${Math.random().toString(36).slice(2, 10)}`;
+  const now = new Date().toISOString();
   if (state.settings.store_history) {
     state.history.unshift({
       id,
-      timestamp: new Date().toISOString(),
+      timestamp: now,
       raw_input: params.text.trim(),
       wake_word_detected: wake.detected,
       language_hint: params.language,
@@ -276,8 +361,40 @@ export async function runLocalCommandFallback(params: {
       ai_source: 'offline_fallback',
     });
     state.history = state.history.slice(0, 80);
-    saveLocalState(state);
   }
+
+  const thread =
+    state.conversations.find((c) => c.id === (params.conversationId || 'conv-default')) ||
+    state.conversations[0];
+  if (thread) {
+    thread.turns.push(
+      { id: `${id}-u`, role: 'user', text: params.text.trim(), timestamp: now },
+      {
+        id: `${id}-a`,
+        role: 'assistant',
+        text: spokenResponse,
+        timestamp: now,
+        source: 'offline_fallback',
+        actionName: resultAction.action,
+      }
+    );
+    thread.turns = thread.turns.slice(-40);
+    thread.updated_at = now;
+  }
+
+  state.device_executions.unshift({
+    id: `exec-${Math.random().toString(36).slice(2, 9)}`,
+    device_id: 'dev-web-console',
+    platform: resultAction.platform,
+    action: resultAction.action,
+    target: resultAction.target,
+    status: status === 'executed' ? 'COMPLETED' : 'CREATED',
+    verification_note: spokenResponse,
+    timestamp: now,
+  });
+  state.device_executions = state.device_executions.slice(0, 60);
+
+  saveLocalState(state);
 
   return {
     id,
@@ -387,6 +504,230 @@ export function localRevokeDevice(id: string): void {
   const state = loadLocalState();
   state.devices = state.devices.filter((d) => d.id !== id);
   saveLocalState(state);
+}
+
+export function localCreateThread(title: string): ConversationThreadItem {
+  const state = loadLocalState();
+  const now = new Date().toISOString();
+  const thread: ConversationThreadItem = {
+    id: `conv-${Math.random().toString(36).slice(2, 9)}`,
+    title: title.trim() || 'New Thread',
+    created_at: now,
+    updated_at: now,
+    turns: [],
+  };
+  state.conversations.unshift(thread);
+  saveLocalState(state);
+  return thread;
+}
+
+export function localCreateAgentTask(objective: string): AgentTaskItem {
+  const state = loadLocalState();
+  const plan = buildDeterministicPlan(objective);
+  const check = validatePlanDag(plan);
+  const effectivePlan = check.valid ? plan : buildDeterministicPlan(objective);
+  const now = new Date().toISOString();
+  const taskId = `task-${Math.random().toString(36).slice(2, 9)}`;
+
+  const steps: AgentStepRecord[] = effectivePlan.map((s) => {
+    const r = classifyToolRisk(s.tool);
+    return {
+      ...s,
+      risk: r.risk,
+      requiresApproval: r.requiresApproval,
+      argsHash: computeArgsHash(s.tool, s.args),
+      status: 'CREATED',
+      attempts: 0,
+    };
+  });
+
+  let waitingApproval = false;
+  for (const step of steps) {
+    if (step.requiresApproval) {
+      step.status = 'AWAITING_APPROVAL';
+      waitingApproval = true;
+      state.approvals.unshift({
+        id: `apr-${Math.random().toString(36).slice(2, 9)}`,
+        task_id: taskId,
+        step_id: step.id,
+        tool: step.tool,
+        args: step.args,
+        args_hash: step.argsHash,
+        risk_level: step.risk,
+        summary: step.title,
+        status: 'pending',
+        created_at: now,
+        expires_at: Date.now() + 15 * 60_000,
+      });
+      break;
+    } else {
+      step.status = 'COMPLETED';
+      step.attempts = 1;
+      step.resultSummary = `Executed ${step.tool} in local workspace`;
+      step.completedAt = now;
+    }
+  }
+
+  const task: AgentTaskItem = {
+    id: taskId,
+    objective,
+    status: waitingApproval ? 'AWAITING_APPROVAL' : 'COMPLETED',
+    created_at: now,
+    updated_at: now,
+    steps,
+    events: [
+      {
+        id: `evt-${Math.random().toString(36).slice(2, 8)}`,
+        timestamp: now,
+        type: waitingApproval ? 'paused_for_approval' : 'task_completed',
+        message: waitingApproval
+          ? 'Paused before high-impact step awaiting explicit approval.'
+          : 'Completed offline task plan.',
+      },
+    ],
+    result_summary: waitingApproval ? 'Awaiting confirmation on high-impact step.' : 'Completed.',
+  };
+  state.agent_tasks.unshift(task);
+  saveLocalState(state);
+  return task;
+}
+
+export function localDecideApproval(approvalId: string, decision: 'approve' | 'reject'): void {
+  const state = loadLocalState();
+  const apr = state.approvals.find((a) => a.id === approvalId);
+  if (!apr || apr.status !== 'pending') return;
+  const now = new Date().toISOString();
+  apr.status = decision === 'approve' ? 'consumed' : 'rejected';
+  apr.decided_at = now;
+  const task = state.agent_tasks.find((t) => t.id === apr.task_id);
+  if (task) {
+    const step = task.steps.find((s) => s.id === apr.step_id);
+    if (step) {
+      step.status = decision === 'approve' ? 'COMPLETED' : 'FAILED';
+      step.resultSummary =
+        decision === 'approve' ? 'Approved once and completed in local mode.' : 'Rejected by user.';
+      step.completedAt = now;
+    }
+    task.status = decision === 'approve' ? 'COMPLETED' : 'FAILED';
+    task.updated_at = now;
+    task.events.push({
+      id: `evt-${Math.random().toString(36).slice(2, 8)}`,
+      timestamp: now,
+      type: decision === 'approve' ? 'step_approved' : 'step_rejected',
+      step_id: apr.step_id,
+      message: `${apr.tool} ${decision === 'approve' ? 'approved' : 'rejected'} by user.`,
+    });
+  }
+  saveLocalState(state);
+}
+
+export function localSaveMemory(input: {
+  title: string;
+  content: string;
+  category: MemoryCategory;
+  tags: string[];
+  pinned?: boolean;
+}): MemoryItem {
+  const state = loadLocalState();
+  const now = new Date().toISOString();
+  const mem: MemoryItem = {
+    id: `mem-${Math.random().toString(36).slice(2, 9)}`,
+    title: input.title,
+    content: input.content,
+    category: input.category,
+    tags: input.tags,
+    pinned: Boolean(input.pinned),
+    source: 'user',
+    created_at: now,
+    updated_at: now,
+  };
+  state.memories.unshift(mem);
+  saveLocalState(state);
+  return mem;
+}
+
+export function localDeleteMemory(id: string): void {
+  const state = loadLocalState();
+  state.memories = state.memories.filter((m) => m.id !== id);
+  saveLocalState(state);
+}
+
+export function localCreateWorkflow(input: {
+  name: string;
+  objective: string;
+  schedule_interval_minutes: number;
+}): WorkflowItem {
+  const state = loadLocalState();
+  const interval = Math.max(0, Math.round(input.schedule_interval_minutes));
+  const wf: WorkflowItem = {
+    id: `wf-${Math.random().toString(36).slice(2, 9)}`,
+    name: input.name,
+    description: input.objective,
+    steps: buildDeterministicPlan(input.objective),
+    schedule_interval_minutes: interval,
+    enabled: true,
+    next_run_at: interval > 0 ? new Date(Date.now() + interval * 60_000).toISOString() : undefined,
+    created_at: new Date().toISOString(),
+  };
+  state.workflows.unshift(wf);
+  saveLocalState(state);
+  return wf;
+}
+
+export function localDeleteWorkflow(id: string): void {
+  const state = loadLocalState();
+  state.workflows = state.workflows.filter((w) => w.id !== id);
+  saveLocalState(state);
+}
+
+export function localInstallSkill(manifest: unknown): SkillItem {
+  const validation = validateSkillManifest(manifest);
+  if (!validation.valid || !validation.sanitized) {
+    throw new Error(validation.errors.join(' ') || 'Invalid skill manifest.');
+  }
+  const state = loadLocalState();
+  const item: SkillItem = {
+    manifest: validation.sanitized,
+    builtin: false,
+    enabled: true,
+    installed_at: new Date().toISOString(),
+  };
+  state.skills.unshift(item);
+  saveLocalState(state);
+  return item;
+}
+
+export function localDeleteSkill(id: string): void {
+  const state = loadLocalState();
+  state.skills = state.skills.filter((s) => s.manifest.id !== id);
+  saveLocalState(state);
+}
+
+export function localBuildBriefing() {
+  const state = loadLocalState();
+  const nowHour = new Date().getHours();
+  const quiet = isQuietHoursActive(
+    nowHour,
+    state.settings.quiet_hours_start ?? 22,
+    state.settings.quiet_hours_end ?? 7
+  );
+  const briefing = buildDailyBriefing({
+    pendingApprovalsCount: state.approvals.filter((a) => a.status === 'pending').length,
+    activeTasksCount: state.agent_tasks.filter(
+      (t) => t.status === 'EXECUTING' || t.status === 'AWAITING_APPROVAL'
+    ).length,
+    scheduledWorkflowsCount: state.workflows.filter((w) => w.enabled).length,
+    connectedDevicesCount: state.devices.filter((d) => d.status === 'connected').length,
+    unreadNotificationsCount: state.notifications.filter((n) => !n.read).length,
+    memoriesCount: state.memories.length,
+    quietHoursActive: quiet,
+    hour: nowHour,
+  });
+  return {
+    briefing,
+    quiet_hours_active: quiet,
+    notifications: quiet ? [] : state.notifications,
+  };
 }
 
 export function validateActionTarget(action: ActionName, target?: string): { valid: boolean; reason?: string } {

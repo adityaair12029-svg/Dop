@@ -73,6 +73,8 @@ const KNOWN_SITES = {
 
 let nativePort = null;
 let companionConnected = false;
+let nativeReconnectAttempts = 0;
+let nativeReconnectTimer = null;
 
 function isSafeHttpUrl(raw) {
   try {
@@ -813,9 +815,14 @@ async function executeWebWorkflow(cmd) {
 }
 
 function connectNativeCompanion() {
+  if (nativeReconnectTimer) {
+    clearTimeout(nativeReconnectTimer);
+    nativeReconnectTimer = null;
+  }
   try {
     nativePort = chrome.runtime.connectNative(NATIVE_HOST_NAME);
     companionConnected = true;
+    nativeReconnectAttempts = 0;
     nativePort.onMessage.addListener(async (msg) => {
       if (!msg || typeof msg !== 'object' || !ALLOWED_EXTENSION_ACTIONS.has(msg.action)) {
         sendToNative({ ok: false, error: 'Rejected unlisted command.' });
@@ -827,6 +834,11 @@ function connectNativeCompanion() {
     nativePort.onDisconnect.addListener(() => {
       companionConnected = false;
       nativePort = null;
+      if (nativeReconnectAttempts < 4) {
+        const delayMs = Math.min(15000, 1200 * Math.pow(2, nativeReconnectAttempts));
+        nativeReconnectAttempts += 1;
+        nativeReconnectTimer = setTimeout(connectNativeCompanion, delayMs);
+      }
     });
   } catch {
     companionConnected = false;
@@ -1044,28 +1056,38 @@ async function handleVoiceOrTextCommand(text, serverUrl) {
     if (base && /^https?:\/\//i.test(base)) {
       try {
         const [active] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-        const res = await fetchWithTimeout(
-          `${base}/api/dope/command`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              text: cleanText,
-              context: {
-                platform: 'browser_extension',
-                extension_connected: true,
-                companion_connected: companionConnected,
-                active_app: 'Google Chrome',
-                active_window_title: active?.title || 'Chrome Tab',
-              },
-            }),
+        const payload = {
+          text: cleanText,
+          context: {
+            platform: 'browser_extension',
+            extension_connected: true,
+            companion_connected: companionConnected,
+            active_app: 'Google Chrome',
+            active_window_title: active?.title || 'Chrome Tab',
           },
-          1800
-        );
-        const contentType = (res.headers.get('content-type') || '').toLowerCase();
-        if (res.ok && contentType.includes('application/json')) {
-          interpreted = await res.json();
-          source = interpreted.ai_source || 'server';
+        };
+        const endpoints = [`${base}/api/v1/assistant/turn`, `${base}/api/dope/command`];
+        for (const endpoint of endpoints) {
+          try {
+            const res = await fetchWithTimeout(
+              endpoint,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+              },
+              1800
+            );
+            const contentType = (res.headers.get('content-type') || '').toLowerCase();
+            if (res.ok && contentType.includes('application/json')) {
+              const parsed = await res.json();
+              interpreted = parsed?.data ? parsed.data : parsed;
+              source = interpreted?.ai_source || 'server';
+              break;
+            }
+          } catch {
+            // Try next endpoint on timeout/network failure
+          }
         }
       } catch {
         // Fall through cleanly on timeout/offline
@@ -1121,7 +1143,15 @@ async function handleVoiceOrTextCommand(text, serverUrl) {
   };
 }
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((rawMsg, sender, sendResponse) => {
+  if (sender?.id && sender.id !== chrome.runtime.id) {
+    return false;
+  }
+  const msg =
+    rawMsg && rawMsg.version === 1 && rawMsg.payload && typeof rawMsg.payload === 'object'
+      ? { type: rawMsg.type, ...rawMsg.payload }
+      : rawMsg;
+
   if (msg?.type === 'get_status') {
     chrome.storage.local.get(
       ['dopeServerUrl', 'autoListenPending', 'dopeSoundEnabled', 'dopeLang'],
@@ -1133,6 +1163,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
           chrome.storage.local.remove('autoListenPending');
         }
         sendResponse({
+          version: 1,
           companionConnected,
           serverUrl: stored.dopeServerUrl || DEFAULT_SERVER_URL,
           autoListen: pending,

@@ -34,7 +34,7 @@ async function startServer() {
     next();
   });
 
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '4mb' }));
 
   // Serve RFC 9116 security.txt explicitly in Express as well as static Vercel hosting
   app.get('/.well-known/security.txt', (_req, res) => {

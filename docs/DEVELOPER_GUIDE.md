@@ -1,15 +1,21 @@
-# DOPE Developer Guide
+# El Dorado Developer Guide (v1.5.1)
 
 ## Architecture Overview
 - `src/shared/actions.ts` — Single source of truth for `ALLOWLISTED_ACTIONS`, `CONSEQUENTIAL_ACTIONS`, `PLATFORM_CAPABILITIES`, and `validateDopeAction()`.
-- `src/shared/wakeword.ts` — Wake-word matcher (`detectWakeWord`), Hindi/Hinglish normalizer, and deterministic offline parser (`parseOfflineCommand`).
-- `server/geminiService.ts` — `@google/genai` integration (`gemini-4-hydrogen` structured JSON + `gemini-3.8-live` WebSocket bridge).
-- `server/routes.ts` — Express REST endpoints with sliding-window rate limiting and confined static file serving.
-- `platforms/` — Platform-native adapters (`browser-extension`, `desktop-companion`, `android`, `ios`).
+- `src/shared/voiceState.ts` — `VoiceSessionState` transition guard (`transitionVoiceState`), locale resolver (`hi-IN`, `en-IN`, `en-US`), and speech parameter bounds.
+- `src/shared/agentEngine.ts` — `AGENT_TOOL_REGISTRY`, `classifyToolRisk()`, `validatePlanDag()`, `computeArgsHash()`, `verifyApprovalGrant()`, and `wrapUntrustedData()`.
+- `src/shared/ecosystem.ts` — `validateSkillManifest()` (non-eval JSON), Home Assistant safety checks, quiet-hour math (`isQuietHoursActive`), and `buildDailyBriefing()`.
+- `server/core/` — Validated environment config (`config.ts`), structured JSON logger with `X-Request-Id` (`logger.ts`), and typed error responder (`errors.ts`).
+- `server/geminiService.ts` — Centralized `@google/genai` service (`gemini-4-hydrogen`, `gemini-4-live`, `gemini-3.8-flash-lite-tts`).
+- `server/agentService.ts` — Multi-step DAG runner (pause/resume/cancel), 30s workflow scheduler, Home Assistant HTTP bridge, and skill/briefing runtime.
+- `server/routesV1.ts` & `server/routes.ts` — `/api/v1/*` structured REST surface alongside backwards-compatible `/api/dope/*` routes.
 
-## Adding a New Allowlisted Action
-1. Add the action name to `ActionName` and `ALLOWLISTED_ACTIONS` in `src/shared/actions.ts`.
-2. Map supported platforms in `PLATFORM_CAPABILITIES`.
-3. Add a catalog entry in `ACTION_CATALOG` and (optionally) offline regex support in `src/shared/wakeword.ts`.
-4. Implement execution in the relevant platform adapter (`platforms/desktop-companion/adapters/*.py` or `platforms/browser-extension/background.js`).
-5. Add unit tests in `src/shared/dope.test.ts` and run `npx --yes tsx --test src/shared/dope.test.ts`.
+## Running Unit Tests & Builds
+- Run all unit tests: `npx --yes tsx --test src/shared/*.test.ts`
+- Build production web bundle + platform ZIP bundles (`public/downloads/*.zip`): `npm run build`
+- Start server on port 3000: `npm run dev` or `npm start`
+
+## Adding a New Agent Tool
+1. Define the tool schema, risk tier (`low` | `sensitive` | `high_impact`), and `requiresApproval` flag inside `AGENT_TOOL_REGISTRY` in `src/shared/agentEngine.ts`.
+2. Implement execution and post-verification logic inside `server/agentService.ts`.
+3. Add DAG validation, risk classification, and grant-binding tests in `src/shared/ecosystem.test.ts`.

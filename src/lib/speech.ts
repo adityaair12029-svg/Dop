@@ -1,3 +1,10 @@
+import {
+  clampSpeechPitch,
+  clampSpeechRate,
+  resolveSpeechLocale,
+  type TtsEnginePreference,
+} from '../shared/voiceState';
+
 function playToneSequence(notes: Array<[number, number, number, number]>): void {
   try {
     const AudioCtx =
@@ -69,26 +76,204 @@ export function playErrorSound(): void {
   ]);
 }
 
+export interface MicroPhoneOption {
+  deviceId: string;
+  label: string;
+}
 
-export function speakText(text: string, language: string): void {
+export interface SpeechVoiceOption {
+  voiceURI: string;
+  name: string;
+  lang: string;
+}
+
+let activeAudioEl: HTMLAudioElement | null = null;
+let activeAudioUrl: string | null = null;
+let activeTtsAbort: AbortController | null = null;
+let speechGenerationId = 0;
+
+export function interruptAllSpeech(): void {
+  speechGenerationId += 1;
+  if (activeTtsAbort) {
+    try {
+      activeTtsAbort.abort();
+    } catch {
+      // Ignore abort failure
+    }
+    activeTtsAbort = null;
+  }
+  if (activeAudioEl) {
+    try {
+      activeAudioEl.pause();
+      activeAudioEl.currentTime = 0;
+    } catch {
+      // Ignore HTMLAudioElement error
+    }
+    activeAudioEl = null;
+  }
+  if (activeAudioUrl) {
+    try {
+      URL.revokeObjectURL(activeAudioUrl);
+    } catch {
+      // Ignore URL cleanup error
+    }
+    activeAudioUrl = null;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore speech synthesis error
+    }
+  }
+}
+
+export async function listMicrophoneInputs(): Promise<MicroPhoneOption[]> {
+  if (typeof navigator === 'undefined' || !navigator.mediaDevices?.enumerateDevices) {
+    return [];
+  }
+  try {
+    const devs = await navigator.mediaDevices.enumerateDevices();
+    return devs
+      .filter((d) => d.kind === 'audioinput')
+      .map((d, idx) => ({
+        deviceId: d.deviceId,
+        label: d.label || `Microphone ${idx + 1}`,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+export function listSpeechVoices(): SpeechVoiceOption[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return [];
+  }
+  try {
+    return window.speechSynthesis.getVoices().map((v) => ({
+      voiceURI: v.voiceURI,
+      name: v.name,
+      lang: v.lang,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+function speakWithBrowserSynthesis(
+  text: string,
+  language: string,
+  opts?: { voiceUri?: string; rate?: number; pitch?: number },
+  onEnd?: () => void
+): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text.trim()) {
+    onEnd?.();
     return;
   }
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    if (language === 'hi') {
-      utterance.lang = 'hi-IN';
-    } else if (language === 'hinglish') {
-      utterance.lang = 'en-IN';
-    } else {
-      utterance.lang = 'en-US';
+    utterance.lang = resolveSpeechLocale(language);
+    utterance.rate = clampSpeechRate(opts?.rate ?? 1.03);
+    utterance.pitch = clampSpeechPitch(opts?.pitch ?? 1.0);
+    if (opts?.voiceUri) {
+      const matched = window.speechSynthesis.getVoices().find((v) => v.voiceURI === opts.voiceUri);
+      if (matched) utterance.voice = matched;
     }
-    utterance.rate = 1.03;
+    utterance.onend = () => onEnd?.();
+    utterance.onerror = () => onEnd?.();
     window.speechSynthesis.speak(utterance);
   } catch {
-    // Ignore TTS errors in headless environments
+    onEnd?.();
   }
+}
+
+export function speakText(text: string, language: string): void {
+  void speakWithOptions({ text, language });
+}
+
+export async function speakWithOptions(params: {
+  text: string;
+  language: string;
+  prefs?: {
+    voiceUri?: string;
+    rate?: number;
+    pitch?: number;
+    ttsEngine?: TtsEnginePreference;
+  };
+  onStart?: () => void;
+  onEnd?: () => void;
+}): Promise<void> {
+  const clean = params.text.trim();
+  if (!clean || typeof window === 'undefined') {
+    params.onEnd?.();
+    return;
+  }
+
+  interruptAllSpeech();
+  const gen = speechGenerationId;
+  params.onStart?.();
+
+  const engine = params.prefs?.ttsEngine ?? 'browser';
+  if (engine === 'gemini_tts') {
+    const controller = new AbortController();
+    activeTtsAbort = controller;
+    try {
+      const res = await fetch('/api/v1/voice/speak', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          text: clean,
+          voiceName: params.prefs?.voiceUri || undefined,
+        }),
+      });
+      if (gen !== speechGenerationId) return;
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.ok && ct.includes('application/json')) {
+        const json = (await res.json()) as {
+          ok?: boolean;
+          audioBase64?: string;
+          mimeType?: string;
+        };
+        const b64 = json?.audioBase64;
+        const mime = json?.mimeType || 'audio/wav';
+        if (json.ok && b64) {
+          const binary = atob(b64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const blob = new Blob([bytes], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio(url);
+          audio.playbackRate = clampSpeechRate(params.prefs?.rate ?? 1.0);
+          activeAudioUrl = url;
+          activeAudioEl = audio;
+          audio.onended = () => {
+            if (gen === speechGenerationId) {
+              interruptAllSpeech();
+              params.onEnd?.();
+            }
+          };
+          audio.onerror = () => {
+            if (gen === speechGenerationId) {
+              speakWithBrowserSynthesis(clean, params.language, params.prefs, params.onEnd);
+            }
+          };
+          await audio.play();
+          return;
+        }
+      }
+    } catch {
+      if (gen !== speechGenerationId) return;
+    } finally {
+      if (activeTtsAbort === controller) activeTtsAbort = null;
+    }
+  }
+
+  if (gen !== speechGenerationId) return;
+  speakWithBrowserSynthesis(clean, params.language, params.prefs, params.onEnd);
 }
 
 export interface SpeechRecognitionLike {
@@ -113,6 +298,6 @@ export function createBrowserSpeechRecognition(language: string): SpeechRecognit
   const rec = new Ctor();
   rec.continuous = true;
   rec.interimResults = true;
-  rec.lang = language === 'hi' ? 'hi-IN' : language === 'hinglish' ? 'en-IN' : 'en-US';
+  rec.lang = resolveSpeechLocale(language);
   return rec;
 }

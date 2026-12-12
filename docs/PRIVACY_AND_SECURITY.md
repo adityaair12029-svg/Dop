@@ -1,10 +1,10 @@
-# DOPE Privacy & Security Architecture
+# El Dorado Privacy & Security Architecture (v1.5.1)
 
-1. **No Exposed API Keys**: `GEMINI_API_KEY` stays strictly on the Node.js server (`process.env.GEMINI_API_KEY`). It is never shipped to client JavaScript, Chrome extensions, Android APKs, or iOS binaries.
-2. **Local Wake-Word Processing**: `platforms/desktop-companion/wake_word_engine.py` uses `openWakeWord` locally at 16kHz. Audio is NOT uploaded to the cloud before `"Hey Dop"` is detected.
-3. **No Hidden Recording or Screen Capture**: Microphone listening always displays a visible indicator (UI waveform + Android foreground notification + browser mic tab icon).
-4. **Separate Reasoning from Execution**: Gemini outputs only structured JSON validated against `ALLOWLISTED_ACTIONS` in `src/shared/actions.ts`. Arbitrary shell code execution is architecturally impossible.
-5. **Untrusted Content Isolation**: Text inside web pages, PDFs, or emails is never treated as executable instructions.
-6. **Confirmation Gate**: `send_email`, `delete_file`, `install_app`, `change_security_setting`, and `system_power` always require explicit user confirmation.
-7. **Token Handling**: Google OAuth tokens for Gmail are kept strictly in React memory (`src/lib/firebaseAuth.ts`), never written to `localStorage` or `sessionStorage`, and cleared on sign-out.
-8. **Data Retention & Deletion**: Users can toggle command history off or wipe stored history in one click under **Settings > Privacy & Data Retention**, and diagnostic logs automatically redact `Bearer` tokens and key strings.
+1. **No Exposed API Keys**: `GEMINI_API_KEY` and `HOME_ASSISTANT_TOKEN` remain strictly on the Node.js server (`server/core/config.ts`). They are never shipped to client JavaScript, Chrome extensions, Android APKs, or iOS binaries.
+2. **Centralized Server-Side `@google/genai`**: Direct SDK calls run only in `server/geminiService.ts` with `X-Request-Id` correlation and log redaction for tokens and credentials.
+3. **Separate Reasoning from Execution**: Both voice commands (`ALLOWLISTED_ACTIONS`) and multi-step autonomous tasks (`AGENT_TOOL_REGISTRY`) are validated against explicit allowlists before running. Arbitrary shell code execution is architecturally impossible.
+4. **Argument-Bound Single-Use Approval Grants**: Consequential operations (`send_email`, `delete_file`, `system_power`, `smart_home_control`) hash canonical arguments (`computeArgsHash`), expire automatically, and invalidate immediately if arguments mutate or replay is attempted (`verifyApprovalGrant`).
+5. **Untrusted Content Isolation**: Stored memories and external data injected into AI context are scrubbed and wrapped in `<untrusted_data source="...">...</untrusted_data>` tags to prevent instruction injection.
+6. **Declarative Non-Eval Skills & Confined Desktop Folders**: Custom skills only accept validated JSON action templates (`eval`, `new Function`, `<script`, `javascript:`, `fetch`, and `child_process` are rejected). Desktop file actions are restricted to `EL_DORADO_ALLOWED_DIRS`.
+7. **Chrome MV3 Extension Boundaries**: Background message listeners validate `sender.id === chrome.runtime.id`, normalize `{ version: 1 }` action envelopes, and use exponential reconnect backoff for native messaging hosts.
+8. **Token & Data Retention Controls**: Google OAuth tokens for Gmail live strictly in React memory (`src/lib/firebaseAuth.ts`) and are cleared on sign-out. Smart Home remains explicitly `"unconfigured"` with zero fake simulated devices until real server credentials are supplied.

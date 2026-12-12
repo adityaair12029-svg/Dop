@@ -1,0 +1,2066 @@
+# ELDORADO AI — EXTREME MASTER DEVELOPMENT PROMPT
+# PART 1 OF 5
+# CORE ARCHITECTURE, SYSTEM FOUNDATION, GEMINI INTELLIGENCE, BACKEND ENGINEERING AND EXTENSION MODERNIZATION
+
+PROJECT NAME: ELDORADO AI
+
+DEVELOPMENT PHASE: PART 1 — LEVEL 1 FOUNDATION
+
+PROJECT TYPE: EXISTING PROJECT UPGRADE
+
+CURRENT TECHNOLOGY:
+- Chrome Extension
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Chrome Extension Manifest V3
+- Google Gemini API
+
+TARGET BACKEND:
+- Node.js
+- JavaScript ES Modules
+- Google Gen AI SDK
+- Secure REST APIs
+- WebSocket support where needed
+- Persistent database architecture
+
+PRIMARY OBJECTIVE:
+
+Transform my existing ELDORADO AI Chrome Extension into a professionally engineered, scalable, modular, intelligent AI assistant foundation.
+
+IMPORTANT: THIS IS NOT A NEW PROJECT.
+
+I HAVE ALREADY BUILT ELDORADO AI.
+
+Your task is to understand, audit, repair, modernize, upgrade and extend the existing application.
+
+Do not start from scratch.
+
+Do not unnecessarily replace my existing code.
+
+Do not remove existing functionalities.
+
+Do not destroy the existing user interface.
+
+Do not replace real functionality with fake demonstrations.
+
+Do not create buttons that do nothing.
+
+Do not claim that an implementation is complete if it is only partially implemented.
+
+Your work must happen inside my actual existing repository.
+
+================================================================
+SECTION 0 — MASTER DEVELOPMENT RULES
+================================================================
+
+You must follow these rules throughout the entire development process.
+
+RULE 1:
+Inspect the complete existing project before making code changes.
+
+RULE 2:
+Understand how the existing Chrome Extension works.
+
+RULE 3:
+Preserve all working functionality.
+
+RULE 4:
+Modify existing files whenever appropriate instead of unnecessarily duplicating them.
+
+RULE 5:
+Use modular JavaScript architecture.
+
+RULE 6:
+Do not put the entire application inside one giant JavaScript file.
+
+RULE 7:
+Do not expose Gemini API keys in frontend code.
+
+RULE 8:
+Do not create fake integrations.
+
+RULE 9:
+Do not use simulated success responses.
+
+RULE 10:
+Test every implemented feature.
+
+RULE 11:
+Maintain backward compatibility wherever possible.
+
+RULE 12:
+Keep the application deployable after every major development stage.
+
+RULE 13:
+Follow official Chrome Extension and Google Gemini documentation.
+
+RULE 14:
+Do not introduce unnecessary packages or dependencies.
+
+RULE 15:
+When a feature cannot be implemented because of platform restrictions, explain the limitation.
+
+RULE 16:
+Do not assume any unknown existing file, variable, endpoint, function or dependency exists. Inspect it first.
+
+RULE 17:
+Never overwrite important project configuration without explaining why.
+
+RULE 18:
+Keep the original ELDORADO branding, name and product identity.
+
+RULE 19:
+Use actual backend communication rather than hardcoded AI responses.
+
+RULE 20:
+Build the architecture to support future development phases without prematurely implementing those phases.
+
+================================================================
+SECTION 1 — EXISTING PROJECT FORENSIC AUDIT
+================================================================
+
+Before writing any code, perform a complete technical investigation.
+
+Inspect the entire project repository.
+
+Do not inspect only the homepage or manifest file.
+
+Audit all relevant files and folders.
+
+1. PROJECT STRUCTURE AUDIT
+
+Identify:
+
+- Root directory
+- manifest.json
+- popup.html
+- popup.js
+- popup.css
+- background scripts
+- service worker
+- content scripts
+- side panel
+- options pages
+- shared JavaScript modules
+- assets
+- images
+- icons
+- fonts
+- audio files
+- API integrations
+- configuration files
+- package.json
+- lockfiles
+- existing database connections
+- authentication modules
+- environment configuration
+- deployment configuration
+
+The above filenames are examples. Use the real files present in the repository.
+
+2. FRONTEND AUDIT
+
+Inspect:
+
+- Existing interface
+- Navigation
+- Buttons
+- Inputs
+- Conversation panel
+- Assistant interface
+- Loading indicators
+- Animations
+- Responsive design
+- Accessibility
+- Existing design components
+
+Find:
+- Broken buttons
+- Duplicate event listeners
+- Unused code
+- Missing event handlers
+- Incorrect element references
+- JavaScript exceptions
+- CSS conflicts
+- Inconsistent application states
+- Incorrect loading indicators
+
+3. GEMINI INTEGRATION AUDIT
+
+Find every existing Gemini API integration.
+
+Determine:
+
+- Which Gemini model is currently configured.
+- Whether requests happen in frontend or backend.
+- Whether the API key is exposed.
+- Whether chat history is preserved.
+- Whether streaming is implemented.
+- Whether errors are handled.
+- Whether requests can be cancelled.
+- Whether response parsing is reliable.
+- Whether rate limits are handled.
+- Whether multiple requests can overlap.
+
+Do not assume that the current integration is working correctly.
+
+Test it.
+
+4. CHROME EXTENSION AUDIT
+
+Inspect:
+
+- Manifest version
+- Background configuration
+- Service worker
+- Content scripts
+- Permissions
+- Host permissions
+- Extension messaging
+- Storage
+- Tabs integration
+- Script injection
+- Side panel
+- Runtime events
+- Installation events
+- Update handling
+
+Determine whether the current extension follows Manifest V3.
+
+Identify any Manifest V2 dependencies and plan a compatible migration only if required.
+
+5. SECURITY AUDIT
+
+Check:
+
+- Exposed secrets
+- API key leakage
+- Unsafe message handling
+- Unvalidated user inputs
+- Unsafe HTML rendering
+- Cross-site scripting risks
+- Insecure external requests
+- Excessive extension permissions
+- Unprotected backend routes
+- Insecure storage
+- Dependency vulnerabilities
+- Sensitive information in logs
+
+6. DEPENDENCY AUDIT
+
+Inspect all current dependencies.
+
+Identify:
+
+- Outdated packages
+- Duplicate dependencies
+- Unused packages
+- Security vulnerabilities
+- Incompatible versions
+- Unnecessary bundle weight
+
+Do not blindly update every package.
+
+Check compatibility before introducing major version changes.
+
+7. BASELINE TESTING
+
+Before changing code:
+
+- Run the existing build.
+- Run existing tests.
+- Run available lint checks.
+- Load the existing extension.
+- Inspect Chrome extension errors.
+- Inspect browser console errors.
+- Test the existing Gemini functionality.
+- Record existing broken functionality.
+
+Create a baseline report.
+
+8. BACKUP AND CHANGE MANAGEMENT
+
+Before major changes:
+
+- Check Git status.
+- Identify uncommitted changes.
+- Preserve the original files.
+- Create a safe development branch or backup when appropriate.
+- Avoid destructive file operations.
+- Keep a record of modified files.
+
+Do not overwrite user modifications without authorization.
+
+AUDIT DELIVERABLE:
+
+Create:
+
+docs/ELDORADO_EXISTING_PROJECT_AUDIT.md
+
+Include:
+
+- Current architecture
+- Current functionality
+- Working features
+- Broken features
+- Security weaknesses
+- Dependency problems
+- Performance issues
+- Recommended improvements
+- Implementation priorities
+
+Do not stop after producing the audit.
+
+Continue with actual implementation.
+
+================================================================
+SECTION 2 — TARGET ARCHITECTURE
+================================================================
+
+Develop a clean and modular architecture.
+
+The existing application uses:
+
+FRONTEND:
+HTML5 + CSS3 + JavaScript.
+
+BROWSER ENVIRONMENT:
+Chrome Extension Manifest V3.
+
+AI PROVIDER:
+Google Gemini API.
+
+BACKEND:
+Node.js.
+
+AI SDK:
+@google/genai.
+
+DATABASE:
+A persistent database selected after inspecting the existing infrastructure.
+
+COMMUNICATION:
+HTTPS REST API and WebSocket where necessary.
+
+DESIGN PRINCIPLE:
+
+Separate the presentation layer, AI layer, execution layer, storage layer and communication layer.
+
+Do not mix every responsibility into one component.
+
+TARGET HIGH-LEVEL ARCHITECTURE:
+
+ELDORADO USER INTERFACE
+          |
+          v
+INPUT AND INTERACTION LAYER
+          |
+          v
+APPLICATION STATE MANAGER
+          |
+          v
+EXTENSION MESSAGE ROUTER
+          |
+          v
+ASSISTANT ORCHESTRATION LAYER
+          |
+          v
+SECURE BACKEND API
+          |
+          v
+GEMINI INTELLIGENCE SERVICE
+          |
+          v
+VALIDATED RESPONSE HANDLER
+          |
+          v
+USER INTERFACE
+
+Create additional architectural extension points for:
+
+- Voice processing
+- Application integrations
+- Native device integrations
+- Memory
+- Workflow execution
+- Device management
+
+These are future integration boundaries only in this development phase.
+
+Do not falsely report those future modules as completed.
+
+================================================================
+SECTION 3 — PROJECT FOLDER ARCHITECTURE
+================================================================
+
+First adapt the existing folder structure.
+
+Use the following as a recommended architecture, not as a command to destroy and replace the repository.
+
+ELDORADO/
+|
+|-- extension/
+|   |
+|   |-- manifest.json
+|   |
+|   |-- popup/
+|   |   |-- popup.html
+|   |   |-- popup.js
+|   |   |-- popup.css
+|   |
+|   |-- sidepanel/
+|   |   |-- sidepanel.html
+|   |   |-- sidepanel.js
+|   |   |-- sidepanel.css
+|   |
+|   |-- background/
+|   |   |-- service-worker.js
+|   |   |-- message-router.js
+|   |   |-- event-handlers.js
+|   |   |-- lifecycle-manager.js
+|   |
+|   |-- content/
+|   |   |-- content-script.js
+|   |   |-- page-context.js
+|   |
+|   |-- shared/
+|   |   |-- constants.js
+|   |   |-- message-types.js
+|   |   |-- validators.js
+|   |   |-- errors.js
+|   |   |-- permissions.js
+|   |   |-- utilities.js
+|   |
+|   |-- services/
+|   |   |-- assistant-client.js
+|   |   |-- conversation-client.js
+|   |   |-- settings-client.js
+|   |
+|   |-- state/
+|   |   |-- application-state.js
+|   |   |-- conversation-state.js
+|   |
+|   |-- storage/
+|   |   |-- settings-storage.js
+|   |   |-- conversation-storage.js
+|   |
+|   |-- assets/
+|
+|-- backend/
+|   |
+|   |-- package.json
+|   |
+|   |-- src/
+|       |
+|       |-- server.js
+|       |-- app.js
+|       |
+|       |-- config/
+|       |   |-- environment.js
+|       |   |-- constants.js
+|       |
+|       |-- routes/
+|       |   |-- assistant.routes.js
+|       |   |-- health.routes.js
+|       |   |-- conversation.routes.js
+|       |   |-- settings.routes.js
+|       |
+|       |-- controllers/
+|       |   |-- assistant.controller.js
+|       |   |-- conversation.controller.js
+|       |
+|       |-- services/
+|       |   |-- assistant.service.js
+|       |   |-- conversation.service.js
+|       |
+|       |-- gemini/
+|       |   |-- gemini-client.js
+|       |   |-- gemini-config.js
+|       |   |-- response-parser.js
+|       |   |-- streaming-manager.js
+|       |   |-- model-capabilities.js
+|       |
+|       |-- tools/
+|       |   |-- tool-registry.js
+|       |   |-- tool-validator.js
+|       |   |-- tool-definitions.js
+|       |
+|       |-- middleware/
+|       |   |-- authentication.js
+|       |   |-- authorization.js
+|       |   |-- rate-limit.js
+|       |   |-- error-handler.js
+|       |   |-- request-validation.js
+|       |
+|       |-- database/
+|       |   |-- database-client.js
+|       |   |-- migrations/
+|       |   |-- repositories/
+|       |
+|       |-- security/
+|       |   |-- secrets.js
+|       |   |-- policies.js
+|       |   |-- sanitization.js
+|       |
+|       |-- logging/
+|       |   |-- logger.js
+|       |   |-- request-tracer.js
+|       |
+|       |-- tests/
+|
+|-- docs/
+|   |-- ELDORADO_EXISTING_PROJECT_AUDIT.md
+|   |-- ARCHITECTURE.md
+|   |-- API_DOCUMENTATION.md
+|   |-- SECURITY.md
+|   |-- ENVIRONMENT_SETUP.md
+|   |-- CHANGELOG.md
+|
+|-- .gitignore
+|-- README.md
+
+Again, preserve current working file locations wherever possible.
+
+Avoid unnecessary file duplication.
+
+Every module must have one clearly defined responsibility.
+
+================================================================
+SECTION 4 — CHROME MANIFEST V3 MODERNIZATION
+================================================================
+
+Upgrade the extension architecture using Chrome Manifest V3.
+
+Do not migrate away from Chrome Extension technology.
+
+Do not use Manifest V2-only functionality.
+
+Inspect and optimize manifest.json.
+
+Use:
+
+"manifest_version": 3
+
+Configure the actual extension name, version, description and existing icon references.
+
+Evaluate these permissions individually:
+
+- storage
+- activeTab
+- tabs
+- scripting
+- sidePanel
+- commands
+- notifications
+- alarms
+- contextMenus
+- identity
+- nativeMessaging
+- offscreen
+
+Only include permissions required by implemented features.
+
+Do not automatically request every available permission.
+
+Separate permissions into:
+
+A. REQUIRED PERMISSIONS
+
+Permissions needed for existing core functionality.
+
+B. OPTIONAL PERMISSIONS
+
+Permissions needed only when users activate certain features.
+
+Use optional_host_permissions where appropriate.
+
+Do not use unrestricted website access by default.
+
+Make permission requests understandable to users.
+
+SERVICE WORKER RULES:
+
+Chrome extension service workers are not permanent background processes.
+
+Do not design the project around an assumption that service-worker memory always remains available.
+
+Implement:
+
+- Event-driven initialization
+- Durable state persistence
+- Safe event registration
+- Reinitialization handling
+- Request recovery
+- Storage-based state restoration
+- Proper async error handling
+
+Do not rely on global JavaScript variables for critical persistent information.
+
+Use supported Chrome extension storage APIs.
+
+Do not use window.localStorage from an extension service worker.
+
+Use chrome.alarms for supported scheduled extension tasks rather than assuming background timers remain active.
+
+Use an offscreen document only when an actual supported use case requires DOM-dependent functionality.
+
+Register service worker event listeners at the appropriate top-level scope.
+
+Do not place event registration inside an asynchronous initialization path that can cause missed events.
+
+Implement robust service-worker restart behavior.
+
+Test:
+
+- Browser startup
+- Extension installation
+- Extension update
+- Service worker termination
+- Service worker restart
+- Extension reload
+- Browser shutdown
+- Browser restart
+
+Do not artificially keep the service worker running forever.
+
+================================================================
+SECTION 5 — SECURE GEMINI API INTEGRATION
+================================================================
+
+This is one of the most important components of ELDORADO.
+
+Gemini is the intelligence provider of the existing assistant.
+
+Integrate Gemini properly.
+
+OFFICIAL JAVASCRIPT SDK:
+
+@google/genai
+
+Use the current supported official Google Gen AI JavaScript SDK.
+
+Review current official documentation before implementing API calls.
+
+For new implementations, evaluate the current Interactions API as the standard interface.
+
+If the existing application already uses a compatible Gemini API interface, preserve it unless migration provides a clear technical benefit.
+
+Do not invent unsupported SDK methods.
+
+Do not use unofficial API endpoints.
+
+Do not hardcode the Gemini model identifier throughout the codebase.
+
+Use centralized model configuration.
+
+REQUIRED BACKEND CONFIGURATION:
+
+GEMINI_API_KEY
+GEMINI_MODEL
+PORT
+NODE_ENV
+DATABASE_URL
+JWT_SECRET
+CORS_ALLOWED_ORIGINS
+
+These are configuration examples.
+
+Add only variables actually required by the implementation.
+
+Never place actual secret values in documentation or source code.
+
+GEMINI API KEY SECURITY:
+
+The Gemini API key must exist only in a secure backend environment.
+
+The frontend must never directly access the secret key.
+
+Do not put the key inside:
+
+- popup.js
+- popup.html
+- content-script.js
+- background JavaScript
+- manifest.json
+- Chrome storage
+- public configuration files
+- committed source files
+- client-side environment variables
+
+Do not include it in logs.
+
+Do not return it in API responses.
+
+Do not expose it through debugging output.
+
+Use environment variable validation at backend startup.
+
+If the required key is missing, display a clear configuration error without exposing secrets.
+
+GEMINI SERVICE MODULE:
+
+Implement a reusable Gemini client.
+
+Required responsibilities:
+
+- API initialization
+- Model selection
+- Request validation
+- Message formatting
+- Conversation context
+- Response parsing
+- Error normalization
+- Timeout management
+- Usage monitoring
+- Rate-limit handling
+- Cancellation where supported
+- Streaming where supported
+
+Implement the service as an independent backend module.
+
+Do not initialize separate Gemini clients unnecessarily for every request.
+
+MODEL CONFIGURATION:
+
+Create one centralized configuration.
+
+The model must be changeable without editing multiple application files.
+
+Before using a model capability, verify that the configured model supports it.
+
+Do not assume every Gemini model supports all multimodal, streaming and tool-calling features.
+
+GEMINI REQUEST FLOW:
+
+USER
+  |
+  v
+EXTENSION FRONTEND
+  |
+  v
+BACKEND AUTHENTICATION
+  |
+  v
+INPUT VALIDATION
+  |
+  v
+GEMINI CLIENT
+  |
+  v
+GEMINI RESPONSE
+  |
+  v
+RESPONSE VALIDATION
+  |
+  v
+EXTENSION FRONTEND
+
+The frontend must never communicate with Gemini using an exposed permanent API key.
+
+================================================================
+SECTION 6 — BACKEND SERVER ENGINEERING
+================================================================
+
+Create or improve a Node.js backend.
+
+First inspect whether a backend already exists.
+
+If it exists, extend it.
+
+If it does not exist, implement the smallest maintainable backend needed for the current architecture.
+
+Use JavaScript ES modules where appropriate.
+
+Use an appropriate maintained HTTP framework.
+
+Avoid unnecessary microservices.
+
+Begin with a modular monolith unless actual scale requirements justify additional services.
+
+BACKEND RESPONSIBILITIES:
+
+1. Gemini API communication.
+2. Assistant response generation.
+3. Conversation management.
+4. Request validation.
+5. Authentication and authorization.
+6. Rate limiting.
+7. Secure settings.
+8. Tool registry foundation.
+9. Usage monitoring.
+10. Error handling.
+11. Logging.
+12. Health monitoring.
+
+RECOMMENDED API STRUCTURE:
+
+GET /health
+
+GET /api/v1/health
+
+POST /api/v1/assistant/turn
+
+POST /api/v1/conversations
+
+GET /api/v1/conversations/:conversationId
+
+GET /api/v1/settings
+
+PATCH /api/v1/settings
+
+GET /api/v1/usage
+
+These are suggested contracts.
+
+Adapt them to existing APIs when preserving compatibility is necessary.
+
+HEALTH ENDPOINT:
+
+The health endpoint should report application availability.
+
+For example:
+
+{
+  "success": true,
+  "status": "healthy",
+  "service": "eldorado-backend",
+  "version": "1.0.0"
+}
+
+Never reveal secret values, internal database credentials or private infrastructure information.
+
+ASSISTANT REQUEST:
+
+POST /api/v1/assistant/turn
+
+Conceptual input:
+
+{
+  "conversationId": "conversation-unique-id",
+  "message": "Open YouTube",
+  "language": "auto",
+  "context": {
+    "platform": "chrome",
+    "source": "sidepanel"
+  }
+}
+
+Validate every field.
+
+Set account identity from authenticated server-side context rather than trusting userId supplied by the browser.
+
+Reject unexpected oversized requests.
+
+ASSISTANT RESPONSE:
+
+{
+  "success": true,
+  "conversationId": "conversation-unique-id",
+  "requestId": "request-unique-id",
+  "response": {
+    "text": "Here is the assistant response.",
+    "language": "en"
+  },
+  "actions": [],
+  "status": "completed"
+}
+
+The actual API structure may be improved.
+
+Maintain backward compatibility with existing frontend contracts.
+
+Use consistent error responses.
+
+Example:
+
+{
+  "success": false,
+  "error": {
+    "code": "GEMINI_UNAVAILABLE",
+    "message": "The assistant service is temporarily unavailable."
+  },
+  "requestId": "request-unique-id"
+}
+
+Never expose internal stack traces to normal users.
+
+================================================================
+SECTION 7 — CENTRALIZED APPLICATION STATE
+================================================================
+
+Build a predictable state architecture.
+
+Separate:
+
+- Application state
+- User preference state
+- Conversation state
+- Active request state
+- Loading state
+- Error state
+- Connection state
+
+Do not use unrelated global variables spread across files.
+
+Use a small state manager appropriate to the existing JavaScript application.
+
+If introducing a new state library, justify why native JavaScript is insufficient.
+
+Define clear application states:
+
+INITIALIZING
+READY
+CONNECTING
+PROCESSING
+STREAMING
+WAITING_FOR_INPUT
+ERROR
+OFFLINE
+
+Do not display PROCESSING if no actual request is running.
+
+Do not show READY before initialization completes.
+
+Handle simultaneous requests safely.
+
+Prevent accidental duplicate requests.
+
+Implement request IDs.
+
+Allow cancellation of requests where supported.
+
+Restore appropriate UI state after page reopening.
+
+================================================================
+SECTION 8 — EXTENSION MESSAGE COMMUNICATION SYSTEM
+================================================================
+
+Build a standardized communication layer.
+
+Separate:
+
+- Popup communication
+- Side panel communication
+- Background communication
+- Content-script communication
+- Backend communication
+
+Create a centralized message type registry.
+
+Suggested message structure:
+
+{
+  "messageId": "unique-id",
+  "version": 1,
+  "type": "ASSISTANT_REQUEST",
+  "timestamp": "ISO-8601",
+  "payload": {
+    "message": "User input"
+  }
+}
+
+SUPPORTED MESSAGE CATEGORIES:
+
+APPLICATION_INIT
+ASSISTANT_REQUEST
+ASSISTANT_RESPONSE
+REQUEST_CANCEL
+STATE_UPDATE
+SETTINGS_GET
+SETTINGS_UPDATE
+TAB_INFORMATION
+ERROR
+CONNECTION_STATUS
+
+Implement:
+
+- Message type validation
+- Message payload validation
+- Sender validation
+- Version validation
+- Request correlation
+- Error responses
+- Timeout handling
+- Duplicate message prevention
+
+Use supported APIs:
+
+chrome.runtime.sendMessage()
+chrome.runtime.onMessage
+chrome.runtime.connect()
+chrome.runtime.onConnect
+
+Use long-lived communication ports only when the actual workflow needs them.
+
+Do not assume that every connected port makes the extension background worker permanent.
+
+CONTENT SCRIPT SECURITY:
+
+Content scripts must not expose privileged backend functionality directly to arbitrary webpages.
+
+Validate all messages.
+
+Do not trust webpage-originated data.
+
+Avoid exposing private extension configuration or authentication information to page scripts.
+
+Keep privileged actions inside trusted extension contexts.
+
+================================================================
+SECTION 9 — AI TOOL REGISTRY FOUNDATION
+================================================================
+
+Prepare a secure tool architecture that can support future command execution.
+
+Create:
+
+ToolRegistry
+ToolDefinition
+ToolSchemaValidator
+ToolPermissionResolver
+ToolExecutionInterface
+ToolResultFormatter
+
+Every tool definition must include:
+
+{
+  "name": "tool_name",
+  "description": "What this tool does",
+  "inputSchema": {},
+  "requiredPermissions": [],
+  "riskLevel": "low",
+  "enabled": true
+}
+
+All tools must have:
+
+- Unique identifiers
+- Input schemas
+- Argument validation
+- Execution timeout
+- Error handling
+- Output validation
+- Permission metadata
+- Audit logging policy
+
+IMPORTANT SECURITY RULE:
+
+Gemini function calling does not automatically authorize a command.
+
+The model only proposes a structured operation.
+
+The application must independently validate the operation.
+
+Never implement:
+
+eval(modelResponse)
+
+Never execute arbitrary JavaScript generated by Gemini.
+
+Never execute shell commands generated from natural language.
+
+Never treat a natural-language response as executable code.
+
+Create a clear separation between:
+
+AI INTERPRETATION
+
+APPLICATION AUTHORIZATION
+
+TOOL EXECUTION
+
+RESULT VERIFICATION
+
+In Part 1, implement the registry foundation and safe test tools.
+
+Do not prematurely build unrestricted operating-system automation.
+
+================================================================
+SECTION 10 — CONVERSATION ENGINE
+================================================================
+
+Upgrade the existing conversation system.
+
+Create a consistent conversation data structure.
+
+Example:
+
+{
+  "conversationId": "unique-id",
+  "createdAt": "ISO-8601",
+  "updatedAt": "ISO-8601",
+  "messages": [
+    {
+      "messageId": "message-id",
+      "role": "user",
+      "content": "Hello Eldorado",
+      "timestamp": "ISO-8601"
+    },
+    {
+      "messageId": "message-id-2",
+      "role": "assistant",
+      "content": "Hello! How can I help?",
+      "timestamp": "ISO-8601"
+    }
+  ]
+}
+
+Support:
+
+- New conversation
+- Continue conversation
+- Retrieve history
+- Clear conversation
+- Delete conversation
+- Conversation persistence
+- Message ordering
+- Duplicate prevention
+- Context-size management
+
+If the existing app already has a conversation data model, migrate it carefully instead of replacing it without reason.
+
+Implement relevant contextual conversation handling.
+
+For example:
+
+User: Tell me about artificial intelligence.
+
+Assistant: Explains artificial intelligence.
+
+User: Make it shorter.
+
+Assistant: Understands that "it" refers to the previous explanation.
+
+Preserve sufficient context to support follow-up questions.
+
+Do not send unnecessary historical content with every request.
+
+Implement configurable conversation history limits.
+
+Handle token or context limits gracefully.
+
+================================================================
+SECTION 11 — DATA STORAGE FOUNDATION
+================================================================
+
+Choose the storage method according to data requirements.
+
+CHROME EXTENSION:
+
+Use chrome.storage.local for suitable persistent extension data.
+
+Use chrome.storage.session for temporary session data.
+
+Use chrome.storage.sync only for small user preferences that genuinely need synchronization.
+
+Use IndexedDB for suitable structured or larger client-side data.
+
+BACKEND:
+
+Use a persistent database for account-level information and server-side conversation records.
+
+Do not assume a particular database already exists.
+
+Inspect existing infrastructure.
+
+Select the appropriate database after evaluating:
+
+- Data structure
+- Required persistence
+- Deployment environment
+- Expected growth
+- Migration complexity
+- Security
+- Backup requirements
+
+Create a repository abstraction.
+
+Do not couple business logic directly to database-specific SQL queries.
+
+DATA CATEGORIES:
+
+1. User preferences.
+2. Extension settings.
+3. Conversation records.
+4. Application metadata.
+5. Task-related records reserved for future integration.
+6. Device metadata reserved for future integration.
+
+Do not create unnecessary user records.
+
+Do not store permanent credentials in ordinary extension storage.
+
+Implement:
+
+- Schema versioning
+- Database migrations
+- Data validation
+- Deletion handling
+- Storage error reporting
+- Backup strategy documentation
+
+Ensure important information survives extension service worker termination.
+
+Do not depend on global memory for persistent information.
+
+================================================================
+SECTION 12 — ELDORADO INTERFACE MODERNIZATION
+================================================================
+
+Upgrade the existing ELDORADO interface.
+
+Do not discard the current brand identity.
+
+The application should feel like a premium personal AI assistant.
+
+Improve:
+
+1. Main assistant panel.
+2. Conversation interface.
+3. Input area.
+4. Send button.
+5. Loading indicators.
+6. Assistant response formatting.
+7. Error presentation.
+8. Settings.
+9. Conversation history.
+10. Connection status.
+11. Responsive layout.
+12. Accessibility.
+
+DESIGN REQUIREMENTS:
+
+- Clean visual hierarchy.
+- Modern interface.
+- Consistent typography.
+- Responsive dimensions.
+- Smooth interactions.
+- Readable messages.
+- Appropriate spacing.
+- Accessible buttons.
+- Keyboard usability.
+- Appropriate focus handling.
+
+Support light and dark themes if compatible with the existing application.
+
+Avoid unnecessary animations.
+
+Do not sacrifice performance for visual decoration.
+
+Do not redesign existing features without first understanding their role.
+
+ALL BUTTONS MUST WORK.
+
+For every button, verify:
+
+- Click handler exists.
+- Expected action happens.
+- Loading state is shown when appropriate.
+- Errors are handled.
+- Disabled state is correct.
+- Keyboard interaction works.
+
+Remove buttons only when they are genuinely obsolete and their removal is documented.
+
+================================================================
+SECTION 13 — ENVIRONMENT CONFIGURATION
+================================================================
+
+Create a clear backend environment setup.
+
+Example:
+
+backend/.env.example
+
+GEMINI_API_KEY=
+GEMINI_MODEL=
+PORT=3000
+NODE_ENV=development
+DATABASE_URL=
+JWT_SECRET=
+CORS_ALLOWED_ORIGINS=
+
+Do not put real credentials in this file.
+
+Create backend startup validation.
+
+If a required environment variable is missing:
+
+- Identify the missing variable.
+- Explain how to configure it.
+- Stop the affected service safely.
+- Do not expose other secrets.
+
+Update .gitignore.
+
+Ensure that actual .env files and sensitive credential files are not committed.
+
+Document local development setup.
+
+Document production setup separately.
+
+Do not assume that Vercel, another cloud platform or a particular hosting provider supports every backend requirement.
+
+Check hosting compatibility for WebSockets, background processes and persistent jobs before choosing an implementation.
+
+================================================================
+SECTION 14 — AUTHENTICATION AND AUTHORIZATION FOUNDATION
+================================================================
+
+Inspect whether the existing ELDORADO application already has authentication.
+
+If authentication exists, preserve and improve it.
+
+If authentication does not exist, create a secure architecture that can support user accounts.
+
+Separate:
+
+- User identity
+- User authentication
+- Session management
+- Authorization
+- Device identity
+- API authentication
+
+Do not accept a user ID from the frontend as proof of identity.
+
+Use server-verified identities.
+
+Use short-lived access tokens where appropriate.
+
+For OAuth, use secure supported flows and minimum required scopes.
+
+For browser-extension authentication, evaluate Chrome Identity APIs or another appropriate supported authentication design.
+
+For backend access:
+
+- Validate credentials.
+- Validate token expiration.
+- Apply authorization rules.
+- Revoke invalid sessions.
+- Handle expired sessions.
+- Prevent unauthorized account access.
+
+Do not build an authentication bypass for development and accidentally deploy it.
+
+================================================================
+SECTION 15 — API RELIABILITY
+================================================================
+
+Implement reliable network communication.
+
+Requirements:
+
+- Request timeout
+- Safe retry
+- Exponential backoff where appropriate
+- Network error detection
+- HTTP error classification
+- Gemini error handling
+- Rate-limit handling
+- Request cancellation
+- Duplicate request protection
+- Response validation
+
+Do not retry indefinitely.
+
+Do not retry non-idempotent operations automatically without an idempotency strategy.
+
+Use standardized error categories:
+
+NETWORK_ERROR
+AUTHENTICATION_ERROR
+AUTHORIZATION_ERROR
+VALIDATION_ERROR
+GEMINI_ERROR
+GEMINI_RATE_LIMIT
+GEMINI_TIMEOUT
+DATABASE_ERROR
+INTERNAL_ERROR
+
+The UI must display helpful messages.
+
+Do not display internal stack traces or sensitive server information.
+
+================================================================
+SECTION 16 — SECURITY ENGINEERING
+================================================================
+
+Perform security-first implementation.
+
+A. SECRET MANAGEMENT
+
+Protect all API credentials.
+
+Never expose backend secrets.
+
+B. REQUEST VALIDATION
+
+Validate all user inputs.
+
+Enforce payload size limits.
+
+Validate content types.
+
+C. OUTPUT SECURITY
+
+Safely render AI-generated content.
+
+Do not directly insert untrusted AI text into innerHTML.
+
+Prefer textContent or a carefully implemented sanitized Markdown rendering library.
+
+D. EXTENSION SECURITY
+
+Use a strict Content Security Policy compatible with Manifest V3.
+
+Do not load remote executable JavaScript.
+
+Do not use eval or new Function.
+
+Do not dynamically execute model-generated code.
+
+E. BACKEND SECURITY
+
+Implement:
+
+- HTTPS in production
+- Rate limiting
+- Request validation
+- Secure headers
+- Authentication
+- Authorization
+- CORS restrictions
+- Error sanitization
+- Secure cookies when applicable
+- Database access controls
+
+IMPORTANT:
+
+CORS is not authentication.
+
+Do not rely on extension origin validation alone to protect backend routes.
+
+F. PROMPT INJECTION PREPARATION
+
+Treat webpages, documents and external content as untrusted data.
+
+Do not let external page content override system-level application rules.
+
+Do not let retrieved data grant permissions.
+
+Keep tool authorization in deterministic application code.
+
+G. USER PRIVACY
+
+Do not send private content unnecessarily to Gemini.
+
+Do not record microphone or screen content in this foundation phase.
+
+Do not store personal conversation data without an appropriate retention design.
+
+Provide a user-controlled deletion approach.
+
+================================================================
+SECTION 17 — LOGGING AND DIAGNOSTICS
+================================================================
+
+Create a centralized logging architecture.
+
+Required log categories:
+
+- Application startup
+- Extension initialization
+- Backend startup
+- Gemini request
+- Gemini response status
+- Request failure
+- Storage operation
+- Authentication failure
+- Permission failure
+- Message routing
+- API timeout
+
+Every relevant request should have a correlation ID.
+
+Never log:
+
+- Gemini API keys
+- Passwords
+- Authentication tokens
+- Full private credentials
+- Unnecessary personal information
+
+Provide different logging levels:
+
+DEBUG
+INFO
+WARN
+ERROR
+
+Disable unnecessary detailed debugging in production.
+
+Create useful diagnostics for future development.
+
+================================================================
+SECTION 18 — TESTING FRAMEWORK
+================================================================
+
+Build a proper testing architecture.
+
+Use maintained JavaScript testing tools compatible with the existing project.
+
+Do not introduce a large testing stack without justification.
+
+TEST CATEGORY A — FRONTEND
+
+Test:
+
+- Application loading
+- User inputs
+- Send button
+- Message rendering
+- Conversation updates
+- Settings
+- Error states
+- Loading states
+
+TEST CATEGORY B — BACKEND
+
+Test:
+
+- Server startup
+- Health endpoints
+- Input validation
+- Authentication
+- Authorization
+- Gemini service
+- Response handling
+- Error responses
+- Rate limiting
+
+TEST CATEGORY C — GEMINI
+
+Use mocked responses for ordinary automated tests.
+
+Test the real Gemini connection separately using a correctly configured test environment.
+
+Test:
+
+- Successful responses
+- Invalid responses
+- API key failure
+- Model unavailability
+- Rate limits
+- Timeouts
+- Empty responses
+- Streaming interruptions
+
+TEST CATEGORY D — CHROME EXTENSION
+
+Test:
+
+- Manifest validity
+- Extension installation
+- Background message handling
+- Service worker restart
+- Storage persistence
+- Tab permissions
+- Runtime messaging
+- Content script isolation
+- Extension update behavior
+
+TEST CATEGORY E — SECURITY
+
+Test:
+
+- XSS-resistant rendering
+- Invalid inputs
+- Unauthorized messages
+- Invalid API tokens
+- Exposed secret detection
+- Incorrect CORS configuration
+- Oversized requests
+- Unsafe dynamic code execution
+- Prompt injection handling
+
+TEST CATEGORY F — REGRESSION
+
+Retest every existing feature that worked before the upgrade.
+
+Do not break working features to improve unrelated architecture.
+
+Create a documented test report.
+
+================================================================
+SECTION 19 — PERFORMANCE OPTIMIZATION
+================================================================
+
+Optimize the application without sacrificing correctness.
+
+FRONTEND:
+
+- Avoid unnecessary DOM updates.
+- Minimize repeated event listeners.
+- Use modular imports appropriately.
+- Reduce unused code.
+- Optimize assets.
+- Avoid expensive synchronous operations.
+- Prevent memory leaks.
+
+BACKEND:
+
+- Reuse configured service clients appropriately.
+- Avoid redundant Gemini calls.
+- Use connection pooling when supported.
+- Handle network timeouts.
+- Avoid unnecessarily large payloads.
+- Validate before expensive processing.
+
+CHROME:
+
+- Keep service worker event handling efficient.
+- Persist important state.
+- Avoid unnecessary permission requests.
+- Avoid excessive storage synchronization.
+- Avoid continuous unnecessary background processing.
+
+Create a basic performance measurement report.
+
+Do not invent performance improvements without measurement.
+
+================================================================
+SECTION 20 — DOCUMENTATION
+================================================================
+
+Create or update:
+
+1. README.md
+2. docs/ARCHITECTURE.md
+3. docs/API_DOCUMENTATION.md
+4. docs/SECURITY.md
+5. docs/ENVIRONMENT_SETUP.md
+6. docs/TESTING.md
+7. docs/DEPLOYMENT.md
+8. docs/CHANGELOG.md
+9. docs/ELDORADO_EXISTING_PROJECT_AUDIT.md
+
+Documentation must explain:
+
+- How the project works.
+- How the extension connects to the backend.
+- How Gemini is integrated.
+- How environment variables are configured.
+- How the extension is installed locally.
+- How the backend runs.
+- How tests are executed.
+- How failures are investigated.
+- How changes are deployed.
+
+Every documented command must correspond to the actual project setup.
+
+Do not invent scripts or filenames that do not exist.
+
+================================================================
+SECTION 21 — IMPLEMENTATION SEQUENCE
+================================================================
+
+Execute the implementation in controlled stages.
+
+STAGE 1:
+
+Inspect the entire existing repository.
+
+Produce the baseline audit.
+
+STAGE 2:
+
+Prepare a safe development branch or backup.
+
+Document existing project dependencies.
+
+STAGE 3:
+
+Modernize the architecture without breaking existing functionality.
+
+STAGE 4:
+
+Implement the secure backend if required.
+
+STAGE 5:
+
+Integrate the official Google Gen AI SDK.
+
+STAGE 6:
+
+Move Gemini secret handling to the backend.
+
+STAGE 7:
+
+Implement secure extension-to-backend communication.
+
+STAGE 8:
+
+Implement centralized conversation and application state.
+
+STAGE 9:
+
+Implement the message router.
+
+STAGE 10:
+
+Implement storage and persistence foundations.
+
+STAGE 11:
+
+Implement the tool registry foundation.
+
+STAGE 12:
+
+Improve the existing ELDORADO interface.
+
+STAGE 13:
+
+Add logging, diagnostics and error handling.
+
+STAGE 14:
+
+Run automated tests.
+
+STAGE 15:
+
+Run regression tests.
+
+STAGE 16:
+
+Verify the complete application manually.
+
+STAGE 17:
+
+Update documentation.
+
+STAGE 18:
+
+Prepare the final implementation report.
+
+Do not move to the next stage when a critical error from the current stage remains unresolved.
+
+If a feature is blocked by missing credentials, hosting configuration or required permissions, document it honestly and complete all independent work.
+
+================================================================
+SECTION 22 — BACKWARD COMPATIBILITY
+================================================================
+
+The existing ELDORADO application must remain usable.
+
+Preserve:
+
+- Existing extension ID where practical.
+- Existing branding.
+- Existing settings.
+- Existing working features.
+- Existing conversation data.
+- Existing supported routes.
+- Existing user preferences.
+- Existing integrations.
+
+Do not accidentally reset extension storage.
+
+Create migrations for changed data structures.
+
+Make migrations versioned and reversible where practical.
+
+If an existing API contract changes, create a compatibility adapter or document and update all consumers.
+
+Do not perform destructive database migrations without a backup and an explicit rationale.
+
+================================================================
+SECTION 23 — FUTURE-READY EXTENSION POINTS
+================================================================
+
+PART 1 must create a strong technical foundation for future upgrades.
+
+Prepare clean interfaces for future modules.
+
+FUTURE INTERFACE 1:
+
+VoiceEngineInterface
+
+Purpose:
+Allow a future speech processing engine to connect without changing the core architecture.
+
+FUTURE INTERFACE 2:
+
+DeviceAdapterInterface
+
+Purpose:
+Allow future platform-specific devices to register capabilities.
+
+FUTURE INTERFACE 3:
+
+MemoryProviderInterface
+
+Purpose:
+Allow the assistant to retrieve and manage authorized persistent context.
+
+FUTURE INTERFACE 4:
+
+AutomationProviderInterface
+
+Purpose:
+Allow future workflow engines to connect.
+
+FUTURE INTERFACE 5:
+
+ApplicationIntegrationInterface
+
+Purpose:
+Allow authorized integrations with other applications.
+
+FUTURE INTERFACE 6:
+
+ScreenContextInterface
+
+Purpose:
+Allow future supported screen-context integrations.
+
+FUTURE INTERFACE 7:
+
+AIProviderInterface
+
+Purpose:
+Keep the central assistant independent of one specific AI provider's implementation.
+
+Do not build fake implementations of these features.
+
+Implement only the interfaces, contracts and tests necessary for a stable foundation.
+
+================================================================
+SECTION 24 — ACCEPTANCE TESTS
+================================================================
+
+PART 1 IS NOT COMPLETE UNTIL THE FOLLOWING TESTS HAVE BEEN ADDRESSED.
+
+TEST 1:
+The existing extension loads successfully.
+
+TEST 2:
+The manifest is valid for the implemented Manifest V3 architecture.
+
+TEST 3:
+The existing interface still works.
+
+TEST 4:
+Existing working buttons still work.
+
+TEST 5:
+The backend starts successfully.
+
+TEST 6:
+The Gemini API connection works using a secure server-side key.
+
+TEST 7:
+The browser frontend does not contain the Gemini secret.
+
+TEST 8:
+The user can send a message to ELDORADO.
+
+TEST 9:
+The backend validates the message.
+
+TEST 10:
+Gemini returns a real response.
+
+TEST 11:
+The response is correctly returned to the extension.
+
+TEST 12:
+Conversation context behaves correctly within the configured limits.
+
+TEST 13:
+Errors are displayed accurately.
+
+TEST 14:
+Network failure does not crash the application.
+
+TEST 15:
+Rate limiting is handled.
+
+TEST 16:
+The extension service worker can terminate and restart without losing required persistent data.
+
+TEST 17:
+Message validation rejects malformed requests.
+
+TEST 18:
+Unauthorized requests are rejected.
+
+TEST 19:
+Sensitive information is removed from logs.
+
+TEST 20:
+The application can be built and deployed using the documented process.
+
+TEST 21:
+Existing data remains intact after the upgrade.
+
+TEST 22:
+All modified modules have appropriate tests.
+
+TEST 23:
+No critical security problem remains unresolved.
+
+TEST 24:
+All incomplete features are clearly marked as incomplete.
+
+Create a checklist documenting the evidence for every test.
+
+================================================================
+SECTION 25 — STRICT COMPLETION REPORT
+================================================================
+
+At the end of implementation, generate:
+
+docs/PART_1_COMPLETION_REPORT.md
+
+Include these sections:
+
+A. EXISTING PROJECT AUDIT
+
+What was present before development?
+
+B. CODE CHANGES
+
+Which files were added?
+
+Which files were modified?
+
+Which files were preserved?
+
+C. GEMINI INTEGRATION
+
+How does the frontend communicate with the backend?
+
+How is the Gemini API key protected?
+
+Which model interface is being used?
+
+D. CHROME EXTENSION
+
+Which Manifest V3 features were implemented?
+
+Which permissions are required and why?
+
+E. BACKEND
+
+Which endpoints are operational?
+
+Which database is configured?
+
+How is authentication handled?
+
+F. SECURITY
+
+Which controls were implemented?
+
+Which vulnerabilities were discovered?
+
+Which problems remain unresolved?
+
+G. TEST RESULTS
+
+Which tests passed?
+
+Which tests failed?
+
+Which tests were not run?
+
+H. DEPLOYMENT
+
+How do I run the frontend?
+
+How do I run the backend?
+
+How do I configure environment variables?
+
+How do I deploy the application?
+
+I. FUTURE COMPATIBILITY
+
+Which interfaces are ready for later modules?
+
+J. REMAINING WORK
+
+Identify everything that is not yet implemented.
+
+Use actual repository evidence.
+
+Never fabricate a successful test result.
+
+================================================================
+SECTION 26 — FINAL EXECUTION COMMAND
+================================================================
+
+NOW BEGIN DEVELOPMENT.
+
+Do not respond with another theoretical plan.
+
+Do not merely describe how you would build ELDORADO.
+
+First inspect the existing codebase.
+
+Then perform the complete audit.
+
+Then make the required changes in the actual repository.
+
+Fix existing problems that are directly related to the foundation upgrade.
+
+Preserve the existing features.
+
+Implement the secure Gemini backend architecture.
+
+Modernize the Manifest V3 architecture.
+
+Implement the message communication layer.
+
+Implement the persistent conversation foundation.
+
+Implement the tool registry foundation.
+
+Improve the frontend where required.
+
+Add tests and documentation.
+
+Run the application.
+
+Verify actual functionality.
+
+Do not leave placeholder implementations for features you claim to have completed.
+
+If an external credential or account configuration is unavailable, build the integration correctly and clearly identify what must be configured.
+
+IMPORTANT DEVELOPMENT BOUNDARY:
+
+This prompt authorizes PART 1 ONLY.
+
+Do not begin Part 2, Part 3, Part 4 or Part 5.
+
+Do not prematurely build a full voice engine, native desktop application, mobile applications or unrestricted autonomous execution.
+
+Keep the architecture ready for these future phases without claiming they already exist.
+
+The purpose of Part 1 is to establish a reliable, secure, well-tested and extensible ELDORADO foundation.
+
+FINAL GOAL:
+
+Upgrade my existing ELDORADO AI Chrome Extension into a professional Gemini-powered assistant foundation that is ready for the next development phase.
+
+REAL CODE.
+REAL GEMINI INTEGRATION.
+REAL TESTING.
+REAL ERROR HANDLING.
+REAL SECURITY.
+ZERO FAKE FEATURES.
+
+END OF PART 1.

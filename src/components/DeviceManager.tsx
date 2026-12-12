@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Laptop, QrCode, ShieldCheck, Smartphone, Trash2 } from 'lucide-react';
+import { FolderCheck, Laptop, QrCode, ShieldCheck, Smartphone, Terminal, Trash2 } from 'lucide-react';
 import type { DopePlatform } from '../shared/actions';
+import type { DeviceExecutionItem } from '../shared/workspaceTypes';
 
 export interface DeviceRecord {
   id: string;
@@ -25,6 +26,8 @@ export interface PendingPairingRecord {
 interface DeviceManagerProps {
   devices: DeviceRecord[];
   pendingPairings: PendingPairingRecord[];
+  executions?: DeviceExecutionItem[];
+  allowedDesktopDirs?: string[];
   onInitPairing: (device_name: string, platform: DopePlatform) => Promise<PendingPairingRecord | null>;
   onCompletePairing: (code: string) => Promise<void>;
   onToggleApproval: (id: string, approved: boolean) => Promise<void>;
@@ -60,6 +63,8 @@ function renderPairingMatrix(seedText: string): boolean[][] {
 export const DeviceManager: React.FC<DeviceManagerProps> = ({
   devices,
   pendingPairings,
+  executions = [],
+  allowedDesktopDirs = [],
   onInitPairing,
   onCompletePairing,
   onToggleApproval,
@@ -98,10 +103,10 @@ export const DeviceManager: React.FC<DeviceManagerProps> = ({
     <div className="space-y-8 ag-animate-in">
       <div className="border-b border-black/10 dark:border-white/[0.08] pb-4">
         <h1 className="text-2xl font-semibold tracking-tight text-[#0A0A0C] dark:text-white">
-          Connected Devices &amp; Secure Pairing
+          Connected Devices &amp; Execution Ledger
         </h1>
         <p className="text-sm text-[#5F6368] dark:text-neutral-400 mt-0.5">
-          Unpaired devices cannot control your computer. Approve or revoke any session at any time.
+          Unpaired devices cannot control your computer. Inspect verified command lifecycles and approved desktop boundaries.
         </p>
       </div>
 
@@ -150,8 +155,8 @@ export const DeviceManager: React.FC<DeviceManagerProps> = ({
                 <option value="macos">macOS Companion</option>
                 <option value="linux">Linux Companion</option>
                 <option value="browser_extension">Chrome / Edge Extension</option>
-                <option value="android">Android App</option>
-                <option value="ios">iPhone / iPad Companion</option>
+                <option value="android">Android App (Scaffold Only)</option>
+                <option value="ios">iPhone / iPad Companion (Scaffold Only)</option>
               </select>
             </div>
 
@@ -254,6 +259,61 @@ export const DeviceManager: React.FC<DeviceManagerProps> = ({
                 </div>
               );
             })}
+          </div>
+        </section>
+      </div>
+
+      {/* Verified Execution Ledger & Desktop Directory Boundaries */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section className="lg:col-span-7 rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-6 space-y-3">
+          <div className="flex items-center gap-2">
+            <Terminal className="w-4 h-4 text-[#2F75C3] dark:text-[#2F71E3]" />
+            <h2 className="text-base font-semibold text-[#0A0A0C] dark:text-white">
+              Verified Execution Ledger ({executions.length})
+            </h2>
+          </div>
+
+          {executions.length === 0 ? (
+            <p className="text-xs text-[#5F6368] dark:text-neutral-400">
+              No device executions recorded yet. Commands issued from the console or extension record verified lifecycle transitions here.
+            </p>
+          ) : (
+            <div className="divide-y divide-black/10 dark:divide-white/[0.08]">
+              {executions.slice(0, 12).map((ex) => (
+                <div key={ex.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                  <div className="min-w-0">
+                    <div className="font-medium text-[#0A0A0C] dark:text-white truncate">
+                      {ex.action} {ex.target ? `→ ${ex.target}` : ''}
+                    </div>
+                    <div className="text-[#5F6368] dark:text-neutral-400 truncate">
+                      {ex.verification_note || ex.platform}
+                    </div>
+                  </div>
+                  <span className="font-mono text-[11px] tabular-nums text-[#5F6368] dark:text-neutral-300 shrink-0">
+                    {ex.status} · {new Date(ex.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="lg:col-span-5 rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-6 space-y-3">
+          <div className="flex items-center gap-2">
+            <FolderCheck className="w-4 h-4 text-[#2F75C3] dark:text-[#2F71E3]" />
+            <h2 className="text-base font-semibold text-[#0A0A0C] dark:text-white">
+              Approved Desktop Directories
+            </h2>
+          </div>
+          <p className="text-xs text-[#5F6368] dark:text-neutral-400 leading-relaxed">
+            Desktop file actions remain strictly confined to allowlisted user directories unless overridden on the host server.
+          </p>
+          <div className="rounded-xl border border-black/10 dark:border-white/[0.08] bg-white dark:bg-[#070708] divide-y divide-black/[0.06] dark:divide-white/[0.06] text-xs font-mono">
+            {(allowedDesktopDirs.length > 0 ? allowedDesktopDirs : ['~/Desktop', '~/Documents', '~/Downloads']).map((dir) => (
+              <div key={dir} className="px-3.5 py-2.5 text-[#0A0A0C] dark:text-neutral-200">
+                {dir}
+              </div>
+            ))}
           </div>
         </section>
       </div>

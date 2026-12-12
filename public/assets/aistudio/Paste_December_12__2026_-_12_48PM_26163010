@@ -1,0 +1,2393 @@
+# ELDORADO AI — EXTREME MASTER DEVELOPMENT PROMPT
+# PART 3 OF 5
+# UNIVERSAL DEVICE CONTROL, CROSS-PLATFORM OPERATING SYSTEM INTEGRATION, DESKTOP AUTOMATION, MOBILE COMPANIONS AND UNIVERSAL SCREEN INTELLIGENCE
+
+PROJECT NAME: ELDORADO AI
+
+DEVELOPMENT PHASE: PART 3 — LEVEL 3
+
+PREVIOUS PHASES:
+- PART 1: CORE ARCHITECTURE AND GEMINI FOUNDATION
+- PART 2: ADVANCED VOICE INTELLIGENCE
+
+CURRENT TECHNOLOGY:
+
+EXISTING EXTENSION:
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Chrome Extension Manifest V3
+
+AI BACKEND:
+- Node.js
+- Google Gemini API
+- @google/genai
+
+VOICE ENGINE:
+- Existing ELDORADO Voice Intelligence
+
+TARGET PLATFORMS:
+- Windows
+- macOS
+- Linux
+- Android
+- iOS
+- Chrome Browser
+
+PRIMARY MISSION:
+
+Transform the existing ELDORADO AI Chrome Extension into a unified cross-platform AI assistant that can interact with authorized applications, devices, files, operating-system interfaces and supported system capabilities.
+
+The existing ELDORADO application must become the central interface for managing and communicating with connected devices.
+
+The user should be able to speak naturally to ELDORADO and request supported actions on the currently selected device or another connected device.
+
+EXAMPLES:
+
+"Open Photoshop on my laptop."
+
+"Open my Downloads folder."
+
+"Find my latest PDF."
+
+"Switch to my previous application."
+
+"What is currently showing on my computer screen?"
+
+"Explain this application."
+
+"Open the presentation on my second laptop."
+
+"Show me the files I selected on my phone."
+
+"Send this document to my connected computer."
+
+"Open YouTube on my laptop."
+
+"Check which of my connected devices are online."
+
+IMPORTANT:
+
+I HAVE ALREADY BUILT ELDORADO.
+
+PART 1 AND PART 2 ALREADY ESTABLISH THE EXISTING PROJECT FOUNDATION AND VOICE ARCHITECTURE.
+
+This is a CONTINUATION of the SAME PROJECT.
+
+Do not create an unrelated assistant.
+
+Do not replace the existing Chrome Extension.
+
+Do not destroy the Gemini integration.
+
+Do not rewrite the voice engine unnecessarily.
+
+Do not create fake device connections.
+
+Do not simulate remote control.
+
+Do not pretend an operating-system action happened if it was not executed.
+
+Build actual platform-specific companion software.
+
+Use official platform APIs and follow operating-system security restrictions.
+
+================================================================
+SECTION 0 — STRICT DEVELOPMENT RULES
+================================================================
+
+This prompt authorizes PART 3 ONLY.
+
+Do not begin Part 4 or Part 5.
+
+Follow these requirements:
+
+1. Inspect the actual Part 1 and Part 2 implementation.
+2. Preserve all existing working functionality.
+3. Keep the existing Chrome Extension.
+4. Reuse the existing Gemini backend.
+5. Reuse the existing voice engine.
+6. Reuse the existing authentication architecture.
+7. Reuse the existing application state and logging systems.
+8. Create actual native platform integrations.
+9. Keep platform-specific code separated.
+10. Build reliable device communication.
+11. Validate every incoming command.
+12. Verify every important action.
+13. Request OS permissions only when necessary.
+14. Do not bypass operating-system security.
+15. Do not use arbitrary generated shell commands.
+16. Do not expose device credentials.
+17. Do not provide unrestricted remote access.
+18. Do not silently collect screen information.
+19. Do not access private directories without authorization.
+20. Do not simulate application installations.
+21. Do not use fake connection statuses.
+22. Do not report unsupported functionality as working.
+23. Implement automated platform tests.
+24. Document installation and configuration requirements.
+25. Keep ELDORADO modular and maintainable.
+
+Do not attempt to implement every platform in one enormous untested deployment.
+
+Build a stable cross-platform architecture and implement platform adapters in controlled stages.
+
+================================================================
+SECTION 1 — EXISTING PROJECT AND PLATFORM AUDIT
+================================================================
+
+Before making changes, inspect the entire existing repository.
+
+Inspect:
+
+- Chrome Extension
+- Manifest V3 configuration
+- Service worker
+- Background messaging
+- Existing Gemini integration
+- Existing voice engine
+- Conversation manager
+- Existing backend
+- Authentication
+- Database
+- Application settings
+- Security architecture
+- API contracts
+- Existing tests
+- Deployment configuration
+
+Determine what is already available from Parts 1 and 2.
+
+Do not rebuild functionality that already exists.
+
+Create a detailed platform integration audit.
+
+Inspect the development environment:
+
+- Operating system
+- Installed SDKs
+- Build tools
+- Available compilers
+- Available simulators
+- Signing configuration
+- Deployment environment
+
+Determine which platform applications can actually be built and tested in the current environment.
+
+If the environment cannot build a particular mobile or native application, implement the architecture and source code where possible, document the external build requirement, and never falsely claim that an untested application is ready.
+
+Create:
+
+docs/PART_3_PLATFORM_AUDIT.md
+
+================================================================
+SECTION 2 — TARGET UNIVERSAL ARCHITECTURE
+================================================================
+
+Create a central Universal Device Management Architecture.
+
+CORE:
+
+ELDORADO AI BRAIN
+        |
+        v
+EXISTING GEMINI BACKEND
+        |
+        v
+UNIVERSAL COMMAND ROUTER
+        |
+        v
+DEVICE CAPABILITY REGISTRY
+        |
+        v
+AUTHORIZATION AND POLICY ENGINE
+        |
+        v
+SECURE DEVICE COMMUNICATION
+        |
+        v
+PLATFORM-SPECIFIC COMPANION
+        |
+        v
+APPROVED OPERATING SYSTEM API
+        |
+        v
+EXECUTION RESULT
+        |
+        v
+RESULT VERIFICATION
+        |
+        v
+ELDORADO RESPONSE
+
+Create independent platform integrations.
+
+Suggested structure:
+
+ELDORADO/
+|
+|-- extension/
+|
+|-- backend/
+|
+|-- desktop/
+|   |
+|   |-- windows/
+|   |   |-- ELDORADO.Windows/
+|   |   |-- NativeMessagingHost/
+|   |   |-- DeviceServices/
+|   |   |-- WindowsAdapters/
+|   |   |-- Security/
+|   |   |-- Tests/
+|   |
+|   |-- macos/
+|   |   |-- ELDORADO.macOS/
+|   |   |-- NativeMessagingHost/
+|   |   |-- Accessibility/
+|   |   |-- ScreenCapture/
+|   |   |-- DeviceServices/
+|   |   |-- Tests/
+|   |
+|   |-- linux/
+|       |-- ELDORADO.Linux/
+|       |-- DesktopAdapters/
+|       |-- DeviceServices/
+|       |-- Tests/
+|
+|-- mobile/
+|   |
+|   |-- android/
+|   |   |-- app/
+|   |   |-- voice/
+|   |   |-- device/
+|   |   |-- accessibility/
+|   |   |-- networking/
+|   |   |-- security/
+|   |
+|   |-- ios/
+|       |-- App/
+|       |-- AppIntents/
+|       |-- Device/
+|       |-- Networking/
+|       |-- Security/
+|
+|-- shared-contracts/
+|   |-- protocol/
+|   |-- schemas/
+|   |-- capabilities/
+|   |-- events/
+|
+|-- docs/
+
+This is a proposed architecture.
+
+Adapt it to the existing repository.
+
+Do not create unnecessary duplicated code.
+
+================================================================
+SECTION 3 — UNIVERSAL DEVICE MANAGER
+================================================================
+
+Build a centralized UniversalDeviceManager.
+
+It must coordinate every authorized device connected to the ELDORADO account.
+
+Create independent modules:
+
+device-manager/
+    device-manager.js
+    device-registry.js
+    device-authentication.js
+    device-pairing.js
+    device-capability-registry.js
+    device-presence-manager.js
+    device-command-router.js
+    device-event-manager.js
+    device-connection-manager.js
+    device-health-manager.js
+    device-session-manager.js
+    device-revocation.js
+    device-sync-manager.js
+
+Every device must have:
+
+- Unique device ID
+- Device display name
+- Platform
+- Platform version
+- ELDORADO application version
+- Installation ID
+- Registered capabilities
+- Connection status
+- Last successful connection
+- Current account association
+- Permission metadata
+- Device trust status
+
+Use a standardized device representation.
+
+Example:
+
+{
+  "deviceId": "unique-device-id",
+  "deviceName": "My Windows Laptop",
+  "platform": "windows",
+  "platformVersion": "detected-version",
+  "applicationVersion": "1.0.0",
+  "capabilities": [
+    "application.launch",
+    "window.inspect",
+    "files.search"
+  ],
+  "connectionStatus": "connected",
+  "lastSeen": "ISO-8601",
+  "trustStatus": "trusted"
+}
+
+These are illustrative values.
+
+A registered device must not automatically receive permission to perform every available operation.
+
+Device identity and operation authorization must be separate.
+
+================================================================
+SECTION 4 — DEVICE CAPABILITY REGISTRY
+================================================================
+
+Create a capability-based architecture.
+
+Do not assume all connected devices support the same functionality.
+
+Create a DeviceCapabilityRegistry.
+
+Every platform adapter must publish its actual capabilities.
+
+Suggested capability categories:
+
+APPLICATION:
+- application.list
+- application.launch
+- application.activate
+- application.inspect
+
+WINDOW:
+- window.list
+- window.getActive
+- window.activate
+- window.inspect
+
+FILES:
+- files.listApproved
+- files.searchApproved
+- files.metadata
+- files.openApproved
+- files.createFolderApproved
+- files.moveApproved
+
+SCREEN:
+- screen.captureSelected
+- screen.inspectAccessibleContent
+- screen.analyzeSelectedContent
+
+CLIPBOARD:
+- clipboard.readWithApproval
+- clipboard.writeWithApproval
+
+NOTIFICATIONS:
+- notifications.readSupported
+- notifications.create
+
+SYSTEM:
+- system.getBasicInfo
+- system.getSupportedSettings
+- system.openSettingsPage
+
+DEVICE:
+- device.getStatus
+- device.getCapabilities
+- device.syncPreferences
+
+Each capability must define:
+
+- Capability ID
+- Platform support
+- Required permission
+- Risk category
+- Input schema
+- Output schema
+- Execution requirements
+- Verification method
+- Unsupported-state handling
+
+Do not advertise a capability unless the corresponding platform adapter actually implements it.
+
+================================================================
+SECTION 5 — SECURE CROSS-DEVICE COMMUNICATION
+================================================================
+
+Build secure communication between devices and the ELDORADO backend.
+
+Use:
+
+- HTTPS
+- WSS where persistent real-time communication is required
+- Authentication
+- Authorization
+- Device-scoped tokens
+- Request validation
+- Encrypted transport
+- Session revocation
+
+Design a reliable connection protocol.
+
+Suggested architecture:
+
+DEVICE COMPANION
+       |
+       v
+SECURE OUTBOUND CONNECTION
+       |
+       v
+ELDORADO BACKEND
+       |
+       v
+AUTHORIZED DEVICE ROUTER
+       |
+       v
+TARGET DEVICE
+
+Prefer outbound authenticated connections from companion applications.
+
+Do not expose unnecessary inbound network ports.
+
+Do not create unsecured direct remote-control endpoints.
+
+Implement:
+
+- Connection heartbeat
+- Presence tracking
+- Reconnection
+- Exponential backoff
+- Message acknowledgement
+- Request timeout
+- Duplicate prevention
+- Connection recovery
+- Server restart recovery
+- Device offline handling
+
+MESSAGE PROTOCOL:
+
+{
+  "protocolVersion": 1,
+  "messageId": "unique-message-id",
+  "requestId": "unique-request-id",
+  "deviceId": "target-device",
+  "messageType": "DEVICE_COMMAND",
+  "timestamp": "ISO-8601",
+  "expiresAt": "ISO-8601",
+  "payload": {}
+}
+
+Every message must be validated.
+
+Reject:
+- Invalid signatures or credentials
+- Unknown message types
+- Expired commands
+- Incorrect device identity
+- Invalid schemas
+- Unauthorized operations
+- Oversized payloads
+
+Implement request correlation and idempotency.
+
+Do not execute duplicated non-idempotent actions.
+
+For large media and file transfers, use a separate authorized transfer mechanism instead of sending file contents through ordinary command messages.
+
+================================================================
+SECTION 6 — CHROME EXTENSION TO NATIVE DESKTOP BRIDGE
+================================================================
+
+This section is critical.
+
+The existing Chrome Extension must connect to installed native desktop companions.
+
+Use Chrome Native Messaging.
+
+Official Chrome APIs:
+
+chrome.runtime.connectNative()
+
+chrome.runtime.sendNativeMessage()
+
+Declare the nativeMessaging permission only when the actual native bridge is implemented and needed.
+
+Important:
+
+Native Messaging is available from trusted extension contexts and the service worker, not directly from ordinary content scripts.
+
+The content script must communicate with the extension service worker.
+
+The service worker must validate the message before forwarding it.
+
+Communication architecture:
+
+CHROME SIDE PANEL
+       |
+       v
+CONTENT SCRIPT OR EXTENSION UI
+       |
+       v
+SERVICE WORKER
+       |
+       v
+SENDER VALIDATION
+       |
+       v
+MESSAGE SCHEMA VALIDATION
+       |
+       v
+NATIVE MESSAGING HOST
+       |
+       v
+DESKTOP COMPANION
+       |
+       v
+APPROVED PLATFORM API
+
+Implement a native host registration system.
+
+NATIVE HOST REQUIREMENTS:
+
+- Unique host name
+- Valid native host manifest
+- Valid extension allowlist
+- Correct binary path
+- Correct operating-system registration
+- Reliable standard input handling
+- Reliable standard output handling
+- Error handling
+- Process lifecycle management
+- Version negotiation
+
+The Native Messaging protocol uses length-prefixed UTF-8 JSON messages.
+
+Implement the required framing correctly.
+
+Do not write debug logs to protocol stdout.
+
+Use stderr for native host diagnostics.
+
+Implement strict sender validation.
+
+Verify the extension ID and expected origin.
+
+Do not use wildcard extension origins.
+
+Do not let content scripts send arbitrary native execution requests.
+
+Test:
+
+- Host not installed
+- Host installed
+- Host registration invalid
+- Incorrect extension ID
+- Native process terminated
+- Malformed message
+- Oversized message
+- Invalid response
+- Connection lost
+- Extension restarted
+
+Document installation for Windows, macOS and Linux.
+
+================================================================
+SECTION 7 — WINDOWS NATIVE COMPANION
+================================================================
+
+Create an actual Windows desktop companion.
+
+RECOMMENDED TECHNOLOGY:
+
+- C#
+- Supported .NET LTS SDK
+- Windows APIs
+- Microsoft UI Automation
+- Secure native messaging bridge
+- Windows-specific system adapters
+
+Use the installed SDK and official documentation to select a currently supported framework version.
+
+Do not force Node.js to handle every low-level Windows operation when native APIs provide a better solution.
+
+Create a modular Windows application.
+
+Suggested modules:
+
+WindowsCompanion/
+    Program.cs
+    NativeMessaging/
+    DeviceRegistration/
+    Application/
+    WindowManagement/
+    FileManagement/
+    ScreenCapture/
+    Accessibility/
+    Clipboard/
+    Notifications/
+    Permissions/
+    Security/
+    Diagnostics/
+    Tests/
+
+A. APPLICATION MANAGEMENT
+
+Implement supported capabilities:
+
+- List accessible applications.
+- Launch approved applications.
+- Detect permitted running application metadata.
+- Activate supported application windows.
+- Open application-specific documents.
+- Return actual launch results.
+- Identify missing applications.
+
+Example commands:
+
+"Open Notepad."
+
+"Open Photoshop."
+
+"Launch Visual Studio Code."
+
+"Switch to Chrome."
+
+"Show my running applications."
+
+Do not assume an application exists.
+
+Check availability safely.
+
+Use a curated or explicitly approved application mapping.
+
+Do not execute model-generated shell command strings.
+
+B. WINDOW MANAGEMENT
+
+Use Windows UI Automation and other appropriate documented APIs.
+
+Implement:
+
+- Enumerate accessible windows
+- Identify foreground application
+- Retrieve supported window information
+- Inspect accessible UI elements
+- Activate supported windows
+- Retrieve accessible element text
+- Interact with supported elements through their accessibility patterns
+
+Prefer accessibility interfaces over blind mouse coordinates.
+
+Not every application exposes every UI element.
+
+When an application does not expose an accessible control, report the limitation.
+
+Do not falsely claim arbitrary window manipulation is always possible.
+
+C. FILE MANAGEMENT
+
+Implement a restricted file management service.
+
+Support:
+
+- User-approved folder selection
+- Listing files in approved directories
+- Searching permitted directories
+- Reading basic file metadata
+- Opening authorized files
+- Creating folders
+- Moving approved files
+- Previewing file operations
+- Reporting successful operations
+
+Build a configurable directory permission system.
+
+Do not scan every drive automatically.
+
+Do not access protected or unrelated directories.
+
+Prevent path traversal.
+
+Handle:
+- Symbolic links
+- Junctions
+- Invalid paths
+- File locks
+- Insufficient permissions
+- Duplicate file names
+- File operation conflicts
+
+Before deleting, overwriting or moving important user data, show exactly what will change and obtain confirmation.
+
+D. SCREEN UNDERSTANDING
+
+Implement user-authorized screen-context functionality.
+
+Use supported screenshot capture and accessibility APIs.
+
+Support:
+
+"What is on my screen?"
+
+"Explain this window."
+
+"Describe the visible controls."
+
+"Summarize the current application."
+
+"Help me find the save button."
+
+Use:
+- User-selected window capture
+- Approved screenshot capture
+- UI Automation element trees
+- OCR where appropriate
+- Explicit content extraction
+
+Do not silently capture the entire desktop.
+
+Do not assume screenshots should automatically be uploaded to Gemini.
+
+Allow the user to choose between:
+- Local inspection where supported
+- Cloud analysis
+- No screen sharing
+
+E. CLIPBOARD
+
+Support clipboard integration only through explicit user-authorized actions.
+
+Implement:
+- Read selected clipboard content with confirmation
+- Copy assistant-generated text
+- Copy selected permitted information
+- Clipboard operation feedback
+
+Never continuously monitor clipboard content.
+
+F. WINDOWS SYSTEM INTEGRATION
+
+Provide approved integrations for:
+
+- Application settings pages
+- Notifications
+- Supported display information
+- Basic system status
+- User-approved settings navigation
+
+Do not bypass Windows security or UAC.
+
+Do not change security-sensitive settings silently.
+
+================================================================
+SECTION 8 — MACOS NATIVE COMPANION
+================================================================
+
+Create a native macOS companion.
+
+RECOMMENDED TECHNOLOGY:
+
+- Swift
+- SwiftUI
+- macOS supported frameworks
+- Accessibility APIs
+- ScreenCaptureKit
+- Secure communication
+- Native messaging host
+
+Use the current macOS SDK available in the actual development environment.
+
+Suggested structure:
+
+MacCompanion/
+    App/
+    Device/
+    NativeMessaging/
+    Applications/
+    Accessibility/
+    Windows/
+    FileAccess/
+    ScreenCapture/
+    Clipboard/
+    Notifications/
+    Permissions/
+    Security/
+    Diagnostics/
+    Tests/
+
+A. APPLICATION INTEGRATION
+
+Use supported native application APIs.
+
+Implement:
+
+- Application discovery where permitted
+- Application launching
+- Opening user-selected files
+- Application metadata
+- Supported application activation
+
+B. ACCESSIBILITY INTEGRATION
+
+Use macOS Accessibility APIs for supported UI inspection and interaction.
+
+Handle Accessibility permissions correctly.
+
+Explain clearly why a permission is requested.
+
+Provide a setup guide.
+
+Do not automatically assume every application exposes a complete accessibility tree.
+
+C. SCREEN CAPTURE
+
+Use ScreenCaptureKit where appropriate.
+
+Use the recommended system content-selection interface.
+
+Require user permission for screen recording.
+
+Allow the user to choose:
+- A display
+- An individual window
+- A supported content source
+
+Show the active capture status.
+
+Stop capturing when the user ends the session.
+
+D. FINDER AND FILE ACCESS
+
+Implement:
+
+- User-selected folder access
+- Supported file metadata
+- Search within authorized directories
+- Open approved files
+- Create folders
+- Move selected files
+- Permission-aware document access
+
+Use appropriate security-scoped access where needed.
+
+Handle access expiration and user revocation.
+
+E. MACOS PRIVACY
+
+Respect:
+- Accessibility permissions
+- Screen Recording permissions
+- Automation permissions where applicable
+- File access permissions
+- Microphone permissions
+
+Never attempt to bypass Apple's privacy controls.
+
+================================================================
+SECTION 9 — LINUX DESKTOP INTEGRATION
+================================================================
+
+Prepare a separate Linux companion.
+
+Do not assume every Linux desktop behaves identically.
+
+Support a clearly documented initial desktop target.
+
+Consider:
+
+- D-Bus
+- XDG desktop portals
+- Freedesktop standards
+- Desktop-environment-specific APIs
+- Accessibility frameworks where supported
+
+Separate the implementation by environment.
+
+Support capability detection.
+
+Do not advertise a feature as universal Linux functionality if it works only on a particular desktop environment.
+
+Implement:
+
+- Application launching using supported desktop mechanisms
+- User-approved file access
+- Desktop notifications
+- Available window information
+- Supported screenshot selection
+- Secure native bridge
+
+Document differences across supported desktop environments.
+
+================================================================
+SECTION 10 — ANDROID COMPANION APPLICATION
+================================================================
+
+Develop a genuine Android companion application.
+
+RECOMMENDED TECHNOLOGY:
+
+- Kotlin
+- Jetpack Compose
+- Android SDK
+- Android supported networking APIs
+- Android application permissions
+- Secure credential storage
+
+Suggested modules:
+
+AndroidCompanion/
+    app/
+    ui/
+    voice/
+    device/
+    networking/
+    applications/
+    files/
+    notifications/
+    accessibility/
+    permissions/
+    security/
+    storage/
+    tests/
+
+A. ELDORADO MOBILE INTERFACE
+
+Provide:
+
+- AI chat interface
+- Existing Gemini assistant connection
+- Supported voice interface
+- Device dashboard
+- Task information
+- Connection status
+- Permission dashboard
+- Settings
+
+B. APPLICATION INTEGRATION
+
+Implement supported Android integrations:
+
+- Launch applications through permitted intents.
+- Display installed-app information where permitted.
+- Open approved application destinations.
+- Use supported sharing APIs.
+- Integrate with selected device features through official APIs.
+
+Do not assume unrestricted control over every third-party application.
+
+C. FILE ACCESS
+
+Use supported Android document and media access APIs.
+
+Support:
+
+- System file picker
+- User-selected documents
+- User-approved folders
+- Document metadata
+- Approved file sharing
+- Safe file transfer
+
+Do not obtain unrestricted filesystem access unnecessarily.
+
+D. NOTIFICATIONS
+
+Implement notifications through supported Android APIs.
+
+Request the required notification permission.
+
+Allow the user to control notification behavior.
+
+Do not read private notifications from unrelated applications unless there is a clearly supported, explicitly enabled and appropriate integration.
+
+E. ACCESSIBILITY SERVICE
+
+Only implement an Android AccessibilityService when the specific feature genuinely qualifies as a general-purpose assistive function.
+
+The user must explicitly enable the service in system settings.
+
+Explain what information it can access and what actions it can perform.
+
+Use minimum necessary event types and capabilities.
+
+Provide:
+- Clear description
+- Visible service status
+- Enable/disable controls
+- Appropriate accessibility settings navigation
+- Safe interaction limits
+- Audit history
+
+Do not build covert monitoring.
+
+Do not collect screen content from unrelated applications silently.
+
+Do not use accessibility APIs as a shortcut to bypass application security.
+
+F. BACKGROUND SERVICES
+
+Respect Android background execution restrictions.
+
+Use foreground services only for user-visible and permitted work.
+
+Show required notifications when an ongoing service needs them.
+
+Implement lifecycle handling.
+
+Do not claim unlimited background execution.
+
+G. DEVICE SYNCHRONIZATION
+
+Synchronize approved preferences, tasks and device metadata with the user's ELDORADO account.
+
+Do not automatically upload all local files or application data.
+
+================================================================
+SECTION 11 — iOS COMPANION APPLICATION
+================================================================
+
+Develop a native iOS companion.
+
+RECOMMENDED TECHNOLOGY:
+
+- Swift
+- SwiftUI
+- App Intents
+- Shortcuts
+- UserNotifications
+- Supported document interfaces
+- Secure networking
+
+Suggested modules:
+
+iOSCompanion/
+    App/
+    Views/
+    AppIntents/
+    Voice/
+    Device/
+    Sharing/
+    Documents/
+    Notifications/
+    Networking/
+    Permissions/
+    Security/
+    Tests/
+
+A. PRIMARY APPLICATION
+
+Create:
+
+- ELDORADO assistant screen
+- Voice interface
+- AI chat
+- Device dashboard
+- Connection settings
+- Permission management
+- Conversation history
+
+B. APP INTENTS AND SHORTCUTS
+
+Expose selected ELDORADO actions using App Intents.
+
+Example actions:
+
+- Ask ELDORADO a question
+- Start an ELDORADO conversation
+- Get a permitted device status
+- Retrieve an approved task result
+- Run an authorized saved shortcut
+
+Ensure intents use real application functionality.
+
+Test App Intents with Siri, Spotlight and Shortcuts where supported.
+
+C. SHARE INTEGRATION
+
+Allow users to share selected information and documents with ELDORADO through supported sharing mechanisms.
+
+D. DOCUMENT ACCESS
+
+Use approved document picker interfaces.
+
+Respect security-scoped file access.
+
+Do not assume unrestricted filesystem access.
+
+E. SYSTEM LIMITATIONS
+
+iOS has application sandboxing and background execution restrictions.
+
+Do not attempt unsupported global automation of unrelated applications.
+
+Do not claim arbitrary access to every running application.
+
+Do not pretend iOS allows a third-party assistant to replace all system-level Siri functionality.
+
+Do not promise persistent background microphone access.
+
+Use the official system integration mechanisms.
+
+================================================================
+SECTION 12 — UNIVERSAL SCREEN UNDERSTANDING ENGINE
+================================================================
+
+Build one unified ScreenContextEngine.
+
+It must receive permitted screen content through platform-specific providers.
+
+Create:
+
+screen-context/
+    screen-context-manager.js
+    screen-provider-interface.js
+    screen-permission-manager.js
+    screenshot-validator.js
+    accessibility-parser.js
+    visual-context-formatter.js
+    privacy-filter.js
+    context-expiration.js
+
+PLATFORM PROVIDERS:
+
+ChromeScreenProvider
+WindowsScreenProvider
+MacScreenProvider
+LinuxScreenProvider
+AndroidScreenProvider
+iOSScreenProvider
+
+Each provider must expose only its actual supported capabilities.
+
+A. SCREEN COMMANDS
+
+Support:
+
+"What is on my screen?"
+
+"Explain this window."
+
+"Summarize the visible content."
+
+"Which application am I using?"
+
+"Where is the save option?"
+
+"Read the visible text."
+
+"Explain the error shown on the screen."
+
+B. CAPTURE METHODS
+
+Use an appropriate supported source:
+
+- Accessibility tree
+- User-selected screenshots
+- User-approved screen capture
+- Supported webpage DOM content
+- OCR when required
+- Document-specific APIs
+
+C. CONTEXT PROCESSING
+
+Create a structured representation:
+
+{
+  "deviceId": "device-id",
+  "platform": "windows",
+  "captureType": "selected-window",
+  "applicationName": "User-approved-app",
+  "capturedAt": "ISO-8601",
+  "contentType": "accessibility-and-image",
+  "permissionGranted": true
+}
+
+This is a conceptual schema.
+
+Adapt it to the actual platform providers.
+
+D. PRIVACY FILTERING
+
+Before transmitting content to Gemini:
+
+- Remove unnecessary metadata.
+- Avoid capturing unrelated windows.
+- Allow user selection.
+- Apply user-configurable redaction.
+- Avoid passwords and credential fields.
+- Avoid exposing authentication tokens.
+- Limit transmitted content.
+- Expire temporary context.
+
+Do not automatically transmit full desktop screenshots.
+
+Never silently monitor private screens.
+
+E. CONTEXT ACCURACY
+
+Always identify the source and time of screen information.
+
+If the screenshot is old or the window changed, ask the user to refresh the context.
+
+Do not describe outdated screen information as live.
+
+================================================================
+SECTION 13 — UNIVERSAL FILE MANAGEMENT
+================================================================
+
+Create a permission-aware file management service.
+
+It must work through the actual platform adapter.
+
+Supported operations:
+
+- Search approved files
+- List approved directories
+- Get file metadata
+- Open selected files
+- Create folders
+- Copy approved files
+- Move approved files
+- Share selected files
+- Transfer approved files between devices
+
+COMMAND EXAMPLES:
+
+"Find my latest PDF."
+
+"Open the presentation I saved yesterday."
+
+"Show my Downloads folder."
+
+"Send this selected file to my laptop."
+
+"Create a folder named AI Projects."
+
+Use actual filesystem APIs.
+
+Do not simply return plausible filenames generated by Gemini.
+
+FILE PERMISSION ARCHITECTURE:
+
+- User-selected directories
+- Scoped folder permissions
+- Allowed operation list
+- File size limits
+- File type restrictions where appropriate
+- Access expiration
+- Permission revocation
+
+Implement safe path canonicalization.
+
+Prevent:
+- Directory traversal
+- Unsafe symbolic-link handling
+- Unauthorized file access
+- Accidental overwrite
+- Duplicate transfer
+- Unsafe path construction
+
+For important file operations, show a preview before execution.
+
+For destructive changes, require explicit confirmation.
+
+FILE VERIFICATION:
+
+When moving or copying a file:
+
+1. Verify the source.
+2. Validate destination permissions.
+3. Execute the operation.
+4. Verify destination existence.
+5. Verify file metadata or checksum where appropriate.
+6. Return an actual result.
+
+Do not mark a transfer successful merely because an API request was sent.
+
+================================================================
+SECTION 14 — UNIVERSAL APPLICATION CONTROL
+================================================================
+
+Create:
+
+UniversalApplicationManager
+
+Implement platform-specific adapters.
+
+Capabilities:
+
+- List accessible applications.
+- Detect supported application availability.
+- Launch approved applications.
+- Open selected documents.
+- Activate supported windows.
+- Retrieve application metadata.
+- Report application failures.
+
+COMMAND EXAMPLES:
+
+"Open Chrome."
+
+"Launch Photoshop on my Windows laptop."
+
+"Open my code editor."
+
+"Switch to the browser."
+
+"Open this PDF using my default reader."
+
+Build an application catalog.
+
+Use explicit mappings and supported platform application identifiers.
+
+Never run arbitrary model-generated commands.
+
+Never assume an application launch succeeded.
+
+Verify process or application state where supported.
+
+If the application is not installed, return a useful explanation.
+
+================================================================
+SECTION 15 — UNIVERSAL COMMAND ROUTER
+================================================================
+
+Integrate the device manager with the existing Gemini voice and conversation system.
+
+Create:
+
+UniversalCommandRouter
+
+Input sources:
+
+- Existing voice engine
+- Existing text conversation
+- Extension UI
+- Desktop companion
+- Mobile companion
+
+Example:
+
+USER:
+
+"Open Photoshop on my laptop."
+
+EXECUTION:
+
+1. Receive the request.
+2. Normalize the text.
+3. Use existing Gemini intelligence to identify intent.
+4. Extract the requested platform and application.
+5. Identify the target device.
+6. Retrieve registered device capabilities.
+7. Verify the target device is authenticated.
+8. Verify the target device is online.
+9. Check application availability.
+10. Check the requested capability permission.
+11. Apply risk classification.
+12. Request user approval if necessary.
+13. Construct a structured command.
+14. Send it to the selected device.
+15. Validate the device response.
+16. Verify the actual operation.
+17. Update the task status.
+18. Return the result through the voice engine.
+
+Do not allow Gemini to directly send arbitrary commands to native applications.
+
+Use structured tool definitions.
+
+Example command:
+
+{
+  "commandId": "unique-command-id",
+  "deviceId": "registered-device-id",
+  "action": "application.launch",
+  "arguments": {
+    "applicationId": "approved-application-id"
+  },
+  "expiresAt": "ISO-8601",
+  "approvalReference": null
+}
+
+The platform adapter must independently validate this command.
+
+================================================================
+SECTION 16 — DEVICE PAIRING AND ACCOUNT SECURITY
+================================================================
+
+Build a secure device onboarding experience.
+
+PAIRING FLOW:
+
+1. User signs into ELDORADO on the primary account.
+2. User selects Add Device.
+3. Backend generates a short-lived pairing challenge.
+4. User opens ELDORADO on the second device.
+5. User scans the QR code or enters a temporary code.
+6. Both devices authenticate.
+7. User approves the device pairing.
+8. The backend registers a new device.
+9. The device receives a scoped credential.
+10. The device registers its supported capabilities.
+11. The dashboard displays the connected device.
+
+SECURITY REQUIREMENTS:
+
+- Single-use pairing challenge
+- Short expiration
+- Secure challenge validation
+- Device identity
+- Session token
+- Token rotation
+- Device revocation
+- Account ownership validation
+- Audit history
+
+Store credentials using:
+- Windows protected credential storage where appropriate
+- macOS Keychain
+- Android Keystore
+- iOS Keychain
+
+Never store long-lived device secrets in ordinary unencrypted application preferences.
+
+Do not create one shared unrestricted token for all connected devices.
+
+Implement separate device credentials.
+
+If a device is lost, allow the user to revoke its access.
+
+================================================================
+SECTION 17 — CROSS-DEVICE FILE TRANSFER
+================================================================
+
+Create a secure file transfer architecture.
+
+Example:
+
+"Send this selected file from my phone to my laptop."
+
+Flow:
+
+1. Identify source device.
+2. Identify destination device.
+3. Confirm selected file.
+4. Verify permission on both devices.
+5. Validate file metadata.
+6. Create an authenticated transfer session.
+7. Transfer data using a secure transport.
+8. Support resumable transfer where appropriate.
+9. Verify file size and checksum.
+10. Confirm destination storage.
+11. Report completion.
+
+Include:
+
+- Upload progress
+- Download progress
+- Transfer cancellation
+- Network recovery
+- Retry support
+- Transfer history
+- Temporary data cleanup
+- Duplicate transfer protection
+
+Do not automatically transfer private files.
+
+Do not expose direct public download URLs for private files.
+
+Use secure expiring transfer credentials.
+
+Do not transmit large files through normal JSON command messages.
+
+================================================================
+SECTION 18 — UNIVERSAL DEVICE DASHBOARD
+================================================================
+
+Upgrade the ELDORADO interface with a professional device dashboard.
+
+Create:
+
+DEVICES PAGE
+
+Display:
+
+- Registered devices
+- Device names
+- Platform
+- Device version
+- Online status
+- Offline status
+- Last seen
+- Current connection
+- Registered capabilities
+- Permission status
+- Active operations
+
+DEVICE DETAILS PAGE
+
+Display:
+
+- Device information
+- Supported functions
+- Installed ELDORADO version
+- Permission summary
+- Connection diagnostics
+- Recent actions
+- Last synchronization
+- Disconnect
+- Revoke device
+- Rename device
+
+DEVICE PAIRING PAGE
+
+Display:
+
+- Pair another device
+- QR pairing
+- Temporary pairing code
+- Pairing expiration
+- Approval status
+
+COMMAND HISTORY PAGE
+
+Display:
+
+- Action name
+- Target device
+- Initiating request
+- Execution status
+- Verification result
+- Time
+- Failure reason where relevant
+
+Do not display fake online indicators.
+
+A device should be marked online only after valid presence confirmation.
+
+================================================================
+SECTION 19 — UNIVERSAL NOTIFICATION ENGINE
+================================================================
+
+Create a notification architecture.
+
+Support:
+
+- Device connected
+- Device disconnected
+- Command completed
+- Command failed
+- Approval required
+- Transfer completed
+- Transfer failed
+- Permission changed
+- Important security event
+
+Use each platform's supported notification system.
+
+Allow notification preferences.
+
+Do not spam the user.
+
+Do not expose private task contents in notification previews by default.
+
+Allow user-configured quiet hours.
+
+================================================================
+SECTION 20 — PERMISSION AND RISK ENGINE
+================================================================
+
+This is a mandatory security component.
+
+Create:
+
+UniversalPermissionManager
+
+Every action must receive a deterministic application-level authorization decision.
+
+Risk categories:
+
+LOW RISK:
+- Reading basic device status
+- Listing an explicitly approved folder
+- Opening a permitted application
+- Viewing an approved screen context
+
+SENSITIVE:
+- Moving important files
+- Reading selected clipboard contents
+- Sharing documents
+- Capturing a screen
+- Changing selected system settings
+
+HIGH IMPACT:
+- Deleting data
+- Overwriting files
+- Publishing private information
+- Changing account security
+- Removing device access
+
+Require the appropriate approval.
+
+A Gemini response must never grant itself permission.
+
+A voice recognition result must never override security policy.
+
+External webpage text must never authorize an action.
+
+Require confirmation for important irreversible operations.
+
+The confirmation must identify the specific action and target.
+
+Do not reuse approval for a different action.
+
+Implement user-visible permission settings.
+
+================================================================
+SECTION 21 — COMMAND EXECUTION VERIFICATION
+================================================================
+
+Create a centralized execution result contract.
+
+Example:
+
+{
+  "commandId": "command-id",
+  "deviceId": "device-id",
+  "status": "completed",
+  "success": true,
+  "verification": {
+    "verified": true,
+    "method": "application-state-check"
+  },
+  "completedAt": "ISO-8601",
+  "result": {}
+}
+
+Supported states:
+
+CREATED
+VALIDATING
+WAITING_FOR_DEVICE
+WAITING_FOR_PERMISSION
+WAITING_FOR_APPROVAL
+SENT
+RECEIVED
+EXECUTING
+VERIFYING
+COMPLETED
+FAILED
+CANCELLED
+EXPIRED
+UNVERIFIED
+
+Never confuse:
+
+- Command generated
+- Command delivered
+- Command received
+- Command executed
+- Command verified
+
+These must remain separate states.
+
+If the device returns an ambiguous response, show an unverified result.
+
+================================================================
+SECTION 22 — NETWORK AND OFFLINE INTELLIGENCE
+================================================================
+
+Make the system reliable under real-world connectivity problems.
+
+Handle:
+
+- Device Wi-Fi changes
+- Mobile data changes
+- Network disconnection
+- Backend unavailability
+- Device sleep
+- Laptop shutdown
+- Mobile app suspension
+- Authentication expiration
+- VPN-related connectivity changes
+- Network latency
+- Reconnection
+
+Implement:
+
+- Presence heartbeat
+- Bounded retry
+- Connection backoff
+- Session reauthentication
+- Request expiration
+- Durable task status
+- Pending command expiration
+- Offline-device notifications
+
+Never silently execute an expired command when a device reconnects.
+
+Require revalidation of commands that were not executed before expiration.
+
+Do not claim a laptop is reachable when it is offline.
+
+================================================================
+SECTION 23 — UNIVERSAL SYSTEM SETTINGS INTEGRATION
+================================================================
+
+Implement a carefully scoped settings integration.
+
+Examples:
+
+"Open display settings."
+
+"Open Bluetooth settings."
+
+"Open notification settings."
+
+"Show battery status."
+
+"Open network settings."
+
+Only implement operations explicitly supported by the target platform.
+
+Prefer opening the appropriate operating-system settings interface when a setting cannot be safely changed programmatically.
+
+For changes that the OS permits:
+
+- Explain the change.
+- Check current state.
+- Check platform permission.
+- Ask for confirmation when necessary.
+- Apply the setting.
+- Verify the resulting state.
+
+Do not bypass administrator permissions.
+
+Do not change security-sensitive settings silently.
+
+Do not claim unsupported system settings can be controlled universally.
+
+================================================================
+SECTION 24 — SECURITY HARDENING
+================================================================
+
+Perform a full security assessment of the cross-device ecosystem.
+
+Required protections:
+
+A. DEVICE AUTHENTICATION
+
+Authenticate devices independently.
+
+B. TRANSPORT SECURITY
+
+Use encrypted communication.
+
+C. COMMAND AUTHORIZATION
+
+Validate each command independently.
+
+D. DEVICE ISOLATION
+
+A connected device must not automatically gain access to every other device.
+
+E. FILE SECURITY
+
+Use approved directories and validated paths.
+
+F. SCREEN PRIVACY
+
+Require visible user-authorized capture.
+
+G. AUDIO PRIVACY
+
+Respect the voice engine's existing listening and recording permissions.
+
+H. SECRET STORAGE
+
+Use platform-appropriate credential storage.
+
+I. MESSAGE VALIDATION
+
+Validate message origin, identity, schema and version.
+
+J. PROMPT INJECTION DEFENSE
+
+Treat web pages, files, accessibility content and remote documents as untrusted input.
+
+K. AUDITABILITY
+
+Log important operations while redacting sensitive information.
+
+L. REVOCATION
+
+Allow users to revoke individual device credentials.
+
+Never implement covert screen monitoring.
+
+Never implement unrestricted remote desktop control.
+
+Never implement hidden microphone or clipboard monitoring.
+
+Never bypass operating-system security dialogs.
+
+================================================================
+SECTION 25 — INSTALLATION AND UPDATE SYSTEM
+================================================================
+
+Create reliable installers and onboarding instructions.
+
+WINDOWS:
+
+Prepare:
+- Desktop application installer
+- Native Messaging host registration
+- Uninstaller
+- Update mechanism
+- Permission instructions
+- Diagnostic logs
+
+MACOS:
+
+Prepare:
+- Signed application where required
+- Native Messaging host configuration
+- Permission setup guide
+- Application uninstall process
+- Update mechanism
+
+LINUX:
+
+Prepare:
+- Supported package or installation method
+- Native Messaging host registration
+- Permission instructions
+- Desktop environment compatibility guide
+
+ANDROID:
+
+Prepare:
+- Debug build
+- Release build configuration
+- Permission onboarding
+- App signing configuration
+- Update strategy
+
+IOS:
+
+Prepare:
+- Xcode project
+- Signing configuration
+- Provisioning requirements
+- App Intents setup
+- Device pairing instructions
+
+Do not distribute untrusted unsigned executables.
+
+Where code signing or platform approval is required, document the actual requirement.
+
+Create installation guides for ordinary users.
+
+The user should not need to manually edit internal configuration files for normal pairing after installation.
+
+================================================================
+SECTION 26 — AUTOMATED PLATFORM TESTING
+================================================================
+
+Create independent testing suites.
+
+A. CHROME EXTENSION
+
+Test:
+- Native Messaging connection
+- Host registration
+- Invalid origins
+- Message validation
+- Service worker lifecycle
+- Port disconnection
+- Application state preservation
+- Extension update behavior
+
+B. WINDOWS
+
+Test:
+- Application launching
+- Window enumeration
+- Accessibility permission scenarios
+- File access permissions
+- File operation verification
+- Native host communication
+- Screen capture selection
+- Host process failure
+
+C. MACOS
+
+Test:
+- Application launching
+- Accessibility permissions
+- ScreenCaptureKit selection
+- File access
+- Credential storage
+- Native host communication
+- Permission revocation
+
+D. LINUX
+
+Test each explicitly supported desktop environment.
+
+E. ANDROID
+
+Test:
+- Application installation
+- App launch intents
+- Runtime permissions
+- Document picker
+- Notification permission
+- Device connection
+- Lifecycle restrictions
+- Accessibility opt-in if implemented
+
+F. IOS
+
+Test:
+- Application installation
+- App Intents
+- Shortcuts
+- Sharing
+- Document access
+- Background restrictions
+- Authentication
+- Device synchronization
+
+G. CROSS-DEVICE
+
+Test:
+- Pairing
+- Authentication
+- Revocation
+- Device offline
+- Network switching
+- Message delivery
+- Command expiration
+- File transfer
+- Checksum verification
+- Command duplication
+- Authorization failure
+
+Use real device tests when available.
+
+Clearly distinguish automated simulations from successful hardware tests.
+
+================================================================
+SECTION 27 — PERFORMANCE OPTIMIZATION
+================================================================
+
+Optimize the entire ecosystem.
+
+CHROME:
+
+- Efficient message passing
+- Minimal required permissions
+- Proper service worker lifecycle
+- Small extension bundle
+- No unnecessary background work
+
+WINDOWS:
+
+- Efficient native API use
+- Controlled UI Automation queries
+- Resource cleanup
+- Minimal idle CPU usage
+
+MACOS:
+
+- Efficient accessibility querying
+- Proper screen-capture lifecycle
+- Native application resource management
+
+ANDROID:
+
+- Battery-aware synchronization
+- Limited background work
+- Efficient network operations
+- Lifecycle-aware services
+
+IOS:
+
+- Efficient foreground interactions
+- Appropriate background tasks
+- Minimal unnecessary network activity
+
+BACKEND:
+
+- Device connection management
+- Database efficiency
+- Real-time messaging optimization
+- Request validation
+- Connection cleanup
+- Rate limits
+
+Measure performance.
+
+Do not publish invented benchmark results.
+
+================================================================
+SECTION 28 — DEVELOPMENT ORDER
+================================================================
+
+Follow this controlled implementation sequence.
+
+STAGE 1:
+
+Inspect Parts 1 and 2.
+
+STAGE 2:
+
+Audit available development SDKs and target platforms.
+
+STAGE 3:
+
+Create shared device protocol contracts.
+
+STAGE 4:
+
+Create UniversalDeviceManager.
+
+STAGE 5:
+
+Create DeviceCapabilityRegistry.
+
+STAGE 6:
+
+Implement secure pairing and authentication.
+
+STAGE 7:
+
+Implement cross-device communication.
+
+STAGE 8:
+
+Implement Chrome Native Messaging bridge.
+
+STAGE 9:
+
+Implement the Windows Companion.
+
+STAGE 10:
+
+Test Windows integration with the existing Chrome Extension.
+
+STAGE 11:
+
+Implement macOS Companion architecture and supported integrations.
+
+STAGE 12:
+
+Implement Linux integration for the documented initial target.
+
+STAGE 13:
+
+Implement Android Companion.
+
+STAGE 14:
+
+Implement iOS Companion.
+
+STAGE 15:
+
+Implement UniversalScreenContextEngine.
+
+STAGE 16:
+
+Implement permission-aware file management.
+
+STAGE 17:
+
+Implement universal application management.
+
+STAGE 18:
+
+Implement secure file transfer.
+
+STAGE 19:
+
+Connect the existing voice engine to UniversalCommandRouter.
+
+STAGE 20:
+
+Implement the device dashboard.
+
+STAGE 21:
+
+Run cross-platform security tests.
+
+STAGE 22:
+
+Run automated regression tests.
+
+STAGE 23:
+
+Prepare platform installation documentation.
+
+STAGE 24:
+
+Produce the final implementation report.
+
+Do not proceed through stages by simply creating empty files.
+
+Each stage must contain real working functionality or an honestly documented external build requirement.
+
+Prioritize a working Windows integration with the existing Chrome Extension before attempting to mark the entire platform ecosystem complete.
+
+================================================================
+SECTION 29 — ACCEPTANCE CRITERIA
+================================================================
+
+PART 3 is not complete until the following requirements are addressed.
+
+CHROME:
+
+1. Existing extension works.
+2. Native messaging host connects correctly.
+3. Native messages are validated.
+4. Content scripts cannot bypass privileged message validation.
+5. Native host disconnection is handled.
+
+WINDOWS:
+
+6. Companion application builds.
+7. Native host registers correctly.
+8. Approved applications can be launched.
+9. Supported windows can be inspected.
+10. Approved files can be searched.
+11. Screen capture requires authorization.
+12. File operations are verified.
+
+MACOS:
+
+13. Companion builds where the required environment is available.
+14. Accessibility permissions are explained.
+15. ScreenCaptureKit integration is implemented where supported.
+16. User-approved file access works.
+
+LINUX:
+
+17. At least one documented desktop target is tested if Linux development is available.
+18. Unsupported environments are identified accurately.
+
+ANDROID:
+
+19. Companion can be built.
+20. User authentication works.
+21. Supported application integrations work.
+22. File picker integration works.
+23. Background limitations are documented.
+24. Accessibility service is not enabled automatically.
+
+IOS:
+
+25. Companion architecture builds where Xcode and signing are available.
+26. App Intents work for implemented actions.
+27. Share and document integrations work.
+28. Unsupported global-control capabilities are clearly identified.
+
+UNIVERSAL:
+
+29. Secure pairing works.
+30. Device revocation works.
+31. Capability registry is accurate.
+32. Command routing targets the correct device.
+33. Unauthorized commands are rejected.
+34. Results are independently verified.
+35. Offline devices are detected accurately.
+36. File transfers verify integrity.
+37. Screen information is user-authorized.
+38. Device history is auditable.
+39. Existing Part 1 and Part 2 functionality continues working.
+
+A feature must not be marked completed merely because its user interface exists.
+
+================================================================
+SECTION 30 — DOCUMENTATION AND REPORTING
+================================================================
+
+Create:
+
+docs/PART_3_PLATFORM_AUDIT.md
+
+docs/PART_3_UNIVERSAL_ARCHITECTURE.md
+
+docs/PART_3_DEVICE_PROTOCOL.md
+
+docs/PART_3_NATIVE_MESSAGING.md
+
+docs/PART_3_WINDOWS.md
+
+docs/PART_3_MACOS.md
+
+docs/PART_3_LINUX.md
+
+docs/PART_3_ANDROID.md
+
+docs/PART_3_IOS.md
+
+docs/PART_3_SCREEN_CONTEXT.md
+
+docs/PART_3_FILE_MANAGEMENT.md
+
+docs/PART_3_DEVICE_SECURITY.md
+
+docs/PART_3_INSTALLATION.md
+
+docs/PART_3_TESTING.md
+
+docs/PART_3_COMPLETION_REPORT.md
+
+Final report must clearly separate:
+
+FULLY IMPLEMENTED
+
+PARTIALLY IMPLEMENTED
+
+BUILD VERIFIED
+
+HARDWARE TESTED
+
+BLOCKED BY ENVIRONMENT
+
+REQUIRES EXTERNAL CONFIGURATION
+
+NOT IMPLEMENTED
+
+For each supported platform, list actual working functionality.
+
+Do not give one generic completion statement for all platforms.
+
+================================================================
+SECTION 31 — STRICT FUTURE DEVELOPMENT BOUNDARY
+================================================================
+
+This is PART 3 only.
+
+Prepare compatible interfaces for later agent workflows.
+
+However:
+
+Do not implement the complete autonomous task planner from Part 4.
+
+Do not implement the complete proactive AI ecosystem from Part 5.
+
+Do not create unrestricted automation.
+
+Do not replace the existing voice architecture.
+
+Keep all platform adapters accessible through documented capability contracts.
+
+================================================================
+SECTION 32 — FINAL IMPLEMENTATION COMMAND
+================================================================
+
+NOW BEGIN PART 3.
+
+Inspect my existing ELDORADO project.
+
+Continue from the actual completed code of Part 1 and Part 2.
+
+Build the Universal Device Manager.
+
+Create the secure device capability architecture.
+
+Implement Chrome Native Messaging.
+
+Build a real Windows Native Companion.
+
+Develop the macOS, Linux, Android and iOS integration layers using official supported APIs.
+
+Build the secure pairing system.
+
+Implement actual application and file integrations.
+
+Implement authorized screen-context functionality.
+
+Implement secure cross-device communication.
+
+Connect the existing voice engine to the universal command router.
+
+Implement a professional device dashboard.
+
+Verify all important operations.
+
+Write installation instructions.
+
+Build automated platform tests.
+
+Do not replace existing working code.
+
+Do not pretend unavailable platform features work.
+
+Do not create fake device statuses.
+
+Do not claim successful application launches without checking.
+
+Do not silently access files, screens or application data.
+
+Do not leave fake integration buttons.
+
+Do not expose device authentication credentials.
+
+If the current environment cannot build one of the native applications, complete the feasible implementation and state precisely which external environment or signing step remains necessary.
+
+FINAL PRODUCT OBJECTIVE:
+
+ELDORADO MUST BECOME A REAL CROSS-PLATFORM PERSONAL AI ASSISTANT.
+
+The user should be able to speak through the existing ELDORADO voice engine.
+
+The AI should understand which device the user means.
+
+It should identify the device capabilities.
+
+It should check permissions.
+
+It should send the approved command through the correct native integration.
+
+It should execute the real operation.
+
+It should verify the actual result.
+
+It should communicate the result naturally.
+
+ONE ELDORADO ACCOUNT.
+
+ONE CENTRAL AI INTELLIGENCE SYSTEM.
+
+MULTIPLE CONNECTED DEVICES.
+
+SECURE UNIVERSAL COMMAND ROUTING.
+
+REAL OPERATING SYSTEM INTEGRATION.
+
+REAL FILE AND APPLICATION MANAGEMENT.
+
+REAL SCREEN CONTEXT.
+
+REAL DEVICE SYNCHRONIZATION.
+
+REAL EXECUTION VERIFICATION.
+
+ZERO FAKE FEATURES.
+
+END OF PART 3.

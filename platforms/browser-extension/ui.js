@@ -14,6 +14,7 @@ const settingsBox = document.getElementById('settingsBox');
 const soundToggleBtn = document.getElementById('soundToggleBtn');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 const langSelect = document.getElementById('langSelect');
+const stopSpeakBtn = document.getElementById('stopSpeakBtn');
 const particlesCanvas = document.getElementById('agParticles');
 
 let recognition = null;
@@ -237,16 +238,34 @@ function addChatBubble(role, text, meta) {
   feedEl.scrollTop = feedEl.scrollHeight;
 }
 
+function interruptSpeech() {
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  } catch {
+    // Ignore
+  }
+  if (stopSpeakBtn) stopSpeakBtn.hidden = true;
+}
+
 function speakReply(text) {
   if (!text || !('speechSynthesis' in window)) return;
   try {
-    window.speechSynthesis.cancel();
+    interruptSpeech();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = selectedLang || 'en-US';
     utterance.rate = 1.04;
+    if (stopSpeakBtn) stopSpeakBtn.hidden = false;
+    utterance.onend = () => {
+      if (stopSpeakBtn) stopSpeakBtn.hidden = true;
+    };
+    utterance.onerror = () => {
+      if (stopSpeakBtn) stopSpeakBtn.hidden = true;
+    };
     window.speechSynthesis.speak(utterance);
   } catch {
-    // Ignore speech synthesis restrictions
+    if (stopSpeakBtn) stopSpeakBtn.hidden = true;
   }
 }
 
@@ -258,6 +277,7 @@ function setWaveActive(active) {
 function runCommand(text) {
   const clean = text.trim();
   if (!clean) return;
+  interruptSpeech();
   addChatBubble('You', clean);
   playExecutingSound();
   micBtn.classList.remove('listening');
@@ -267,7 +287,7 @@ function runCommand(text) {
   subEl.textContent = clean;
 
   chrome.runtime.sendMessage(
-    { type: 'run_command', text: clean, serverUrl: currentServerUrl },
+    { version: 1, type: 'run_command', payload: { text: clean, serverUrl: currentServerUrl } },
     (res) => {
       micBtn.classList.remove('executing');
       setWaveActive(isListening);
@@ -318,6 +338,7 @@ function stopListening() {
 }
 
 function startListening(useWakeWord) {
+  interruptSpeech();
   playActivateSound();
   const SpeechCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechCtor) {
@@ -420,6 +441,13 @@ wakeBtn.addEventListener('click', () => {
   if (isListening && wakeMode) stopListening();
   else startListening(true);
 });
+
+if (stopSpeakBtn) {
+  stopSpeakBtn.addEventListener('click', () => {
+    interruptSpeech();
+    statusEl.textContent = 'Speech stopped';
+  });
+}
 
 soundToggleBtn.addEventListener('click', () => {
   soundEnabled = !soundEnabled;

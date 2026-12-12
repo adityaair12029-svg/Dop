@@ -1,6 +1,22 @@
 import { ACTION_CATALOG, type CustomAlias } from './actions';
 
-export type SearchResultKind = 'command' | 'device' | 'setting';
+export type SearchResultKind =
+  | 'command'
+  | 'device'
+  | 'setting'
+  | 'workflow'
+  | 'memory'
+  | 'skill';
+
+export type SearchTargetTab =
+  | 'console'
+  | 'agent'
+  | 'memory'
+  | 'ecosystem'
+  | 'commands'
+  | 'devices'
+  | 'platforms'
+  | 'settings';
 
 export interface SearchableDevice {
   id: string;
@@ -11,12 +27,32 @@ export interface SearchableDevice {
   capabilities: string[];
 }
 
+export interface SearchableWorkflow {
+  id: string;
+  name: string;
+  description: string;
+}
+
+export interface SearchableMemory {
+  id: string;
+  title: string;
+  category: string;
+  content: string;
+}
+
+export interface SearchableSkill {
+  id: string;
+  name: string;
+  description: string;
+  enabled: boolean;
+}
+
 export interface EcosystemSearchResult {
   id: string;
   kind: SearchResultKind;
   title: string;
   subtitle: string;
-  tab: 'commands' | 'devices' | 'settings';
+  tab: SearchTargetTab;
   filterText?: string;
   keywords: string[];
 }
@@ -71,7 +107,12 @@ export function searchEcosystem(
   query: string,
   devices: SearchableDevice[],
   aliases: CustomAlias[],
-  limit = 12
+  limit = 12,
+  extras?: {
+    workflows?: SearchableWorkflow[];
+    memories?: SearchableMemory[];
+    skills?: SearchableSkill[];
+  }
 ): EcosystemSearchResult[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
@@ -86,6 +127,33 @@ export function searchEcosystem(
       tab: 'devices' as const,
       filterText: d.name,
       keywords: [d.name, d.platform, d.os_version, d.status, ...d.capabilities],
+    })),
+    ...(extras?.workflows ?? []).map((w) => ({
+      id: `wf-${w.id}`,
+      kind: 'workflow' as const,
+      title: w.name,
+      subtitle: w.description || 'Saved Agent Workflow',
+      tab: 'agent' as const,
+      filterText: w.name,
+      keywords: [w.name, w.description, 'workflow', 'agent', 'schedule'],
+    })),
+    ...(extras?.memories ?? []).map((m) => ({
+      id: `mem-${m.id}`,
+      kind: 'memory' as const,
+      title: m.title,
+      subtitle: `${m.category} · ${m.content.slice(0, 72)}`,
+      tab: 'memory' as const,
+      filterText: m.title,
+      keywords: [m.title, m.category, m.content, 'memory', 'note'],
+    })),
+    ...(extras?.skills ?? []).map((sk) => ({
+      id: `skill-${sk.id}`,
+      kind: 'skill' as const,
+      title: sk.name,
+      subtitle: `${sk.enabled ? 'Enabled' : 'Disabled'} · ${sk.description}`,
+      tab: 'ecosystem' as const,
+      filterText: sk.name,
+      keywords: [sk.name, sk.description, 'skill', 'smart home', 'ecosystem'],
     })),
     ...aliases.map((a) => ({
       id: `alias-${a.id}`,
@@ -124,7 +192,7 @@ export function searchEcosystem(
     let score = 1;
     if (item.title.toLowerCase().startsWith(q)) score += 6;
     else if (item.title.toLowerCase().includes(q)) score += 3;
-    if (item.kind === 'device') score += 1;
+    if (item.kind === 'device' || item.kind === 'workflow') score += 1;
     scored.push({ item, score });
   }
 
@@ -132,10 +200,6 @@ export function searchEcosystem(
   return scored.slice(0, limit).map((s) => s.item);
 }
 
-/**
- * Compute normalized audio input level (0-100) and grouped frequency bars (0-100)
- * from Web Audio AnalyserNode byte frequency bins.
- */
 export function computeAudioVisualizerMetrics(
   freqBins: Uint8Array,
   barCount = 12
@@ -145,7 +209,6 @@ export function computeAudioVisualizerMetrics(
     return { levelPercent: 0, receivingAudio: false, bars: new Array(safeCount).fill(0) };
   }
 
-  // Focus on speech-band bins (lower ~65% of FFT spectrum)
   const usableLen = Math.max(safeCount, Math.floor(freqBins.length * 0.65));
   const step = Math.max(1, Math.floor(usableLen / safeCount));
   const bars: number[] = [];

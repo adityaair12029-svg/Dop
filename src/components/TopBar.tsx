@@ -1,15 +1,39 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Command, Laptop, LogOut, Mail, Moon, Search, Settings, Sun, X } from 'lucide-react';
+import {
+  BookMarked,
+  Bot,
+  Command,
+  Laptop,
+  Layers,
+  LogOut,
+  Mail,
+  Moon,
+  Search,
+  Settings,
+  Sun,
+  X,
+} from 'lucide-react';
 import type { WorkspaceAccount } from '../lib/firebaseAuth';
 import type { CustomAlias } from '../shared/actions';
 import {
   searchEcosystem,
   type EcosystemSearchResult,
   type SearchableDevice,
+  type SearchableMemory,
+  type SearchableSkill,
+  type SearchableWorkflow,
 } from '../shared/ecosystemSearch';
 import { AntigravityMark } from './AntigravityMark';
 
-export type DopeTab = 'console' | 'commands' | 'devices' | 'platforms' | 'settings';
+export type DopeTab =
+  | 'console'
+  | 'agent'
+  | 'memory'
+  | 'ecosystem'
+  | 'commands'
+  | 'devices'
+  | 'platforms'
+  | 'settings';
 
 interface TopBarProps {
   activeTab: DopeTab;
@@ -20,6 +44,9 @@ interface TopBarProps {
   theme: 'light' | 'dark';
   devices: SearchableDevice[];
   aliases: CustomAlias[];
+  workflows?: SearchableWorkflow[];
+  memories?: SearchableMemory[];
+  skills?: SearchableSkill[];
   onNavigateSearchResult: (result: EcosystemSearchResult) => void;
   onToggleTheme: () => void;
   onOpenSignIn: () => void;
@@ -29,6 +56,9 @@ interface TopBarProps {
 
 const NAV_ITEMS: Array<{ id: DopeTab; label: string }> = [
   { id: 'console', label: 'Console' },
+  { id: 'agent', label: 'Agent' },
+  { id: 'memory', label: 'Memory' },
+  { id: 'ecosystem', label: 'Ecosystem' },
   { id: 'commands', label: 'Commands' },
   { id: 'devices', label: 'Devices' },
   { id: 'platforms', label: 'Platforms' },
@@ -44,6 +74,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   theme,
   devices,
   aliases,
+  workflows = [],
+  memories = [],
+  skills = [],
   onNavigateSearchResult,
   onToggleTheme,
   onOpenSignIn,
@@ -58,8 +91,13 @@ export const TopBar: React.FC<TopBarProps> = ({
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const searchResults = useMemo(
-    () => searchEcosystem(searchQuery, devices, aliases, 10),
-    [searchQuery, devices, aliases]
+    () =>
+      searchEcosystem(searchQuery, devices, aliases, 10, {
+        workflows,
+        memories,
+        skills,
+      }),
+    [searchQuery, devices, aliases, workflows, memories, skills]
   );
 
   useEffect(() => {
@@ -105,21 +143,21 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/10 dark:border-white/[0.08] bg-white/85 dark:bg-[#070708]/85 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 gap-y-2">
-        {/* Zone 1: Single-line brand mark + El Dorado wordmark */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2">
+        {/* Zone 1: Brand mark + El Dorado wordmark */}
         <button
           type="button"
           onClick={() => onSelectTab('console')}
-          className="inline-flex items-center gap-2.5 text-[17px] font-semibold tracking-tight text-[#0A0A0C] dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#2F71E3] rounded-lg cursor-pointer"
+          className="inline-flex items-center gap-2 text-[16px] font-semibold tracking-tight text-[#0A0A0C] dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#2F71E3] rounded-lg cursor-pointer"
         >
           <AntigravityMark variant="color" className="w-6 h-6 shrink-0" />
           <span>El Dorado</span>
         </button>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
+        {/* Zone 2: Concise single-line nav links */}
         <nav
           aria-label="Primary navigation"
-          className="order-4 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-center gap-3 sm:gap-5 pt-1 lg:pt-0 border-t lg:border-t-0 border-black/10 dark:border-white/[0.08]"
+          className="order-4 lg:order-2 w-full lg:w-auto flex items-center justify-start lg:justify-center gap-3 xl:gap-4 pt-1.5 lg:pt-0 border-t lg:border-t-0 border-black/10 dark:border-white/[0.08] overflow-x-auto"
         >
           {NAV_ITEMS.map((item) => {
             const active = activeTab === item.id;
@@ -128,7 +166,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2F71E3] ${
+                className={`text-xs font-medium whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2F71E3] ${
                   active
                     ? 'border-[#2F75C3] dark:border-[#2F71E3] text-[#0A0A0C] dark:text-white'
                     : 'border-transparent text-[#5F6368] dark:text-neutral-400 hover:text-[#0A0A0C] dark:hover:text-white'
@@ -140,10 +178,10 @@ export const TopBar: React.FC<TopBarProps> = ({
           })}
         </nav>
 
-        {/* Global Search Bar across Commands, Devices & Settings */}
-        <div ref={searchRef} className="order-3 lg:order-3 w-full lg:w-60 xl:w-72 relative">
+        {/* Zone 3: Global Search Bar across Commands, Workflows, Memories, Skills, Devices & Settings */}
+        <div ref={searchRef} className="order-3 lg:order-3 w-full lg:w-44 xl:w-56 relative">
           <label htmlFor="global-ecosystem-search" className="sr-only">
-            Search devices, commands, or settings
+            Search devices, commands, workflows, memories, or settings
           </label>
           <div className="relative flex items-center">
             <Search
@@ -154,15 +192,15 @@ export const TopBar: React.FC<TopBarProps> = ({
               ref={searchInputRef}
               id="global-ecosystem-search"
               type="search"
-              aria-label="Search devices, commands, or settings"
+              aria-label="Search ecosystem (Cmd+K)"
               value={searchQuery}
               onFocus={() => setSearchOpen(true)}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setSearchOpen(true);
               }}
-              placeholder="Search commands, devices, settings..."
-              className="w-full rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#141418] pl-8 pr-8 py-1.5 text-xs text-[#0A0A0C] dark:text-white placeholder:text-[#5F6368] dark:placeholder:text-neutral-500 focus:outline-none focus:border-[#2F71E3]"
+              placeholder="Search ecosystem..."
+              className="w-full rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#141418] pl-8 pr-7 py-1.5 text-xs text-[#0A0A0C] dark:text-white placeholder:text-[#5F6368] dark:placeholder:text-neutral-500 focus:outline-none focus:border-[#2F71E3]"
             />
             {searchQuery && (
               <button
@@ -187,7 +225,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             >
               {searchResults.length === 0 ? (
                 <div className="px-3 py-4 text-center text-xs text-[#5F6368] dark:text-neutral-400">
-                  No matching commands, devices, or settings.
+                  No matching commands, workflows, memories, devices, or settings.
                 </div>
               ) : (
                 <div className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
@@ -204,6 +242,12 @@ export const TopBar: React.FC<TopBarProps> = ({
                           <Laptop className="w-3.5 h-3.5" />
                         ) : res.kind === 'setting' ? (
                           <Settings className="w-3.5 h-3.5" />
+                        ) : res.kind === 'workflow' ? (
+                          <Bot className="w-3.5 h-3.5" />
+                        ) : res.kind === 'memory' ? (
+                          <BookMarked className="w-3.5 h-3.5" />
+                        ) : res.kind === 'skill' ? (
+                          <Layers className="w-3.5 h-3.5" />
                         ) : (
                           <Command className="w-3.5 h-3.5" />
                         )}
@@ -227,7 +271,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </div>
 
-        {/* Zone 3: Global Health Status Indicator + Single primary action / signed-in account popover */}
+        {/* Zone 4: System Online Status + Account / Sign-In */}
         <div className="shrink-0 order-2 lg:order-4 flex items-center gap-2 relative" ref={menuRef}>
           <div
             role="status"
@@ -241,9 +285,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <span
               aria-hidden="true"
-              className={`w-2 h-2 rounded-full shrink-0 ${
-                apiOnline ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'
-              }`}
+              className={`w-2 h-2 rounded-full shrink-0 ${apiOnline ? 'bg-emerald-500' : 'bg-rose-500'}`}
             />
             <span>{apiOnline ? 'El Dorado System Online' : 'Disconnected'}</span>
           </div>
@@ -255,7 +297,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-expanded={menuOpen}
                 aria-label="Open account menu"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#141418] px-3 py-1.5 text-xs font-medium text-[#0A0A0C] dark:text-white hover:border-[#2F71E3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#141418] px-2.5 py-1.5 text-xs font-medium text-[#0A0A0C] dark:text-white hover:border-[#2F71E3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {account.photoURL ? (
                   <img
@@ -269,7 +311,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                     {initials}
                   </span>
                 )}
-                <span className="max-w-[110px] truncate">{account.displayName}</span>
+                <span className="max-w-[96px] truncate hidden sm:inline">{account.displayName}</span>
               </button>
 
               {menuOpen && (

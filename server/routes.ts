@@ -16,6 +16,7 @@ import {
   saveCustomExtensionIcons,
 } from './extensionZip';
 import { buildDesktopBundleZip } from './desktopZip';
+import { registerV1Routes } from './routesV1';
 import {
   addCustomAlias,
   addHistoryEntry,
@@ -73,6 +74,8 @@ function encodeMimeEmail(to: string, subject: string, body: string): string {
 }
 
 export function registerRoutes(app: Express): void {
+  registerV1Routes(app);
+
   // Allow installed Chrome/Edge extension origins to call public command/health endpoints
   app.use('/api/dope', (req, res, next) => {
     const origin = req.headers.origin;

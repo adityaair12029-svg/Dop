@@ -14,26 +14,44 @@ import {
   MicOff,
   Minimize2,
   Moon,
+  Paperclip,
+  Plus,
   Puzzle,
   RefreshCw,
+  SlidersHorizontal,
   Sparkles,
+  Square,
   Sun,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
 import type { DopeAction, DopePlatform } from '../shared/actions';
 import { computeAudioVisualizerMetrics } from '../shared/ecosystemSearch';
+import {
+  VOICE_STATE_LABELS,
+  transitionVoiceState,
+  type TtsEnginePreference,
+  type VoiceSessionState,
+} from '../shared/voiceState';
 import { detectWakeWord } from '../shared/wakeword';
+import type { ConversationThreadItem } from '../shared/workspaceTypes';
 import {
   createBrowserSpeechRecognition,
+  interruptAllSpeech,
+  listMicrophoneInputs,
+  listSpeechVoices,
   playActivationChime,
   playErrorSound,
   playExecutingSound,
   playSuccessSound,
-  speakText,
+  speakWithOptions,
+  type MicroPhoneOption,
   type SpeechRecognitionLike,
+  type SpeechVoiceOption,
 } from '../lib/speech';
 import { downloadVerifiedZip } from '../lib/downloadZip';
+import type { AssistantSettingsState } from './SettingsPanel';
 import { AntigravityMark } from './AntigravityMark';
 import { AntigravityParticles } from './AntigravityParticles';
 
@@ -65,9 +83,15 @@ interface VoiceConsoleProps {
   userName: string;
   language: 'auto' | 'en' | 'hi' | 'hinglish';
   onChangeLanguage: (lang: 'auto' | 'en' | 'hi' | 'hinglish') => void;
+  settings?: AssistantSettingsState;
+  onUpdateSettings?: (patch: Partial<AssistantSettingsState>) => Promise<void>;
   voiceFeedbackEnabled: boolean;
   onToggleVoiceFeedback: () => void;
   history: HistoryRecord[];
+  threads?: ConversationThreadItem[];
+  activeThreadId?: string;
+  onSelectThread?: (id: string) => void;
+  onCreateThread?: (title: string) => Promise<void>;
   hasGmailToken: boolean;
   gmailMessages: GmailMessageItem[];
   gmailLoading: boolean;
@@ -93,6 +117,12 @@ interface VoiceConsoleProps {
     ai_source: 'gemini' | 'offline_fallback';
     error_detail?: string;
   } | null>;
+  onSubmitMultimodal?: (payload: {
+    prompt: string;
+    mimeType: string;
+    fileName: string;
+    base64Data: string;
+  }) => Promise<{ spoken_response: string; action: DopeAction } | null>;
   onActionResultApplied?: (msg: string) => void;
   onOpenExtensionStudio?: () => void;
   onOpenInstallModal?: () => void;
@@ -128,9 +158,15 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
   userName,
   language,
   onChangeLanguage,
+  settings,
+  onUpdateSettings,
   voiceFeedbackEnabled,
   onToggleVoiceFeedback,
   history,
+  threads = [],
+  activeThreadId = 'thread-default',
+  onSelectThread,
+  onCreateThread,
   hasGmailToken,
   gmailMessages,
   gmailLoading,
@@ -138,6 +174,7 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
   onFetchGmail,
   onRequestGoogleSignIn,
   onSubmitCommand,
+  onSubmitMultimodal,
   onOpenExtensionStudio,
   onOpenInstallModal,
 }) => {
@@ -147,13 +184,26 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
   const [pdfViewerType, setPdfViewerType] = useState<'browser_pdf_testbench' | 'unsupported_viewer'>(
     'browser_pdf_testbench'
   );
+  const [voiceState, setVoiceState] = useState<VoiceSessionState>('idle');
   const [wakeWordMode, setWakeWordMode] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [sessionActive, setSessionActive] = useState(false);
   const [micPermissionError, setMicPermissionError] = useState<string | null>(null);
   const [liveTranscript, setLiveTranscript] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [composerPulse, setComposerPulse] = useState(false);
+
+  const [voiceDrawerOpen, setVoiceDrawerOpen] = useState(false);
+  const [micOptions, setMicOptions] = useState<MicroPhoneOption[]>([]);
+  const [voiceOptions, setVoiceOptions] = useState<SpeechVoiceOption[]>([]);
+  const [attachedFile, setAttachedFile] = useState<{
+    name: string;
+    mimeType: string;
+    base64Data: string;
+  } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
   const [downloadBusy, setDownloadBusy] = useState<'extension' | 'desktop' | null>(null);
   const [downloadNote, setDownloadNote] = useState<{
     ok: boolean;
@@ -191,6 +241,27 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
 
   const firstName = userName.trim().split(/\s+/)[0] || 'Explorer';
 
+  // Populate microphone & speech synthesis voices when drawer opens or voices change
+  useEffect(() => {
+    const syncVoices = () => setVoiceOptions(listSpeechVoices());
+    syncVoices();
+    void listMicrophoneInputs().then(setMicOptions);
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = syncVoices;
+    }
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = null;
+      }
+    };
+  }, [voiceDrawerOpen]);
+
+  const handleInterrupt = () => {
+    interruptAllSpeech();
+    setIsSpeaking(false);
+    setVoiceState((prev) => transitionVoiceState(prev, 'interrupted').state);
+  };
+
   const stopAudioCapture = () => {
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
@@ -210,6 +281,7 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
     if (meterFillRef.current) meterFillRef.current.style.width = '0%';
     if (meterLabelRef.current) meterLabelRef.current.textContent = '0%';
     setIsListening(false);
+    setVoiceState((prev) => transitionVoiceState(prev, 'idle').state);
   };
 
   // Draw baseline or live FFT frequency bars + audio waveform cleanly
@@ -255,7 +327,6 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Background live frequency bars
       const barCount = metrics.bars.length;
       const slot = w / barCount;
       const barW = Math.max(3, slot * 0.54);
@@ -267,7 +338,6 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
         ctx.fillRect(bx, by, barW, barH);
       }
 
-      // Foreground real-time audio waveform
       ctx.strokeStyle = accent;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -304,8 +374,13 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
   useEffect(() => {
     return () => {
       stopAudioCapture();
+      interruptAllSpeech();
     };
   }, []);
+
+  const isListeningRef = useRef(isListening);
+  isListeningRef.current = isListening;
+  const startListeningRef = useRef<(wake: boolean) => Promise<void>>(async () => {});
 
   // Global keyboard shortcut Alt+D+T (plus Alt+D and Ctrl+Shift+D fallback)
   useEffect(() => {
@@ -313,10 +388,10 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
     let lastChordAt = 0;
 
     const triggerVoiceToggle = () => {
-      if (isListening) {
+      if (isListeningRef.current) {
         stopAudioCapture();
       } else {
-        void startListening(false);
+        void startListeningRef.current(false);
       }
     };
 
@@ -353,7 +428,7 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
     };
-  });
+  }, []);
 
   const applyLocalBrowserAction = (action: DopeAction) => {
     if (action.action === 'stop_listening') {
@@ -377,13 +452,13 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
       try {
         document.execCommand('undo');
       } catch {
-        // Browser editor undo fallback
+        // Ignore
       }
     } else if (action.action === 'redo') {
       try {
         document.execCommand('redo');
       } catch {
-        // Browser editor redo fallback
+        // Ignore
       }
     } else if (action.action === 'zoom') {
       const dir = action.parameters?.direction;
@@ -420,16 +495,66 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
 
   const executeCommand = async (rawText: string) => {
     const trimmed = rawText.trim();
-    if (!trimmed) return;
+    if (!trimmed && !attachedFile) return;
+
+    interruptAllSpeech();
+    setIsSpeaking(false);
     setIsSubmitting(true);
+    setVoiceState((prev) => transitionVoiceState(prev, 'understanding').state);
     playExecutingSound();
+
     try {
+      if (attachedFile && onSubmitMultimodal) {
+        const mm = await onSubmitMultimodal({
+          prompt: trimmed || `Analyze attached file ${attachedFile.name}`,
+          mimeType: attachedFile.mimeType,
+          fileName: attachedFile.name,
+          base64Data: attachedFile.base64Data,
+        });
+        setAttachedFile(null);
+        if (mm) {
+          setLastResult({
+            spoken_response: mm.spoken_response,
+            action: mm.action,
+            status: 'executed',
+            ai_source: 'gemini',
+          });
+          playSuccessSound();
+          if (voiceFeedbackEnabled) {
+            void speakWithOptions({
+              text: mm.spoken_response,
+              language,
+              prefs: {
+                voiceUri: settings?.preferred_voice_uri,
+                rate: settings?.speaking_rate,
+                pitch: settings?.speech_pitch,
+                ttsEngine: settings?.tts_engine,
+              },
+              onStart: () => {
+                setIsSpeaking(true);
+                setVoiceState('speaking');
+              },
+              onEnd: () => {
+                setIsSpeaking(false);
+                setVoiceState('idle');
+              },
+            });
+          } else {
+            setVoiceState('idle');
+          }
+        }
+        return;
+      }
+
       const res = await onSubmitCommand(trimmed, {
         platform: targetPlatform,
         pdf_viewer_type: pdfViewerType,
         linux_display_server: targetPlatform === 'linux' ? linuxDisplay : undefined,
       });
-      if (!res) return;
+      if (!res) {
+        setVoiceState('idle');
+        return;
+      }
 
       setLastResult({
         spoken_response: res.spoken_response,
@@ -454,7 +579,26 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
       }
 
       if (voiceFeedbackEnabled) {
-        speakText(res.spoken_response, language);
+        void speakWithOptions({
+          text: res.spoken_response,
+          language,
+          prefs: {
+            voiceUri: settings?.preferred_voice_uri,
+            rate: settings?.speaking_rate,
+            pitch: settings?.speech_pitch,
+            ttsEngine: settings?.tts_engine,
+          },
+          onStart: () => {
+            setIsSpeaking(true);
+            setVoiceState('speaking');
+          },
+          onEnd: () => {
+            setIsSpeaking(false);
+            setVoiceState('idle');
+          },
+        });
+      } else {
+        setVoiceState('idle');
       }
     } finally {
       setIsSubmitting(false);
@@ -463,6 +607,9 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
 
   const startListening = async (enableWakeWord: boolean) => {
     setMicPermissionError(null);
+    interruptAllSpeech();
+    setIsSpeaking(false);
+
     if (!navigator.mediaDevices?.getUserMedia) {
       setMicPermissionError(
         'This browser environment does not expose microphone capture (navigator.mediaDevices). Use the command bar below or run El Dorado over HTTPS/localhost.'
@@ -471,7 +618,10 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
     }
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const audioConstraint = settings?.preferred_mic_id
+        ? { deviceId: { exact: settings.preferred_mic_id } }
+        : true;
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraint });
       audioStreamRef.current = stream;
 
       const AudioCtx =
@@ -489,6 +639,7 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
 
       setIsListening(true);
       setWakeWordMode(enableWakeWord);
+      setVoiceState('listening');
       if (!enableWakeWord) {
         playActivationChime();
         setSessionActive(true);
@@ -542,10 +693,11 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
           try {
             rec.start();
           } catch {
-            // Ignore restart race
+            // Ignore
           }
         } else {
           setIsListening(false);
+          setVoiceState((prev) => (prev === 'listening' ? 'idle' : prev));
         }
       };
 
@@ -565,10 +717,34 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
       stopAudioCapture();
     }
   };
+  startListeningRef.current = startListening;
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) {
+      setMicPermissionError('Attachment exceeds the 3MB limit. Choose a smaller image, PDF, or text file.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      const base64Data = result.includes(',') ? result.split(',')[1] : '';
+      if (base64Data) {
+        setAttachedFile({
+          name: file.name,
+          mimeType: file.type || 'text/plain',
+          base64Data,
+        });
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputText.trim() || isSubmitting) return;
+    if ((!inputText.trim() && !attachedFile) || isSubmitting) return;
     const cmd = inputText;
     setInputText('');
     void executeCommand(cmd);
@@ -577,19 +753,47 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
   return (
     <div className="space-y-6 ag-animate-in">
       {/* Top El Dorado Workspace Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 dark:border-white/[0.08] pb-4">
-        <div className="text-xs text-[#5F6368] dark:text-neutral-400 flex items-center gap-2">
-          <span className="font-medium text-[#0A0A0C] dark:text-white">Wake phrase:</span>
-          <span>Hey El Dorado</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 dark:border-white/[0.08] pb-4">
+        <div className="text-xs text-[#5F6368] dark:text-neutral-400 flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#141418] text-[#0A0A0C] dark:text-white">
+            {wakeWordMode && isListening ? 'Wake Armed · Listening' : VOICE_STATE_LABELS[voiceState]}
+          </span>
           <span aria-hidden="true">·</span>
           <span>Shortcut:</span>
           <kbd className="font-mono text-[11px] px-1.5 py-0.5 rounded border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#141418] text-[#0A0A0C] dark:text-white">
             Alt+D+T
           </kbd>
+
+          {threads.length > 0 && onSelectThread && (
+            <div className="flex items-center gap-1 ml-1">
+              <select
+                aria-label="Conversation thread"
+                value={activeThreadId}
+                onChange={(e) => onSelectThread(e.target.value)}
+                className="rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#0D0D10] px-2.5 py-1 text-[11px] text-[#0A0A0C] dark:text-white"
+              >
+                {threads.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.title}
+                  </option>
+                ))}
+              </select>
+              {onCreateThread && (
+                <button
+                  type="button"
+                  onClick={() => void onCreateThread(`Session ${threads.length + 1}`)}
+                  aria-label="Create new conversation thread"
+                  className="p-1 rounded-full border border-black/10 dark:border-white/15 hover:border-[#2F71E3] text-[#0A0A0C] dark:text-white cursor-pointer"
+                >
+                  <Plus className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <label className="flex items-center gap-2 text-xs font-medium text-[#5F6368] dark:text-neutral-400">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368] dark:text-neutral-400">
             <span>Language</span>
             <select
               aria-label="Assistant language"
@@ -599,11 +803,13 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
             >
               <option value="auto">Auto Detect</option>
               <option value="en">English (US)</option>
+              <option value="hi">Hindi (भारत)</option>
+              <option value="hinglish">Hinglish (India)</option>
             </select>
           </label>
 
-          <label className="flex items-center gap-2 text-xs font-medium text-[#5F6368] dark:text-neutral-400">
-            <span>Target Platform</span>
+          <label className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368] dark:text-neutral-400">
+            <span>Target</span>
             <select
               aria-label="Target execution platform"
               value={targetPlatform}
@@ -639,7 +845,29 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#0D0D10] text-[#0A0A0C] dark:text-white hover:border-[#2F71E3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {voiceFeedbackEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#2F71E3]" /> : <VolumeX className="w-3.5 h-3.5" />}
-            <span>{voiceFeedbackEnabled ? 'Speech On' : 'Speech Muted'}</span>
+            <span>{voiceFeedbackEnabled ? 'Speech On' : 'Muted'}</span>
+          </button>
+
+          {isSpeaking && (
+            <button
+              type="button"
+              onClick={handleInterrupt}
+              aria-label="Interrupt speaking response"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Square className="w-3 h-3" />
+              <span>Interrupt</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setVoiceDrawerOpen((v) => !v)}
+            aria-expanded={voiceDrawerOpen}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-black/10 dark:border-white/15 bg-[#F7F8FA] dark:bg-[#0D0D10] text-[#0A0A0C] dark:text-white hover:border-[#2F71E3] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>Voice</span>
           </button>
 
           <button
@@ -657,6 +885,58 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Collapsible Voice & Microphone Options Drawer */}
+      {voiceDrawerOpen && onUpdateSettings && (
+        <div className="rounded-2xl border border-black/10 dark:border-white/[0.08] bg-[#F7F8FA] dark:bg-[#0D0D10] p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs ag-animate-in">
+          <label className="space-y-1">
+            <span className="block font-medium text-[#5F6368] dark:text-neutral-400">Microphone Device</span>
+            <select
+              value={settings?.preferred_mic_id ?? ''}
+              onChange={(e) => void onUpdateSettings({ preferred_mic_id: e.target.value })}
+              className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-3 py-1.5 text-xs text-[#0A0A0C] dark:text-white"
+            >
+              <option value="">System Default Microphone</option>
+              {micOptions.map((m) => (
+                <option key={m.deviceId} value={m.deviceId}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="space-y-1">
+            <span className="block font-medium text-[#5F6368] dark:text-neutral-400">System Speech Voice</span>
+            <select
+              value={settings?.preferred_voice_uri ?? ''}
+              onChange={(e) => void onUpdateSettings({ preferred_voice_uri: e.target.value })}
+              className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-3 py-1.5 text-xs text-[#0A0A0C] dark:text-white"
+            >
+              <option value="">Auto Matched Locale Voice</option>
+              {voiceOptions.map((v) => (
+                <option key={v.voiceURI} value={v.voiceURI}>
+                  {v.name} ({v.lang})
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="space-y-1">
+            <span className="block font-medium text-[#5F6368] dark:text-neutral-400">Speech Engine</span>
+            <select
+              value={settings?.tts_engine ?? 'auto'}
+              onChange={(e) =>
+                void onUpdateSettings({ tts_engine: e.target.value as TtsEnginePreference })
+              }
+              className="w-full rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#070708] px-3 py-1.5 text-xs text-[#0A0A0C] dark:text-white"
+            >
+              <option value="auto">Auto (Instant Browser)</option>
+              <option value="browser">Browser SpeechSynthesis (Instant)</option>
+              <option value="gemini_tts">Gemini Neural TTS (Auto fallback)</option>
+            </select>
+          </label>
+        </div>
+      )}
 
       {/* Main 2-Column El Dorado Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -696,7 +976,7 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
                 })}
               </div>
 
-              {/* Sleek Rounded Composer Box */}
+              {/* Composer Box */}
               <div
                 className={`mt-6 w-full rounded-2xl border bg-[#F7F8FA]/95 dark:bg-[#0D0D10]/95 backdrop-blur-md p-4 shadow-sm transition-all duration-200 ${
                   composerPulse || isListening || isSubmitting
@@ -712,7 +992,7 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
                         : 'Listening for command...'
                       : sessionActive
                         ? 'Follow-up active — speak or type naturally'
-                        : 'Ask anything, say "Hey El Dorado", or press Alt+D+T'}
+                        : 'Ask anything, attach a file, say "Hey El Dorado", or press Alt+D+T'}
                   </div>
                   <button
                     type="button"
@@ -774,6 +1054,21 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
                   </div>
                 )}
 
+                {attachedFile && (
+                  <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-[#2F71E3]/40 bg-[#2F71E3]/10 px-3 py-1 text-xs text-[#0A0A0C] dark:text-white">
+                    <Paperclip className="w-3 h-3 text-[#2F71E3]" />
+                    <span className="truncate max-w-[200px]">{attachedFile.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => setAttachedFile(null)}
+                      aria-label="Remove attached file"
+                      className="text-[#5F6368] hover:text-rose-500 cursor-pointer"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                )}
+
                 <form onSubmit={handleFormSubmit} className="space-y-3">
                   <label htmlFor="dope-command-input" className="sr-only">
                     Type or speak an El Dorado command
@@ -787,7 +1082,11 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
                       setComposerPulse(true);
                       window.setTimeout(() => setComposerPulse(false), 320);
                     }}
-                    placeholder='Ask anything ("25 * 48", "Who invented Python?") or say "Hey El Dorado, open YouTube"'
+                    placeholder={
+                      attachedFile
+                        ? `Ask El Dorado about "${attachedFile.name}"...`
+                        : 'Ask anything ("25 * 48", "Who invented Python?") or say "Hey El Dorado, open YouTube"'
+                    }
                     className="w-full bg-transparent text-sm text-[#0A0A0C] dark:text-white placeholder:text-[#5F6368] dark:placeholder:text-neutral-500 focus:outline-none"
                   />
 
@@ -806,6 +1105,26 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
                     </div>
 
                     <div className="flex items-center gap-2 ml-auto">
+                      {onSubmitMultimodal && (
+                        <>
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/*,.pdf,.txt,.md,.json"
+                            className="hidden"
+                            onChange={handleFileSelect}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => fileInputRef.current?.click()}
+                            aria-label="Attach image, PDF, or text file"
+                            className="w-9 h-9 rounded-full border border-black/10 dark:border-white/15 bg-white dark:bg-[#141418] text-[#5F6368] dark:text-neutral-300 hover:text-[#0A0A0C] dark:hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
+                          >
+                            <Paperclip className="w-4 h-4" />
+                          </button>
+                        </>
+                      )}
+
                       <button
                         type="button"
                         onClick={() => (isListening ? stopAudioCapture() : void startListening(false))}
@@ -821,7 +1140,7 @@ export const VoiceConsole: React.FC<VoiceConsoleProps> = ({
 
                       <button
                         type="submit"
-                        disabled={isSubmitting || !inputText.trim()}
+                        disabled={isSubmitting || (!inputText.trim() && !attachedFile)}
                         aria-label="Run command"
                         className="w-9 h-9 rounded-full bg-[#0A0A0C] text-white dark:bg-white dark:text-[#070708] flex items-center justify-center hover:opacity-90 disabled:opacity-35 transition-opacity shrink-0 cursor-pointer"
                       >

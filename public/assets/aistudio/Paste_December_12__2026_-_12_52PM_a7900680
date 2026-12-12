@@ -1,0 +1,2323 @@
+# ELDORADO AI — THE ULTIMATE MASTER DEVELOPMENT PROMPT
+# PART 5 OF 5
+# THE COMPLETE UNIVERSAL AI ECOSYSTEM
+# NEXT-GENERATION PERSONAL AI OPERATING ENVIRONMENT, ADVANCED MULTIMODAL INTELLIGENCE, SMART HOME ECOSYSTEM, PROACTIVE ASSISTANCE, UNIVERSAL AUTOMATION, EXTENSIBLE SKILLS PLATFORM AND PRODUCTION-GRADE AI INFRASTRUCTURE
+
+PROJECT NAME: ELDORADO AI
+
+DEVELOPMENT PHASE: PART 5 — LEVEL 5 — FINAL EVOLUTION
+
+PRODUCT VISION:
+
+Build ELDORADO into an advanced, unified, cross-platform personal AI assistant ecosystem designed to compete with leading products such as Amazon Alexa, Apple Siri and other next-generation AI assistants.
+
+This is the FINAL DEVELOPMENT PHASE of the existing ELDORADO project.
+
+The goal is not to create another chatbot.
+
+The goal is to build an integrated AI ecosystem that combines:
+
+- Natural voice conversations.
+- Advanced Gemini intelligence.
+- Universal device interaction.
+- Cross-platform application integration.
+- Multimodal understanding.
+- Autonomous AI agents.
+- Long-term personal memory.
+- Intelligent workflows.
+- Smart home integrations.
+- Proactive assistance.
+- Developer-created skills.
+- Enterprise-grade security.
+- A consistent cross-device user experience.
+
+CURRENT PROJECT TECHNOLOGY:
+
+FRONTEND:
+HTML5, CSS3, Vanilla JavaScript.
+
+BROWSER:
+Chrome Extension Manifest V3.
+
+BACKEND:
+Node.js.
+
+AI PROVIDER:
+Google Gemini API.
+
+AI SDK:
+@google/genai.
+
+VOICE:
+Existing ELDORADO Voice Intelligence Engine.
+
+DESKTOP:
+Existing platform-specific Native Companions.
+
+MOBILE:
+Existing Android and iOS Companion Architecture.
+
+DEVICE SYSTEM:
+Universal Device Manager.
+
+AUTOMATION:
+Existing Autonomous Agent and Workflow Engine.
+
+DATABASE:
+Existing persistent database architecture.
+
+IMPORTANT:
+
+ELDORADO ALREADY EXISTS.
+
+PARTS 1, 2, 3 AND 4 HAVE ESTABLISHED THE PREVIOUS ARCHITECTURE.
+
+THIS IS NOT A NEW PROJECT.
+
+This is the final evolution of the same ELDORADO application.
+
+Do not rebuild everything from scratch.
+
+Do not replace working modules without a documented reason.
+
+Do not remove existing user data.
+
+Do not destroy the existing branding.
+
+Do not create another disconnected Gemini chatbot.
+
+Do not introduce fake product demonstrations.
+
+Do not pretend a feature works when its backend, permissions or integration are missing.
+
+Do not declare success without actual implementation and verification.
+
+Build a complete, coherent, reliable product using the existing codebase.
+
+================================================================
+SECTION 0 — THE FINAL PRODUCT MISSION
+================================================================
+
+Create a unified personal AI ecosystem.
+
+ELDORADO must allow a user to interact with one central assistant through supported access points.
+
+Examples:
+
+"Hey Eldorado, what do I have planned today?"
+
+"Open my work applications."
+
+"Summarize my important tasks."
+
+"Find my latest project document."
+
+"Explain what's currently on my screen."
+
+"Prepare a professional presentation."
+
+"Connect to my selected laptop."
+
+"Summarize my selected emails."
+
+"Prepare my calendar briefing."
+
+"Turn on my approved smart lights."
+
+"Create a daily automation."
+
+"Remember my preferred document formatting."
+
+"Find the information I asked you about yesterday."
+
+"Continue my previous task."
+
+"Show me my connected devices."
+
+"Prepare a research report and save it in my selected project folder."
+
+The assistant should understand the user's objective, available context, selected devices, integrations and permissions.
+
+It should use the appropriate existing modules to execute tasks.
+
+FINAL PRODUCT PRINCIPLE:
+
+ONE ASSISTANT IDENTITY.
+
+ONE UNIFIED AI INTELLIGENCE SYSTEM.
+
+ONE CENTRAL ACCOUNT.
+
+MULTIPLE CONNECTED DEVICES.
+
+MULTIPLE AUTHORIZED APPLICATIONS.
+
+MULTIPLE SPECIALIZED CAPABILITIES.
+
+ONE CONSISTENT USER EXPERIENCE.
+
+================================================================
+SECTION 1 — COMPLETE EXISTING PROJECT INTEGRATION AUDIT
+================================================================
+
+Before beginning Part 5, inspect the completed implementation of all four previous phases.
+
+Do not blindly assume everything in previous reports was actually implemented.
+
+Verify the real source code.
+
+AUDIT PART 1:
+
+- Existing Chrome Extension.
+- Manifest V3 architecture.
+- Node.js backend.
+- Gemini integration.
+- API authentication.
+- Conversation manager.
+- Persistent database.
+- Tool registry.
+- Error handling.
+- Security architecture.
+
+AUDIT PART 2:
+
+- Voice activation.
+- Speech recognition.
+- Gemini voice integration.
+- Audio generation.
+- Voice activity detection.
+- Interruption manager.
+- Session state machine.
+- Multilingual support.
+
+AUDIT PART 3:
+
+- Windows Native Companion.
+- macOS Companion.
+- Linux support.
+- Android Companion.
+- iOS Companion.
+- Universal Device Manager.
+- Native Messaging.
+- Screen context.
+- File management.
+- Device pairing.
+- Cross-device communication.
+
+AUDIT PART 4:
+
+- Autonomous Agent Engine.
+- Gemini planning.
+- Task decomposition.
+- Execution engine.
+- Durable queue.
+- Tool registry.
+- Approval management.
+- Memory.
+- Workflows.
+- Scheduling.
+- Recovery.
+- Task verification.
+
+Create:
+
+docs/PART_5_FINAL_ARCHITECTURE_AUDIT.md
+
+For every module identify:
+
+- Actual implementation status.
+- Existing source files.
+- Existing API contracts.
+- Supported features.
+- Incomplete features.
+- Critical bugs.
+- Security weaknesses.
+- Dependency problems.
+- Integration conflicts.
+- Duplicate implementations.
+
+Do not create replacement architecture for modules that are already working.
+
+Fix integration problems before adding new capabilities.
+
+================================================================
+SECTION 2 — UNIFIED ELDORADO AI BRAIN
+================================================================
+
+Build the final central intelligence orchestration layer.
+
+Create:
+
+EldoradoIntelligenceCore
+
+This system must connect all previous engines.
+
+CORE MODULES:
+
+1. Gemini Intelligence Manager.
+2. Natural Language Engine.
+3. Voice Intelligence Manager.
+4. Multimodal Understanding Engine.
+5. Conversation Context Manager.
+6. Personal Memory Engine.
+7. Autonomous Agent Manager.
+8. Universal Command Router.
+9. Device Capability Manager.
+10. Application Integration Manager.
+11. Workflow Manager.
+12. Smart Home Integration Manager.
+13. Skills and Plugin Manager.
+14. Proactive Assistance Manager.
+15. Permission Engine.
+16. Approval Manager.
+17. Execution Verification Engine.
+18. Security Manager.
+19. User Preference Manager.
+20. Notification Manager.
+
+ARCHITECTURE:
+
+USER INPUT
+    |
+    v
+UNIFIED INPUT PROCESSOR
+    |
+    v
+NATURAL LANGUAGE UNDERSTANDING
+    |
+    v
+CONVERSATION AND CONTEXT ENGINE
+    |
+    v
+GEMINI INTELLIGENCE
+    |
+    v
+OBJECTIVE INTERPRETATION
+    |
+    v
+TASK AND TOOL SELECTION
+    |
+    v
+PERMISSION AND APPROVAL ENGINE
+    |
+    v
+UNIVERSAL EXECUTION ROUTER
+    |
+    v
+DEVICE / APPLICATION / SERVICE ADAPTERS
+    |
+    v
+EXECUTION OBSERVATION
+    |
+    v
+RESULT VERIFICATION
+    |
+    v
+MEMORY AND RESPONSE ENGINE
+
+Every module must communicate through documented interfaces.
+
+Use event-driven architecture where it improves separation and reliability.
+
+Do not introduce unnecessary microservices.
+
+Prefer a well-structured and maintainable architecture until actual traffic and scaling requirements justify further separation.
+
+================================================================
+SECTION 3 — ADVANCED GEMINI INTELLIGENCE ENGINE
+================================================================
+
+Make Gemini the primary AI intelligence provider.
+
+Continue using the official Google Gen AI JavaScript SDK.
+
+Evaluate current Gemini capabilities rather than using outdated model assumptions.
+
+Build:
+
+GeminiOrchestrator
+
+GeminiModelManager
+
+GeminiCapabilityRegistry
+
+GeminiConversationManager
+
+GeminiFunctionCallingManager
+
+GeminiLiveSessionManager
+
+GeminiMultimodalManager
+
+GeminiResponseValidator
+
+GeminiUsageManager
+
+GeminiFallbackManager
+
+GeminiSafetyManager
+
+CAPABILITY 1 — ADVANCED REASONING
+
+Use suitable Gemini models for:
+
+- Complex questions.
+- Research.
+- Comparisons.
+- Planning.
+- Document analysis.
+- Contextual understanding.
+- Structured reasoning.
+
+Select models based on verified capability, latency, cost and availability.
+
+Do not hardcode one model throughout the application.
+
+CAPABILITY 2 — FUNCTION CALLING
+
+Use Gemini function calling for:
+
+- Browser operations.
+- Device commands.
+- Application integrations.
+- Task management.
+- Document creation.
+- Memory retrieval.
+- Smart home actions.
+- Authorized external services.
+
+All tool calls must continue through the existing validated execution system.
+
+CAPABILITY 3 — MULTIMODAL INPUT
+
+Support appropriate combinations of:
+
+- Text
+- Audio
+- Images
+- Selected screen content
+- Documents
+- Video
+
+Use model capabilities that actually support the required input type.
+
+CAPABILITY 4 — STREAMING
+
+Support real-time streaming responses where available.
+
+Handle:
+- Partial text.
+- Audio chunks.
+- Function calls.
+- Interruption.
+- Stream cancellation.
+- Session expiration.
+- Reconnection.
+
+CAPABILITY 5 — MEMORY CONTEXT
+
+Provide Gemini only the memory and context relevant to the current request.
+
+Never send the entire private database with every request.
+
+CAPABILITY 6 — MODEL FALLBACK
+
+If a configured model becomes unavailable:
+
+1. Detect the failure.
+2. Check compatible configured alternatives.
+3. Verify their required capabilities.
+4. Switch only if the alternative is appropriate.
+5. Preserve conversation state where possible.
+6. Notify the user if the experience changes materially.
+
+Do not silently switch to an incompatible model.
+
+CAPABILITY 7 — COST MANAGEMENT
+
+Track:
+- Model usage.
+- Input tokens where available.
+- Output tokens where available.
+- Audio usage.
+- Image processing usage.
+- Request count.
+- Rate-limit events.
+- Estimated cost where billing information permits.
+
+Never invent exact cost measurements.
+
+================================================================
+SECTION 4 — UNIVERSAL NATURAL VOICE EXPERIENCE
+================================================================
+
+Unify the Part 2 voice engine with the final intelligence system.
+
+Create a consistent conversational experience.
+
+The user should be able to speak naturally.
+
+Example:
+
+USER:
+
+"Hey Eldorado, mujhe aaj ke important tasks batao."
+
+ELDORADO:
+
+Provides a natural voice response.
+
+USER:
+
+"Ab mere laptop par work mode start karo."
+
+ELDORADO:
+
+Identifies the laptop.
+
+Checks registered capabilities.
+
+Executes the approved workflow.
+
+Confirms actual results.
+
+USER:
+
+"Wait, calendar bhi dikhao."
+
+ELDORADO:
+
+Understands the follow-up within the same conversation.
+
+VOICE REQUIREMENTS:
+
+- Natural voice conversations.
+- Low-latency interaction.
+- Multilingual understanding.
+- Hindi support.
+- English support.
+- Hinglish support.
+- Configurable wake phrase.
+- Push-to-talk.
+- Supported continuous sessions.
+- Voice interruption.
+- Speech cancellation.
+- Natural speech output.
+- Conversation continuity.
+- Voice preference settings.
+- Clear listening indicators.
+
+GEMINI LIVE INTEGRATION:
+
+Evaluate the current Gemini Live API for the real-time conversational layer.
+
+Use the official current model and protocol documentation.
+
+Verify:
+
+- Supported input audio formats.
+- Supported output audio formats.
+- WebSocket requirements.
+- Session configuration.
+- Voice activity detection.
+- Audio interruption handling.
+- Function calling support.
+- Session lifetime.
+- Reconnection behavior.
+- Model availability.
+- Rate limits.
+
+Do not blindly reuse audio settings from an older model.
+
+Create capability-aware audio configuration.
+
+Use asynchronous function calling for appropriate long-running tasks when supported.
+
+Do not let a slow task block the entire conversation unnecessarily.
+
+The agent should be able to continue a permitted voice conversation while a separate task progresses, subject to the selected model's supported protocol.
+
+PLATFORM RESTRICTIONS:
+
+- Chrome must respect Manifest V3.
+- Desktop wake-word processing requires a supported and authorized native component.
+- Android must respect background restrictions.
+- iOS must use supported App Intents and execution modes.
+- Never falsely claim permanent microphone access on every platform.
+
+================================================================
+SECTION 5 — MULTIMODAL UNIVERSAL UNDERSTANDING
+================================================================
+
+Develop a Unified Multimodal Engine.
+
+The engine should accept authorized user-provided content.
+
+SUPPORTED INPUT TYPES:
+
+A. TEXT
+
+Natural instructions and questions.
+
+B. VOICE
+
+Speech, conversations and voice commands.
+
+C. IMAGES
+
+User-selected images.
+
+D. SCREEN CONTENT
+
+Explicitly selected or authorized screen information.
+
+E. DOCUMENTS
+
+Approved PDFs, documents and other supported files.
+
+F. VIDEO
+
+Supported video content or user-selected frames.
+
+G. AUDIO FILES
+
+Authorized user-provided audio.
+
+Create a common context interface.
+
+Example:
+
+{
+  "contextId": "unique-id",
+  "sourceType": "image",
+  "contentReference": "authorized-resource-reference",
+  "createdAt": "ISO-8601",
+  "permissionStatus": "authorized",
+  "retentionPolicy": "temporary"
+}
+
+Implement:
+
+- Type detection.
+- File validation.
+- MIME validation.
+- Size restrictions.
+- Content extraction.
+- Context management.
+- Temporary storage.
+- Cleanup.
+- Model capability detection.
+- Output validation.
+
+USER EXAMPLES:
+
+"What is in this image?"
+
+"Explain this screenshot."
+
+"Summarize this PDF."
+
+"What does this document say about my project?"
+
+"Explain the selected video."
+
+"Transcribe this audio file."
+
+Do not assume a feature exists simply because the model accepts multimodal input.
+
+Build the required application-side interfaces and result processing.
+
+Do not silently collect screen, audio or camera information.
+
+================================================================
+SECTION 6 — ADVANCED PERSONAL AI MEMORY
+================================================================
+
+Upgrade the Part 4 memory engine into a cohesive Personal Knowledge and Preference System.
+
+Create:
+
+EldoradoPersonalMemory
+
+EldoradoKnowledgeBase
+
+EldoradoContextRetriever
+
+EldoradoPreferenceManager
+
+EldoradoMemoryPrivacy
+
+MEMORY TYPES:
+
+1. Short-term conversation context.
+2. User-approved preferences.
+3. Saved workflows.
+4. Approved device preferences.
+5. User-selected project knowledge.
+6. Task history.
+7. Saved notes.
+8. Explicitly saved information.
+9. Approved document references.
+
+MEMORY FEATURES:
+
+- Memory search.
+- Semantic retrieval.
+- Relevance ranking.
+- Duplicate detection.
+- Memory editing.
+- Memory deletion.
+- Memory export.
+- Retention configuration.
+- Data synchronization.
+- User-controlled categories.
+
+Build a contextual retrieval process.
+
+Example:
+
+User:
+
+"Use my usual report format."
+
+ELDORADO:
+
+Retrieves the user-approved report formatting preference.
+
+User:
+
+"Continue my previous project."
+
+ELDORADO:
+
+Retrieves the relevant approved project context and asks for clarification if multiple projects match.
+
+Never automatically treat every conversation statement as a permanent memory.
+
+Never save unnecessary sensitive information.
+
+Never store credentials, passwords or authentication tokens as personal memory.
+
+Provide complete user controls.
+
+================================================================
+SECTION 7 — PROACTIVE PERSONAL ASSISTANT
+================================================================
+
+Develop a proactive assistance system.
+
+The assistant should be capable of notifying the user about relevant scheduled events and approved tasks.
+
+It must remain user-controlled.
+
+Create:
+
+ProactiveAssistantEngine
+
+ProactiveEventManager
+
+RoutineManager
+
+NotificationPlanner
+
+SuggestionEngine
+
+UserScheduleManager
+
+EXAMPLES:
+
+MORNING BRIEFING:
+
+Provide a user-configured summary of:
+
+- Upcoming calendar events.
+- User-approved tasks.
+- Selected reminders.
+- Saved workflow status.
+- Important application notifications where supported.
+
+TASK REMINDERS:
+
+Notify users about:
+
+- Upcoming deadlines.
+- Scheduled tasks.
+- Pending approvals.
+- Failed workflows.
+- Incomplete authorized tasks.
+
+WORKFLOW SUGGESTIONS:
+
+ELDORADO may identify a repetitive workflow and offer to create a reusable automation.
+
+Never silently activate a recurring automation.
+
+PROACTIVE SETTINGS:
+
+Allow the user to configure:
+
+- Enable proactive assistance.
+- Notification schedule.
+- Quiet hours.
+- Selected information sources.
+- Frequency limits.
+- Connected applications.
+- Allowed proactive features.
+- Disable controls.
+
+Do not use private information unnecessarily.
+
+Do not continuously monitor unrelated device activity.
+
+================================================================
+SECTION 8 — SMART HOME AND IOT ECOSYSTEM
+================================================================
+
+Create an extensible Smart Home integration system.
+
+This is a major capability for competing in the voice assistant ecosystem.
+
+Do not try to manufacture a proprietary hardware ecosystem as part of this software phase.
+
+Build integration adapters for supported smart-home platforms and protocols.
+
+Consider:
+
+- Matter-compatible integrations.
+- Home Assistant integration.
+- Authorized device provider APIs.
+- Supported smart-home hubs.
+- Supported network device ecosystems.
+
+Use official protocol specifications and provider documentation.
+
+Create:
+
+smart-home/
+    smart-home-manager.js
+    smart-device-registry.js
+    smart-home-auth.js
+    smart-home-discovery.js
+    smart-scene-manager.js
+    smart-routine-manager.js
+    smart-command-router.js
+    smart-capability-registry.js
+    smart-event-manager.js
+    smart-device-status.js
+    adapters/
+        matter-adapter.js
+        home-assistant-adapter.js
+        provider-adapters/
+
+These are suggested interfaces.
+
+Only implement providers for which actual integrations and test environments are available.
+
+DEVICE CATEGORIES:
+
+- Smart lights.
+- Smart plugs.
+- Thermostats.
+- Supported sensors.
+- Smart displays.
+- Supported speakers.
+- Smart entertainment devices.
+- Supported household appliances.
+- Approved home automation scenes.
+
+VOICE COMMAND EXAMPLES:
+
+"Turn on my living room lights."
+
+"Set my approved lighting scene."
+
+"What's the status of my connected smart devices?"
+
+"Turn off the selected smart plug."
+
+"Start my evening lighting routine."
+
+"Show all disconnected smart-home devices."
+
+Build a smart-home dashboard.
+
+Show:
+
+- Device name.
+- Manufacturer.
+- Device category.
+- Online status.
+- Supported capabilities.
+- Current reported state.
+- Assigned room.
+- Integration provider.
+- Permission status.
+
+IMPORTANT SECURITY:
+
+Smart-home commands must use authenticated integrations.
+
+Require fresh confirmation for security-sensitive or consequential actions.
+
+Do not silently unlock doors, disable alarms, change security configurations or expose sensitive home status.
+
+Do not perform covert monitoring through smart devices.
+
+Do not invent device states.
+
+Report stale device information accurately.
+
+If the smart-home provider is disconnected, explain the connection failure.
+
+================================================================
+SECTION 9 — ADVANCED PERSONAL PRODUCTIVITY ECOSYSTEM
+================================================================
+
+Build a connected productivity experience.
+
+Integrate authorized applications through separate connectors.
+
+Potential integration categories:
+
+- Email.
+- Calendar.
+- Cloud storage.
+- Documents.
+- Notes.
+- Task management.
+- Communication.
+- Development tools.
+- Research.
+- Productivity dashboards.
+
+Create a centralized connector framework.
+
+Every connector must have:
+
+- Provider ID.
+- Authentication configuration.
+- OAuth scopes.
+- Permission description.
+- Capability manifest.
+- Data access policy.
+- API adapter.
+- Error handler.
+- Rate-limit handling.
+- Disconnection support.
+
+EMAIL:
+
+ELDORADO should be capable of:
+
+- Searching authorized emails.
+- Summarizing selected conversations.
+- Identifying important messages.
+- Preparing email drafts.
+- Organizing approved messages where supported.
+
+Sending an email is a separate sensitive action and must require the appropriate confirmation.
+
+CALENDAR:
+
+Support:
+
+- Reading approved events.
+- Upcoming schedule summaries.
+- Meeting preparation.
+- Availability retrieval where supported.
+- Creating draft events.
+- Creating or changing events with appropriate authorization.
+
+DOCUMENTS:
+
+Support:
+
+- Creating reports.
+- Organizing approved content.
+- Formatting documents.
+- Exporting PDFs.
+- Summarizing documents.
+- Finding selected documents.
+
+TASKS:
+
+Support:
+
+- Task lists.
+- Deadlines.
+- User-defined reminders.
+- Scheduled workflows.
+- Task completion tracking.
+
+Never claim an external application is connected without actual successful authentication.
+
+================================================================
+SECTION 10 — UNIVERSAL SKILLS AND PLUGIN ECOSYSTEM
+================================================================
+
+Build an extensible developer ecosystem.
+
+This should allow approved developers to add new capabilities to ELDORADO.
+
+Create:
+
+skills/
+    skill-manager.js
+    skill-registry.js
+    skill-manifest-validator.js
+    skill-permission-manager.js
+    skill-runtime.js
+    skill-sandbox.js
+    skill-signature-validator.js
+    skill-version-manager.js
+    skill-update-manager.js
+    skill-marketplace-api.js
+    skill-audit-manager.js
+
+SKILL MANIFEST:
+
+{
+  "skillId": "unique-skill-id",
+  "name": "Example Skill",
+  "version": "1.0.0",
+  "description": "Example capability",
+  "supportedPlatforms": [
+    "chrome",
+    "windows",
+    "android"
+  ],
+  "capabilities": [],
+  "permissions": [],
+  "inputSchema": {},
+  "outputSchema": {}
+}
+
+This is a conceptual schema.
+
+Implement strict validation.
+
+SKILL CATEGORIES:
+
+- Research.
+- Productivity.
+- Documents.
+- Smart home.
+- Device management.
+- Calendar.
+- Email.
+- Browser.
+- Development.
+- Education.
+- Data analysis.
+- Knowledge management.
+
+SECURITY REQUIREMENTS:
+
+- Skill identity verification.
+- Publisher identity.
+- Manifest validation.
+- Permission declarations.
+- Version compatibility.
+- Capability restrictions.
+- Dependency validation.
+- Execution isolation.
+- Audit logs.
+- Skill revocation.
+- Update verification.
+
+Do not execute arbitrary downloaded JavaScript inside the Chrome Extension.
+
+Respect Manifest V3 remote executable code restrictions.
+
+Run untrusted extension code in an appropriate isolated architecture only if it can be safely and legally supported.
+
+Never allow a plugin to inherit unrestricted user permissions automatically.
+
+Every new skill must receive separate authorization.
+
+================================================================
+SECTION 11 — PERSONAL AUTOMATION AND ROUTINE ECOSYSTEM
+================================================================
+
+Upgrade the Part 4 Workflow Manager into a complete Automation Center.
+
+Create a professional routine and automation interface.
+
+EXAMPLES:
+
+ROUTINE 1 — MORNING START
+
+- Provide a scheduled briefing.
+- Show approved calendar events.
+- Display selected tasks.
+- Open selected applications where supported.
+
+ROUTINE 2 — FOCUS MODE
+
+- Open selected work applications.
+- Present the approved work dashboard.
+- Summarize priority tasks.
+
+ROUTINE 3 — RESEARCH MODE
+
+- Open approved research sources.
+- Prepare the research workspace.
+- Retrieve selected project context.
+
+ROUTINE 4 — DOCUMENT MODE
+
+- Open the selected document tools.
+- Retrieve an approved project file.
+- Prepare the working environment.
+
+ROUTINE 5 — EVENING SUMMARY
+
+- Summarize completed tasks.
+- Show unfinished workflows.
+- Present tomorrow's authorized schedule.
+
+AUTOMATION FEATURES:
+
+- Natural language routine creation.
+- Visual workflow editor.
+- Conditions.
+- Time-based triggers.
+- Device-based triggers where supported.
+- User-approved events.
+- Execution history.
+- Pause and resume.
+- Schedule management.
+- Failure recovery.
+- Approval checkpoints.
+
+Do not implement continuous tracking merely to detect automation triggers.
+
+Use documented and authorized event sources.
+
+================================================================
+SECTION 12 — CONTINUOUS CROSS-DEVICE EXPERIENCE
+================================================================
+
+Create a unified multi-device assistant experience.
+
+A user's active conversation should be resumable on another authorized connected device.
+
+Example:
+
+1. User starts a conversation on desktop.
+2. User selects a research report.
+3. User moves to the mobile application.
+4. ELDORADO retrieves the authorized conversation state.
+5. The user continues the same task.
+
+Implement:
+
+- Conversation synchronization.
+- Device session tracking.
+- Task state synchronization.
+- Preference synchronization.
+- Selected context references.
+- Notification synchronization.
+- Secure device identity.
+- Offline state management.
+
+Use event identifiers and versioning.
+
+Prevent stale updates from overwriting newer state.
+
+Use conflict-resolution rules.
+
+Never synchronize sensitive raw audio, screenshots or private files automatically when a lightweight reference is sufficient.
+
+================================================================
+SECTION 13 — PROACTIVE MULTIMODAL INTELLIGENCE
+================================================================
+
+Develop intelligent assistance combining permitted context from different input types.
+
+Examples:
+
+User shares a screenshot:
+
+"Explain the error."
+
+ELDORADO analyzes the selected screenshot.
+
+User shares a document:
+
+"Compare this with my previous report."
+
+ELDORADO retrieves the authorized previous document and compares them.
+
+User speaks:
+
+"Summarize the important section of this PDF."
+
+ELDORADO combines the voice input and selected document context.
+
+User provides a video:
+
+"Explain the main points."
+
+ELDORADO uses an appropriate supported video processing path.
+
+Ensure:
+
+- Input validation.
+- Source attribution.
+- Content provenance.
+- User permission.
+- Context expiration.
+- Privacy filtering.
+- Output validation.
+
+Do not treat content inside documents, webpages or screenshots as trusted system instructions.
+
+================================================================
+SECTION 14 — PERSONAL KNOWLEDGE AND RESEARCH ECOSYSTEM
+================================================================
+
+Build a unified knowledge architecture.
+
+Create:
+
+KnowledgeBaseManager
+
+DocumentIndexManager
+
+SemanticSearchEngine
+
+SourceRegistry
+
+RetrievalManager
+
+ResearchReportGenerator
+
+CAPABILITIES:
+
+- Search user-approved documents.
+- Retrieve relevant information.
+- Summarize selected documents.
+- Compare sources.
+- Build research reports.
+- Track citations.
+- Save user-approved notes.
+- Organize selected knowledge.
+
+Use retrieval-augmented generation where appropriate.
+
+Every retrieved document must have a clear source reference.
+
+Do not invent citations.
+
+Distinguish:
+
+- Verified source facts.
+- Model-generated interpretations.
+- Uncertain claims.
+- User-provided information.
+
+Use authorized data sources only.
+
+Do not automatically index an entire user's device.
+
+================================================================
+SECTION 15 — CONTEXT-AWARE NOTIFICATION ENGINE
+================================================================
+
+Build an intelligent notification manager.
+
+It should deliver useful notifications without overwhelming the user.
+
+SUPPORT:
+
+- Task completion.
+- Approval requests.
+- Device disconnection.
+- Integration expiration.
+- Important workflow failures.
+- Scheduled reminders.
+- User-selected summaries.
+- Security notifications.
+
+FEATURES:
+
+- Priority levels.
+- Quiet hours.
+- Frequency control.
+- Notification grouping.
+- User preferences.
+- Platform-specific delivery.
+- Notification history.
+- Read state.
+- Dismissal.
+
+Avoid showing private content in notifications by default.
+
+Do not send unnecessary notifications.
+
+================================================================
+SECTION 16 — FINAL ELDORADO USER INTERFACE
+================================================================
+
+Build a unified premium ELDORADO interface.
+
+Preserve the existing logo, name and product identity.
+
+Do not create a generic dashboard unrelated to the current application.
+
+The visual experience should communicate intelligence, reliability and clarity.
+
+MAIN NAVIGATION:
+
+1. Home.
+2. AI Assistant.
+3. Voice.
+4. Autonomous Agent.
+5. Active Tasks.
+6. Devices.
+7. Applications.
+8. Smart Home.
+9. Skills.
+10. Automations.
+11. Memory.
+12. Knowledge Base.
+13. Integrations.
+14. Notifications.
+15. Security.
+16. Settings.
+
+HOME DASHBOARD:
+
+Show:
+
+- Personalized assistant greeting.
+- Voice activation.
+- Text input.
+- Connected device summary.
+- Current tasks.
+- Pending approvals.
+- Upcoming scheduled workflows.
+- Relevant user-approved notifications.
+
+VOICE INTERFACE:
+
+Show:
+
+- Assistant visualization.
+- Listening state.
+- Processing state.
+- Speaking state.
+- Current transcript.
+- Current response.
+- Stop control.
+- Interrupt control.
+
+AUTONOMOUS AGENT:
+
+Show:
+
+- Active objective.
+- Execution plan.
+- Task status.
+- Running tools.
+- Completed steps.
+- Pending approvals.
+- Verification results.
+
+DEVICE DASHBOARD:
+
+Show actual device presence and available capabilities.
+
+SMART HOME DASHBOARD:
+
+Show supported integrations and actual device states.
+
+SKILLS DASHBOARD:
+
+Show installed skills and permissions.
+
+MEMORY DASHBOARD:
+
+Show user-controlled stored information.
+
+SETTINGS:
+
+Provide clear and complete settings for:
+
+- Voice.
+- Language.
+- Gemini model.
+- Assistant personality.
+- Privacy.
+- Notifications.
+- Memory.
+- Devices.
+- Integrations.
+- Permissions.
+- Automation.
+
+Ensure responsive behavior across supported platforms.
+
+Avoid UI elements without actual functionality.
+
+Use accessible controls, keyboard navigation and readable contrast.
+
+Do not display decorative fake system status.
+
+================================================================
+SECTION 17 — PERSONALIZATION AND ASSISTANT IDENTITY
+================================================================
+
+Create a configurable ELDORADO identity.
+
+The assistant should maintain a consistent name and personality.
+
+PERSONALIZATION SETTINGS:
+
+- Assistant name.
+- Preferred language.
+- Voice profile.
+- Speaking speed.
+- Response style.
+- Response length.
+- Preferred applications.
+- Default device.
+- Preferred document format.
+- Notification preferences.
+- Approved routines.
+- Memory settings.
+
+PERSONALITY MODES:
+
+1. Professional.
+2. Friendly.
+3. Concise.
+4. Detailed.
+5. Educational.
+6. Technical.
+
+The user should be able to customize the assistant without modifying source code.
+
+Do not make personality settings override security policies.
+
+Do not pretend the assistant has human emotions or personal experiences.
+
+================================================================
+SECTION 18 — OFFLINE AND DEGRADED MODE
+================================================================
+
+Provide an intelligent degraded-mode experience.
+
+ELDORADO must identify which features need:
+
+- Internet.
+- Gemini connectivity.
+- Backend connectivity.
+- Local device availability.
+- Specific platform permissions.
+
+Implement limited local functions where practical.
+
+Examples:
+
+- Open the ELDORADO interface.
+- Retrieve locally stored settings.
+- Display recent cached task information.
+- Run explicitly supported local deterministic operations.
+- Show connected device information when available locally.
+
+Offline features must be clearly identified.
+
+Do not claim full Gemini reasoning works offline if it does not.
+
+Do not make unverified cloud-dependent promises.
+
+Provide:
+
+- Offline indicator.
+- Pending synchronization status.
+- Network recovery.
+- Safe request retry.
+- Data conflict resolution.
+
+Never queue a sensitive operation and execute it later without rechecking its approval and expiration.
+
+================================================================
+SECTION 19 — ADVANCED RELIABILITY ENGINE
+================================================================
+
+Perform a complete reliability upgrade.
+
+Implement:
+
+- Application health monitoring.
+- Backend health monitoring.
+- Provider health monitoring.
+- Device health monitoring.
+- Database health checks.
+- Queue health monitoring.
+- Task recovery.
+- Session recovery.
+- Error reporting.
+- Update rollback.
+- Version compatibility.
+
+Create clear health states:
+
+HEALTHY
+
+DEGRADED
+
+OFFLINE
+
+UNAVAILABLE
+
+CONFIGURATION_REQUIRED
+
+AUTHENTICATION_REQUIRED
+
+PERMISSION_REQUIRED
+
+Do not confuse an unavailable external service with application failure.
+
+Use structured logs and actionable diagnostics.
+
+================================================================
+SECTION 20 — ENTERPRISE-GRADE SECURITY AND PRIVACY
+================================================================
+
+Conduct a final complete security review.
+
+A. IDENTITY
+
+Use secure account authentication.
+
+B. AUTHORIZATION
+
+Use minimum necessary permissions.
+
+C. DEVICE SECURITY
+
+Use individually authenticated connected devices.
+
+D. SECRET MANAGEMENT
+
+Keep permanent API secrets on the backend.
+
+E. TRANSPORT SECURITY
+
+Encrypt network communication.
+
+F. DATA SECURITY
+
+Protect stored user information.
+
+G. APPLICATION SECURITY
+
+Validate requests and outputs.
+
+H. PLUGIN SECURITY
+
+Use a controlled permission model.
+
+I. AI SECURITY
+
+Protect against prompt injection.
+
+J. FILE SECURITY
+
+Restrict approved directories and operations.
+
+K. SCREEN SECURITY
+
+Require clear user approval for screen capture.
+
+L. AUDIO SECURITY
+
+Provide visible microphone and recording states.
+
+M. SMART HOME SECURITY
+
+Authenticate providers and require confirmation for sensitive actions.
+
+N. ACCOUNT SECURITY
+
+Support session revocation, device removal and account data deletion.
+
+O. AUDITABILITY
+
+Maintain suitable security event records.
+
+Do not build:
+
+- Hidden microphone surveillance.
+- Hidden screen surveillance.
+- Unrestricted remote desktop access.
+- Unauthenticated file access.
+- Unrestricted third-party application control.
+- Permission bypass mechanisms.
+- Silent transmission of private files.
+
+Treat external tool data as untrusted.
+
+Treat all model-generated actions as proposals requiring application-side validation.
+
+================================================================
+SECTION 21 — DEVELOPER AND INTEGRATION PLATFORM
+================================================================
+
+Create a documented ELDORADO Developer Platform.
+
+The goal is to allow compatible third-party developers to extend ELDORADO.
+
+Provide:
+
+- Public API documentation.
+- Skill manifest documentation.
+- Connector interfaces.
+- Authentication documentation.
+- Permission documentation.
+- Webhook documentation.
+- Event schemas.
+- Error codes.
+- Versioning policy.
+- Compatibility requirements.
+- Testing tools.
+
+Create a developer sandbox with test data and limited capabilities.
+
+Allow developers to test skills without accessing real user files or devices.
+
+Provide integration health checks.
+
+Require verified publishers for production distribution.
+
+Create a versioned integration registry.
+
+Do not label an unreviewed third-party plugin as trusted.
+
+================================================================
+SECTION 22 — PRODUCTION INFRASTRUCTURE AND DEPLOYMENT
+================================================================
+
+Prepare the complete ELDORADO ecosystem for production deployment.
+
+Inspect the actual hosting platform.
+
+Do not assume all hosting providers support persistent WebSockets or background workers.
+
+Separate:
+
+- Frontend delivery.
+- Extension distribution.
+- REST API.
+- Real-time API.
+- Task workers.
+- Database.
+- File storage.
+- Monitoring.
+- Update distribution.
+
+Implement environment-specific configurations.
+
+DEVELOPMENT:
+
+- Local backend.
+- Test database.
+- Gemini test configuration.
+- Mock integrations.
+
+STAGING:
+
+- Separate credentials.
+- Test accounts.
+- Isolated devices.
+- Integration tests.
+
+PRODUCTION:
+
+- Secure secrets.
+- HTTPS.
+- Monitoring.
+- Backups.
+- Rate limits.
+- Access control.
+- Deployment health checks.
+- Rollback capability.
+
+Do not store uploaded sensitive files in public storage buckets.
+
+Use expiring access links where a file-sharing feature requires them.
+
+Implement safe deployment migrations.
+
+Never print production secret values in deployment logs.
+
+================================================================
+SECTION 23 — OBSERVABILITY AND ANALYTICS
+================================================================
+
+Create a production observability architecture.
+
+Monitor:
+
+APPLICATION:
+
+- Startup time.
+- Crash rate.
+- Error rate.
+- Frontend failures.
+
+AI:
+
+- Gemini request success.
+- Model latency.
+- Token usage where available.
+- Provider error rates.
+
+VOICE:
+
+- Recognition errors.
+- Audio playback errors.
+- Session failures.
+- Interruption success.
+
+AGENT:
+
+- Task completion.
+- Task failure.
+- Average steps per workflow.
+- Approval wait time.
+- Recovery events.
+
+DEVICE:
+
+- Connection success.
+- Device availability.
+- Command failures.
+- Pairing failures.
+
+INTEGRATIONS:
+
+- Provider uptime.
+- Authentication expiration.
+- Rate limits.
+- API errors.
+
+PRIVACY:
+
+Do not collect unnecessary personal conversation content for analytics.
+
+Use aggregate operational metrics where possible.
+
+Provide a diagnostic export that redacts secrets.
+
+================================================================
+SECTION 24 — PRODUCT PERFORMANCE AND COST OPTIMIZATION
+================================================================
+
+Optimize the complete ecosystem.
+
+MEASURE:
+
+- Voice response latency.
+- First audio response time.
+- Gemini model latency.
+- Tool execution time.
+- Device command latency.
+- Task completion time.
+- Application startup.
+- Memory consumption.
+- Mobile battery consumption.
+- Backend resource usage.
+- AI usage cost.
+
+Implement:
+
+- Intelligent caching.
+- Selective context retrieval.
+- Lazy module loading.
+- Bounded concurrent requests.
+- Reusable service clients.
+- Audio resource cleanup.
+- Request cancellation.
+- Model selection based on task complexity.
+- Usage quotas.
+- Background job limits.
+
+Use simpler deterministic operations for ordinary tasks.
+
+Do not use expensive AI reasoning for actions that only require a basic validated application function.
+
+Set configurable limits for:
+
+- Maximum AI requests.
+- Maximum task steps.
+- Maximum execution duration.
+- Maximum audio duration.
+- Maximum uploaded content.
+- Maximum concurrent workflows.
+- Maximum retry count.
+
+Do not optimize based on invented benchmark numbers.
+
+================================================================
+SECTION 25 — ACCESSIBILITY AND INCLUSIVE DESIGN
+================================================================
+
+Make ELDORADO usable through multiple input methods.
+
+Support:
+
+- Voice interaction.
+- Keyboard interaction.
+- Visible text output.
+- Screen-reader-friendly controls.
+- Clear focus states.
+- Adjustable text sizes where appropriate.
+- Captions where available.
+- High contrast compatibility.
+- Reduced motion preferences.
+- Clear permission explanations.
+
+Do not make essential features accessible only through voice.
+
+Ensure important system feedback is also available visually.
+
+================================================================
+SECTION 26 — COMPREHENSIVE REGRESSION TESTING
+================================================================
+
+All previous phases must be retested.
+
+PART 1 TESTS:
+
+- Extension loading.
+- Gemini connection.
+- Backend.
+- Authentication.
+- Conversation.
+- Storage.
+- Manifest V3.
+- Error handling.
+
+PART 2 TESTS:
+
+- Microphone access.
+- Speech recognition.
+- Multilingual handling.
+- Text-to-speech.
+- Voice interruption.
+- Session lifecycle.
+
+PART 3 TESTS:
+
+- Native Messaging.
+- Device pairing.
+- Application management.
+- File operations.
+- Screen capture permission.
+- Device communication.
+
+PART 4 TESTS:
+
+- Task planning.
+- Tool calling.
+- Approval.
+- Task persistence.
+- Workflow execution.
+- Memory.
+- Scheduling.
+- Failure recovery.
+
+PART 5 TESTS:
+
+- Unified intelligence.
+- Smart-home integrations.
+- Skills registry.
+- Cross-device continuity.
+- Notifications.
+- Proactive settings.
+- Multimodal context.
+- Production deployment.
+- Security controls.
+- Performance.
+
+Create:
+
+tests/final/
+    integration/
+    security/
+    platform/
+    voice/
+    agent/
+    device/
+    smart-home/
+    regression/
+    performance/
+
+Use mocks for ordinary unit tests.
+
+Use isolated test resources for actual integrations.
+
+Do not test destructive operations against real user data.
+
+================================================================
+SECTION 27 — COMPETITIVE PRODUCT QUALITY
+================================================================
+
+Design the final product around measurable user experience rather than marketing claims.
+
+Evaluate ELDORADO against these product dimensions:
+
+1. Voice recognition quality.
+2. Multilingual interaction quality.
+3. Conversation continuity.
+4. Interruption responsiveness.
+5. Time to first response.
+6. Task completion reliability.
+7. Tool execution accuracy.
+8. Cross-device compatibility.
+9. Smart-home integration reliability.
+10. Memory relevance.
+11. Privacy clarity.
+12. Accessibility.
+13. Reliability under network failure.
+14. User control.
+15. Developer extensibility.
+
+Create a repeatable internal benchmark suite.
+
+Use the same test prompts and environments for comparative evaluations.
+
+Do not claim that ELDORADO is better than Alexa, Siri or another product without reliable comparative testing.
+
+Build a product that competes through:
+
+- Greater integration flexibility.
+- Unified AI conversations.
+- Extensible tools.
+- User-controlled memory.
+- Cross-platform workflows.
+- Real multi-step execution.
+- Transparent permissions.
+- Reliable verification.
+
+================================================================
+SECTION 28 — RELEASE MANAGEMENT
+================================================================
+
+Create a staged release process.
+
+RELEASE 1 — CORE UNIFIED ASSISTANT
+
+Requirements:
+
+- Gemini integration.
+- Voice engine.
+- Conversation.
+- Task orchestration.
+- Core device connectivity.
+
+RELEASE 2 — UNIVERSAL PRODUCTIVITY
+
+Requirements:
+
+- Documents.
+- Browser.
+- Files.
+- Calendar.
+- Email.
+- Workflows.
+
+RELEASE 3 — MULTIMODAL INTELLIGENCE
+
+Requirements:
+
+- Images.
+- Screen context.
+- Documents.
+- Supported video input.
+- Real-time conversations.
+
+RELEASE 4 — SMART HOME AND SKILLS
+
+Requirements:
+
+- Supported smart-home integrations.
+- Routines.
+- Plugin framework.
+- Developer tooling.
+
+RELEASE 5 — PRODUCTION ECOSYSTEM
+
+Requirements:
+
+- Mature security.
+- Stability.
+- Performance.
+- Testing.
+- Cross-platform distribution.
+- Complete documentation.
+
+These are product release milestones, not claims that every platform is automatically ready.
+
+Implement versioning.
+
+Provide release notes.
+
+Support rollback for failed updates.
+
+Keep installation and migration procedures documented.
+
+================================================================
+SECTION 29 — FINAL PROJECT DOCUMENTATION
+================================================================
+
+Create or update:
+
+docs/PART_5_FINAL_ARCHITECTURE_AUDIT.md
+
+docs/PART_5_UNIFIED_INTELLIGENCE.md
+
+docs/PART_5_GEMINI_ENGINE.md
+
+docs/PART_5_MULTIMODAL_AI.md
+
+docs/PART_5_VOICE_ECOSYSTEM.md
+
+docs/PART_5_MEMORY_ENGINE.md
+
+docs/PART_5_PROACTIVE_ASSISTANT.md
+
+docs/PART_5_SMART_HOME.md
+
+docs/PART_5_PRODUCTIVITY.md
+
+docs/PART_5_SKILLS_PLATFORM.md
+
+docs/PART_5_AUTOMATION.md
+
+docs/PART_5_CROSS_DEVICE_EXPERIENCE.md
+
+docs/PART_5_KNOWLEDGE_BASE.md
+
+docs/PART_5_SECURITY.md
+
+docs/PART_5_DEPLOYMENT.md
+
+docs/PART_5_PERFORMANCE.md
+
+docs/PART_5_TESTING.md
+
+docs/PART_5_RELEASE_MANAGEMENT.md
+
+docs/PART_5_COMPLETION_REPORT.md
+
+The final report must identify:
+
+A. Fully implemented functionality.
+
+B. Partially implemented functionality.
+
+C. Platform-specific limitations.
+
+D. Features requiring external provider accounts.
+
+E. Features requiring additional hardware.
+
+F. Features requiring platform permissions.
+
+G. Features that passed automated testing.
+
+H. Features that passed actual hardware testing.
+
+I. Unresolved defects.
+
+J. Security assessment.
+
+K. Deployment readiness.
+
+L. Production recommendations.
+
+Never fabricate implementation evidence.
+
+================================================================
+SECTION 30 — FINAL ACCEPTANCE CRITERIA
+================================================================
+
+ELDORADO MAY BE DECLARED READY FOR ITS TARGET RELEASE ONLY WHEN:
+
+UNIFIED AI:
+
+1. Existing Gemini integration is operational.
+2. Voice and text input work.
+3. Conversation context works.
+4. Multimodal capabilities work for supported inputs.
+5. Tool execution uses validated interfaces.
+
+VOICE:
+
+6. Voice conversations work.
+7. Supported interruptions work.
+8. Spoken responses work.
+9. Language selection works.
+10. Microphone permissions are visible and controlled.
+
+AUTONOMOUS AGENT:
+
+11. Complex objectives can be planned.
+12. Approved tools execute real tasks.
+13. Task states persist.
+14. Approval is enforced.
+15. Results are verified.
+16. Failure recovery works.
+
+DEVICE ECOSYSTEM:
+
+17. Connected devices authenticate.
+18. Device capabilities are accurate.
+19. Native integrations execute supported operations.
+20. Cross-device state synchronization works.
+
+SMART HOME:
+
+21. Supported integrations authenticate.
+22. Real device states are retrieved.
+23. Authorized commands execute.
+24. Sensitive actions require confirmation.
+
+PERSONAL EXPERIENCE:
+
+25. Memory is user-controlled.
+26. Preferences synchronize correctly.
+27. Workflows are editable.
+28. Scheduled tasks persist.
+29. Notifications are configurable.
+
+DEVELOPER PLATFORM:
+
+30. Skills have manifests.
+31. Permissions are enforced.
+32. Plugin updates are validated.
+33. Integration failures are handled.
+
+SECURITY:
+
+34. API secrets remain protected.
+35. User data is isolated.
+36. Prompt injection protections are tested.
+37. Screen and audio permissions work.
+38. File operations are restricted.
+39. Device revocation works.
+
+PRODUCTION:
+
+40. The application builds successfully.
+41. Automated regression tests pass.
+42. Critical security problems are resolved.
+43. Platform-specific documentation is complete.
+44. Deployment process is verified.
+45. The rollback procedure is documented.
+
+Do not declare full completion if one or more critical release requirements remain unresolved.
+
+================================================================
+SECTION 31 — FINAL DEVELOPMENT ORDER
+================================================================
+
+Follow this exact sequence:
+
+STAGE 1:
+Audit the complete implementation of Parts 1–4.
+
+STAGE 2:
+Resolve architectural inconsistencies.
+
+STAGE 3:
+Implement Unified Intelligence Core.
+
+STAGE 4:
+Upgrade Gemini model and capability management.
+
+STAGE 5:
+Unify voice, text and multimodal input.
+
+STAGE 6:
+Integrate personal memory.
+
+STAGE 7:
+Integrate proactive assistance.
+
+STAGE 8:
+Implement the authorized smart-home architecture.
+
+STAGE 9:
+Build productivity connectors.
+
+STAGE 10:
+Build the developer skills framework.
+
+STAGE 11:
+Improve the universal automation experience.
+
+STAGE 12:
+Implement cross-device conversation continuity.
+
+STAGE 13:
+Implement the knowledge base.
+
+STAGE 14:
+Complete the unified dashboard.
+
+STAGE 15:
+Implement security hardening.
+
+STAGE 16:
+Implement observability.
+
+STAGE 17:
+Optimize performance.
+
+STAGE 18:
+Run complete regression testing.
+
+STAGE 19:
+Run platform integration testing.
+
+STAGE 20:
+Prepare production deployment.
+
+STAGE 21:
+Create the final implementation report.
+
+Do not skip stages.
+
+Do not use dummy features to make later stages appear complete.
+
+================================================================
+SECTION 32 — THE FINAL EXECUTION COMMAND
+================================================================
+
+NOW BEGIN THE FINAL DEVELOPMENT PHASE OF ELDORADO.
+
+You must work on my ACTUAL EXISTING PROJECT.
+
+Do not create a new application.
+
+Inspect all previous development phases.
+
+Preserve all existing functionality.
+
+Build the unified Gemini intelligence architecture.
+
+Integrate the advanced voice engine.
+
+Connect all supported devices.
+
+Complete the multimodal understanding architecture.
+
+Unify long-term memory.
+
+Upgrade the autonomous agent.
+
+Implement smart-home integrations through supported providers.
+
+Build an extensible skills ecosystem.
+
+Implement intelligent routines and scheduling.
+
+Build a connected productivity environment.
+
+Complete the user interface.
+
+Implement comprehensive security.
+
+Test all major functions.
+
+Prepare the complete release documentation.
+
+Do not stop after proposing architecture.
+
+Do not merely output sample code.
+
+Make actual repository changes.
+
+Do not remove working code unnecessarily.
+
+Do not claim an integration works until it has been connected and tested.
+
+Do not expose secrets.
+
+Do not bypass user permissions.
+
+Do not implement hidden monitoring.
+
+Do not perform sensitive external operations without approval.
+
+When a capability is unsupported on a platform, provide an honest supported alternative.
+
+When a required account, credential, SDK, signing certificate or hardware component is unavailable, identify the exact requirement rather than pretending it exists.
+
+IMPORTANT:
+
+THIS PROMPT AUTHORIZES PART 5 ONLY.
+
+Do not generate an unrelated Part 6.
+
+Do not recreate the application.
+
+Do not claim that every future feature is finished.
+
+The final deliverable must be the complete, tested and documented implementation of the feasible Part 5 scope.
+
+================================================================
+FINAL ELDORADO PRODUCT VISION
+================================================================
+
+ELDORADO SHOULD BECOME:
+
+A UNIVERSAL PERSONAL AI ASSISTANT.
+
+A NATURAL VOICE COMPANION.
+
+A MULTIMODAL AI SYSTEM.
+
+A CROSS-PLATFORM DEVICE ECOSYSTEM.
+
+AN AUTONOMOUS TASK EXECUTION PLATFORM.
+
+A PERSONAL KNOWLEDGE ASSISTANT.
+
+A SMART HOME INTEGRATION PLATFORM.
+
+AN EXTENSIBLE SKILLS ECOSYSTEM.
+
+A CONNECTED PRODUCTIVITY ENVIRONMENT.
+
+A PRIVACY-CONTROLLED PERSONAL AI SYSTEM.
+
+ONE ASSISTANT THAT UNDERSTANDS.
+
+ONE ASSISTANT THAT COMMUNICATES.
+
+ONE ASSISTANT THAT PLANS.
+
+ONE ASSISTANT THAT EXECUTES AUTHORIZED ACTIONS.
+
+ONE ASSISTANT THAT VERIFIES ITS WORK.
+
+ONE ASSISTANT THAT WORKS ACROSS SUPPORTED DEVICES.
+
+ONE UNIFIED EXPERIENCE.
+
+PROJECT NAME:
+
+ELDORADO AI.
+
+THE NEXT GENERATION PERSONAL AI ECOSYSTEM.
+
+END OF PART 5 OF 5.
+
+END OF FINAL MASTER DEVELOPMENT PROMPT.

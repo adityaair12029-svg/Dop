@@ -515,25 +515,25 @@ def resolve_command_fast(server_url: str, utterance: str, active_title: str) -> 
     if local_res.get("direct"):
         return local_res
 
-    try:
-        resp = requests.post(
-            f"{server_url.rstrip('/')}/api/dope/command",
-            json={
-                "text": utterance,
-                "language": "en",
-                "context": {
-                    "platform": "windows" if sys.platform == "win32" else ("macos" if sys.platform == "darwin" else "linux"),
-                    "companion_connected": True,
-                    "active_window_title": active_title,
-                },
-            },
-            timeout=2.5,
-        )
-        ctype = resp.headers.get("content-type", "")
-        if resp.ok and "application/json" in ctype.lower():
-            return resp.json()
-    except Exception:
-        pass
+    base_url = server_url.rstrip("/")
+    payload = {
+        "text": utterance,
+        "language": "en",
+        "context": {
+            "platform": "windows" if sys.platform == "win32" else ("macos" if sys.platform == "darwin" else "linux"),
+            "companion_connected": True,
+            "active_window_title": active_title,
+        },
+    }
+    for endpoint in (f"{base_url}/api/v1/assistant/turn", f"{base_url}/api/dope/command"):
+        try:
+            resp = requests.post(endpoint, json=payload, timeout=2.5)
+            ctype = resp.headers.get("content-type", "")
+            if resp.ok and "application/json" in ctype.lower():
+                parsed = resp.json()
+                return parsed.get("data") if isinstance(parsed, dict) and isinstance(parsed.get("data"), dict) else parsed
+        except Exception:
+            continue
     return local_res
 
 
